@@ -9,6 +9,7 @@ import ProductCategoriesPage from './pages/ProductCategoriesPage'
 import IngredientCategoriesPage from './pages/IngredientCategoriesPage'
 import IngredientsPage from './pages/IngredientsPage'
 import StoresPage from './pages/StoresPage'
+import SuppliersPage from './pages/SuppliersPage'
 
 import './styles/layout.css'
 
@@ -42,9 +43,10 @@ export default function App() {
               element={<IngredientsPage />}
             />
 
-            <Route path="suppliers" element={
-              <PlaceholderPage title="仕入先管理" />
-            } />
+            <Route
+              path="suppliers"
+              element={<SuppliersPage />}
+            />
 
             <Route path="recipes" element={
               <PlaceholderPage title="レシピ管理" />
