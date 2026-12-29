@@ -1,0 +1,85 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+
+import { StoreProvider } from './contexts/StoreContext'
+import AppLayout from './components/layout/AppLayout'
+import DashboardPage from './pages/DashboardPage'
+import ProductsPage from './pages/ProductsPage'
+import PlaceholderPage from './pages/PlaceholderPage'
+import ProductCategoriesPage from './pages/ProductCategoriesPage'
+import IngredientCategoriesPage from './pages/IngredientCategoriesPage'
+import IngredientsPage from './pages/IngredientsPage'
+import StoresPage from './pages/StoresPage'
+
+import './styles/layout.css'
+
+export default function App() {
+  return (
+    <StoreProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route index element={<DashboardPage />} />
+
+            <Route path="products" element={<ProductsPage />} />
+
+            <Route
+              path="stores"
+              element={<StoresPage />}
+            />
+
+            <Route
+              path="categories"
+              element={<ProductCategoriesPage />}
+            />
+
+            <Route
+              path="ingredient-categories"
+              element={<IngredientCategoriesPage />}
+            />
+
+            <Route
+              path="ingredients"
+              element={<IngredientsPage />}
+            />
+
+            <Route path="suppliers" element={
+              <PlaceholderPage title="仕入先管理" />
+            } />
+
+            <Route path="recipes" element={
+              <PlaceholderPage title="レシピ管理" />
+            } />
+
+            <Route path="inventory" element={
+              <PlaceholderPage title="在庫管理" />
+            } />
+
+            <Route path="purchases" element={
+              <PlaceholderPage title="仕入れ管理" />
+            } />
+
+            <Route path="sales" element={
+              <PlaceholderPage title="売上管理" />
+            } />
+
+            <Route path="simulation" element={
+              <PlaceholderPage title="利益分析" />
+            } />
+
+            <Route path="ai" element={
+              <PlaceholderPage title="AI経営支援" />
+            } />
+
+            <Route path="settings" element={
+              <PlaceholderPage title="システム設定" />
+            } />
+
+            <Route path="*" element={
+              <PlaceholderPage title="ページが見つかりません" />
+            } />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </StoreProvider>
+  )
+}

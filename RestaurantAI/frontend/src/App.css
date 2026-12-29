@@ -1,0 +1,116 @@
+.container {
+  width: min(100%, 800px);
+  margin: 0 auto;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 64px;
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 48px);
+  color: #ffffff;
+  margin: 8px 0;
+}
+
+h2 {
+  font-size: 24px;
+  color: #ffffff;
+  margin-top: 32px;
+  text-align: left;
+}
+
+h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+.subtitle {
+  color: #c9a96e;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #334155;
+  margin: 32px 0;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.status-card {
+  background: #1e3047;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+}
+
+.connected {
+  color: #4ade80;
+}
+
+.pending {
+  color: #94a3b8;
+}
+
+.error {
+  color: #f87171;
+  padding: 12px;
+}
+
+.store-card {
+  background: #1e3047;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.store-card p {
+  color: #94a3b8;
+  margin: 8px 0;
+}
+
+.refresh-button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  border: 1px solid #c9a96e;
+  border-radius: 8px;
+  background: transparent;
+  color: #c9a96e;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.refresh-button:hover {
+  background: #263b54;
+}
+
+.refresh-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+footer {
+  margin-top: 32px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 24px 16px;
+  }
+
+  .status-card {
+    padding: 16px;
+  }
+}
