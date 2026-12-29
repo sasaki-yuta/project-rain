@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: RestaurantAI API
   description: 飲食店経営AIシステム REST API
-  version: 0.7.0
+  version: 0.9.0
 servers:
 - url: /
   description: RestaurantAI Server
@@ -19,6 +19,10 @@ tags:
   description: 食材カテゴリ管理
 - name: Ingredients
   description: 食材管理
+- name: Suppliers
+  description: 仕入先管理
+- name: SupplierIngredients
+  description: 仕入条件管理
 paths:
   /api/products/{id}:
     parameters:
@@ -875,6 +879,360 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
+  /api/suppliers:
+    get:
+      tags:
+      - Suppliers
+      summary: 仕入先一覧取得
+      operationId: getSuppliers
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Supplier'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - Suppliers
+      summary: 仕入先新規登録
+      operationId: createSupplier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierCreate'
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+        '400':
+          description: 入力エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 仕入先コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/suppliers/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: store_id
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Suppliers
+      summary: 仕入先詳細取得
+      operationId: getSupplier
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+        '404':
+          description: 仕入先なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - Suppliers
+      summary: 仕入先情報更新
+      operationId: updateSupplier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierUpdate'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+        '400':
+          description: 入力エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 仕入先なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 仕入先コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - Suppliers
+      summary: 仕入先無効化
+      operationId: deleteSupplier
+      responses:
+        '204':
+          description: 無効化成功
+        '404':
+          description: 仕入先なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/supplier-ingredients:
+    get:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件一覧取得
+      operationId: getSupplierIngredients
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: supplier_id
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: ingredient_id
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: available_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+      responses:
+        '200':
+          description: 仕入条件一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SupplierIngredient'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件新規登録
+      operationId: createSupplierIngredient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierIngredientCreate'
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierIngredient'
+        '400':
+          description: 入力内容不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 仕入先と食材の組み合わせ重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/supplier-ingredients/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: store_id
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件詳細取得
+      operationId: getSupplierIngredient
+      responses:
+        '200':
+          description: 仕入条件詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierIngredient'
+        '404':
+          description: 仕入条件が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件情報更新
+      operationId: updateSupplierIngredient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierIngredientUpdate'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierIngredient'
+        '400':
+          description: 入力内容不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 仕入条件が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件無効化
+      operationId: deleteSupplierIngredient
+      responses:
+        '204':
+          description: 無効化成功
+        '404':
+          description: 仕入条件が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
 components:
   schemas:
     Health:
@@ -1560,3 +1918,310 @@ components:
           nullable: true
         is_active:
           type: boolean
+    SupplierCreate:
+      type: object
+      required:
+      - store_id
+      - code
+      - name
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: S006
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: テスト乳製品卸売
+        contact_name:
+          type: string
+          nullable: true
+          maxLength: 100
+        phone:
+          type: string
+          nullable: true
+          maxLength: 30
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        notes:
+          type: string
+          nullable: true
+    SupplierUpdate:
+      type: object
+      required:
+      - code
+      - name
+      - is_active
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: S006
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: テスト乳製品卸売
+        contact_name:
+          type: string
+          nullable: true
+          maxLength: 100
+        phone:
+          type: string
+          nullable: true
+          maxLength: 30
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        notes:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+    Supplier:
+      type: object
+      required:
+      - id
+      - store_id
+      - code
+      - name
+      - contact_name
+      - phone
+      - email
+      - address
+      - notes
+      - is_active
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: S006
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: テスト乳製品卸売
+        contact_name:
+          type: string
+          nullable: true
+          maxLength: 100
+        phone:
+          type: string
+          nullable: true
+          maxLength: 30
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        notes:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    SupplierIngredientCreate:
+      type: object
+      required:
+      - store_id
+      - supplier_id
+      - ingredient_id
+      - package_quantity
+      - package_price
+      - minimum_order_packages
+      - lead_time_days
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        supplier_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        package_quantity:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+          description: 包装数量（0より大きい値）
+          example: '1000.000'
+        package_price:
+          type: string
+          pattern: ^[0-9]{1,10}(\.[0-9]{1,2})?$
+          description: 包装価格
+          example: '2000.00'
+        minimum_order_packages:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          example: 1
+        lead_time_days:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          example: 1
+    SupplierIngredientUpdate:
+      type: object
+      required:
+      - supplier_id
+      - ingredient_id
+      - package_quantity
+      - package_price
+      - minimum_order_packages
+      - lead_time_days
+      - is_active
+      properties:
+        supplier_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        package_quantity:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+          description: 包装数量（0より大きい値）
+          example: '1000.000'
+        package_price:
+          type: string
+          pattern: ^[0-9]{1,10}(\.[0-9]{1,2})?$
+          description: 包装価格
+          example: '2000.00'
+        minimum_order_packages:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          example: 1
+        lead_time_days:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          example: 1
+        is_active:
+          type: boolean
+    SupplierIngredient:
+      type: object
+      required:
+      - id
+      - store_id
+      - supplier_id
+      - ingredient_id
+      - package_quantity
+      - package_price
+      - minimum_order_packages
+      - lead_time_days
+      - supplier_name
+      - ingredient_name
+      - unit
+      - unit_price
+      - minimum_order_quantity
+      - minimum_order_amount
+      - is_active
+      - is_available
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        supplier_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        package_quantity:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+          description: 包装数量（0より大きい値）
+          example: '1000.000'
+        package_price:
+          type: string
+          pattern: ^[0-9]{1,10}(\.[0-9]{1,2})?$
+          description: 包装価格
+          example: '2000.00'
+        minimum_order_packages:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          example: 1
+        lead_time_days:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          example: 1
+        supplier_name:
+          type: string
+        ingredient_name:
+          type: string
+        unit:
+          type: string
+        unit_price:
+          type: string
+          example: '2.000000'
+        minimum_order_quantity:
+          type: string
+          example: '1000.000'
+        minimum_order_amount:
+          type: string
+          example: '2000.00'
+        is_active:
+          type: boolean
+        is_available:
+          type: boolean
+          description: 店舗・仕入先・食材・仕入条件がすべて有効な場合にtrue
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time

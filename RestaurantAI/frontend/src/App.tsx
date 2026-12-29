@@ -10,6 +10,7 @@ import IngredientCategoriesPage from './pages/IngredientCategoriesPage'
 import IngredientsPage from './pages/IngredientsPage'
 import StoresPage from './pages/StoresPage'
 import SuppliersPage from './pages/SuppliersPage'
+import SupplierIngredientsPage from './pages/SupplierIngredientsPage'
 
 import './styles/layout.css'
 
@@ -46,6 +47,11 @@ export default function App() {
             <Route
               path="suppliers"
               element={<SuppliersPage />}
+            />
+            
+            <Route
+              path="supplier-ingredients"
+              element={<SupplierIngredientsPage />}
             />
 
             <Route path="recipes" element={

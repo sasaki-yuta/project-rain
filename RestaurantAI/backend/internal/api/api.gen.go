@@ -530,6 +530,94 @@ type SupplierCreate struct {
 	StoreId int64   `json:"store_id"`
 }
 
+// SupplierIngredient defines model for SupplierIngredient.
+type SupplierIngredient struct {
+	CreatedAt      time.Time `json:"created_at"`
+	Id             int64     `json:"id"`
+	IngredientId   int64     `json:"ingredient_id"`
+	IngredientName string    `json:"ingredient_name"`
+	IsActive       bool      `json:"is_active"`
+
+	// IsAvailable 店舗・仕入先・食材・仕入条件がすべて有効な場合にtrue
+	IsAvailable bool `json:"is_available"`
+
+	// LeadTimeDays Example: 1
+	LeadTimeDays int `json:"lead_time_days"`
+
+	// MinimumOrderAmount Example: 2000.00
+	MinimumOrderAmount string `json:"minimum_order_amount"`
+
+	// MinimumOrderPackages Example: 1
+	MinimumOrderPackages int `json:"minimum_order_packages"`
+
+	// MinimumOrderQuantity Example: 1000.000
+	MinimumOrderQuantity string `json:"minimum_order_quantity"`
+
+	// PackagePrice 包装価格
+	//
+	// Example: 2000.00
+	PackagePrice string `json:"package_price"`
+
+	// PackageQuantity 包装数量（0より大きい値）
+	//
+	// Example: 1000.000
+	PackageQuantity string `json:"package_quantity"`
+	StoreId         int64  `json:"store_id"`
+	SupplierId      int64  `json:"supplier_id"`
+	SupplierName    string `json:"supplier_name"`
+	Unit            string `json:"unit"`
+
+	// UnitPrice Example: 2.000000
+	UnitPrice string    `json:"unit_price"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// SupplierIngredientCreate defines model for SupplierIngredientCreate.
+type SupplierIngredientCreate struct {
+	IngredientId int64 `json:"ingredient_id"`
+
+	// LeadTimeDays Example: 1
+	LeadTimeDays int `json:"lead_time_days"`
+
+	// MinimumOrderPackages Example: 1
+	MinimumOrderPackages int `json:"minimum_order_packages"`
+
+	// PackagePrice 包装価格
+	//
+	// Example: 2000.00
+	PackagePrice string `json:"package_price"`
+
+	// PackageQuantity 包装数量（0より大きい値）
+	//
+	// Example: 1000.000
+	PackageQuantity string `json:"package_quantity"`
+	StoreId         int64  `json:"store_id"`
+	SupplierId      int64  `json:"supplier_id"`
+}
+
+// SupplierIngredientUpdate defines model for SupplierIngredientUpdate.
+type SupplierIngredientUpdate struct {
+	IngredientId int64 `json:"ingredient_id"`
+	IsActive     bool  `json:"is_active"`
+
+	// LeadTimeDays Example: 1
+	LeadTimeDays int `json:"lead_time_days"`
+
+	// MinimumOrderPackages Example: 1
+	MinimumOrderPackages int `json:"minimum_order_packages"`
+
+	// PackagePrice 包装価格
+	//
+	// Example: 2000.00
+	PackagePrice string `json:"package_price"`
+
+	// PackageQuantity 包装数量（0より大きい値）
+	//
+	// Example: 1000.000
+	PackageQuantity string `json:"package_quantity"`
+	SupplierId      int64  `json:"supplier_id"`
+}
+
 // SupplierUpdate defines model for SupplierUpdate.
 type SupplierUpdate struct {
 	Address *string `json:"address"`
@@ -626,6 +714,29 @@ type UpdateProductParams struct {
 	StoreId int64 `form:"store_id" json:"store_id"`
 }
 
+// GetSupplierIngredientsParams defines parameters for GetSupplierIngredients.
+type GetSupplierIngredientsParams struct {
+	StoreId       int64  `form:"store_id" json:"store_id"`
+	SupplierId    *int64 `form:"supplier_id,omitempty" json:"supplier_id,omitempty"`
+	IngredientId  *int64 `form:"ingredient_id,omitempty" json:"ingredient_id,omitempty"`
+	AvailableOnly *bool  `form:"available_only,omitempty" json:"available_only,omitempty"`
+}
+
+// DeleteSupplierIngredientParams defines parameters for DeleteSupplierIngredient.
+type DeleteSupplierIngredientParams struct {
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
+// GetSupplierIngredientParams defines parameters for GetSupplierIngredient.
+type GetSupplierIngredientParams struct {
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
+// UpdateSupplierIngredientParams defines parameters for UpdateSupplierIngredient.
+type UpdateSupplierIngredientParams struct {
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
 // GetSuppliersParams defines parameters for GetSuppliers.
 type GetSuppliersParams struct {
 	StoreId int64 `form:"store_id" json:"store_id"`
@@ -675,6 +786,12 @@ type CreateStoreJSONRequestBody = StoreCreate
 
 // UpdateStoreJSONRequestBody defines body for UpdateStore for application/json ContentType.
 type UpdateStoreJSONRequestBody = StoreUpdate
+
+// CreateSupplierIngredientJSONRequestBody defines body for CreateSupplierIngredient for application/json ContentType.
+type CreateSupplierIngredientJSONRequestBody = SupplierIngredientCreate
+
+// UpdateSupplierIngredientJSONRequestBody defines body for UpdateSupplierIngredient for application/json ContentType.
+type UpdateSupplierIngredientJSONRequestBody = SupplierIngredientUpdate
 
 // CreateSupplierJSONRequestBody defines body for CreateSupplier for application/json ContentType.
 type CreateSupplierJSONRequestBody = SupplierCreate
@@ -762,6 +879,21 @@ type ServerInterface interface {
 	// UpdateStore 店舗情報更新
 	// (PUT /api/stores/{id})
 	UpdateStore(w http.ResponseWriter, r *http.Request, id int64)
+	// GetSupplierIngredients 仕入条件一覧取得
+	// (GET /api/supplier-ingredients)
+	GetSupplierIngredients(w http.ResponseWriter, r *http.Request, params GetSupplierIngredientsParams)
+	// CreateSupplierIngredient 仕入条件新規登録
+	// (POST /api/supplier-ingredients)
+	CreateSupplierIngredient(w http.ResponseWriter, r *http.Request)
+	// DeleteSupplierIngredient 仕入条件無効化
+	// (DELETE /api/supplier-ingredients/{id})
+	DeleteSupplierIngredient(w http.ResponseWriter, r *http.Request, id int64, params DeleteSupplierIngredientParams)
+	// GetSupplierIngredient 仕入条件詳細取得
+	// (GET /api/supplier-ingredients/{id})
+	GetSupplierIngredient(w http.ResponseWriter, r *http.Request, id int64, params GetSupplierIngredientParams)
+	// UpdateSupplierIngredient 仕入条件情報更新
+	// (PUT /api/supplier-ingredients/{id})
+	UpdateSupplierIngredient(w http.ResponseWriter, r *http.Request, id int64, params UpdateSupplierIngredientParams)
 	// GetSuppliers 仕入先一覧取得
 	// (GET /api/suppliers)
 	GetSuppliers(w http.ResponseWriter, r *http.Request, params GetSuppliersParams)
@@ -1600,6 +1732,218 @@ func (siw *ServerInterfaceWrapper) UpdateStore(w http.ResponseWriter, r *http.Re
 	handler.ServeHTTP(w, r)
 }
 
+// GetSupplierIngredients operation middleware
+func (siw *ServerInterfaceWrapper) GetSupplierIngredients(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSupplierIngredientsParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "supplier_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "supplier_id", r.URL.Query(), &params.SupplierId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "supplier_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "supplier_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ingredient_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ingredient_id", r.URL.Query(), &params.IngredientId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ingredient_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ingredient_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "available_only" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "available_only", r.URL.Query(), &params.AvailableOnly, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "available_only"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "available_only", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSupplierIngredients(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateSupplierIngredient operation middleware
+func (siw *ServerInterfaceWrapper) CreateSupplierIngredient(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateSupplierIngredient(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteSupplierIngredient operation middleware
+func (siw *ServerInterfaceWrapper) DeleteSupplierIngredient(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteSupplierIngredientParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteSupplierIngredient(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSupplierIngredient operation middleware
+func (siw *ServerInterfaceWrapper) GetSupplierIngredient(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSupplierIngredientParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSupplierIngredient(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateSupplierIngredient operation middleware
+func (siw *ServerInterfaceWrapper) UpdateSupplierIngredient(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateSupplierIngredientParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateSupplierIngredient(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetSuppliers operation middleware
 func (siw *ServerInterfaceWrapper) GetSuppliers(w http.ResponseWriter, r *http.Request) {
 
@@ -1924,6 +2268,11 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/suppliers/{id}", wrapper.DeleteSupplier)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/suppliers/{id}", wrapper.GetSupplier)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/suppliers/{id}", wrapper.UpdateSupplier)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/supplier-ingredients", wrapper.GetSupplierIngredients)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/supplier-ingredients", wrapper.CreateSupplierIngredient)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/supplier-ingredients/{id}", wrapper.DeleteSupplierIngredient)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/supplier-ingredients/{id}", wrapper.GetSupplierIngredient)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/supplier-ingredients/{id}", wrapper.UpdateSupplierIngredient)
 
 	return m
 }
@@ -3367,6 +3716,282 @@ func (response UpdateStore500JSONResponse) VisitUpdateStoreResponse(w http.Respo
 	return err
 }
 
+type GetSupplierIngredientsRequestObject struct {
+	Params GetSupplierIngredientsParams
+}
+
+type GetSupplierIngredientsResponseObject interface {
+	VisitGetSupplierIngredientsResponse(w http.ResponseWriter) error
+}
+
+type GetSupplierIngredients200JSONResponse []SupplierIngredient
+
+func (response GetSupplierIngredients200JSONResponse) VisitGetSupplierIngredientsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSupplierIngredients500JSONResponse Error
+
+func (response GetSupplierIngredients500JSONResponse) VisitGetSupplierIngredientsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSupplierIngredientRequestObject struct {
+	Body *CreateSupplierIngredientJSONRequestBody
+}
+
+type CreateSupplierIngredientResponseObject interface {
+	VisitCreateSupplierIngredientResponse(w http.ResponseWriter) error
+}
+
+type CreateSupplierIngredient201JSONResponse SupplierIngredient
+
+func (response CreateSupplierIngredient201JSONResponse) VisitCreateSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSupplierIngredient400JSONResponse Error
+
+func (response CreateSupplierIngredient400JSONResponse) VisitCreateSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSupplierIngredient409JSONResponse Error
+
+func (response CreateSupplierIngredient409JSONResponse) VisitCreateSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSupplierIngredient500JSONResponse Error
+
+func (response CreateSupplierIngredient500JSONResponse) VisitCreateSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSupplierIngredientRequestObject struct {
+	Id     int64 `json:"id"`
+	Params DeleteSupplierIngredientParams
+}
+
+type DeleteSupplierIngredientResponseObject interface {
+	VisitDeleteSupplierIngredientResponse(w http.ResponseWriter) error
+}
+
+type DeleteSupplierIngredient204Response struct {
+}
+
+func (response DeleteSupplierIngredient204Response) VisitDeleteSupplierIngredientResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteSupplierIngredient404JSONResponse Error
+
+func (response DeleteSupplierIngredient404JSONResponse) VisitDeleteSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteSupplierIngredient500JSONResponse Error
+
+func (response DeleteSupplierIngredient500JSONResponse) VisitDeleteSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSupplierIngredientRequestObject struct {
+	Id     int64 `json:"id"`
+	Params GetSupplierIngredientParams
+}
+
+type GetSupplierIngredientResponseObject interface {
+	VisitGetSupplierIngredientResponse(w http.ResponseWriter) error
+}
+
+type GetSupplierIngredient200JSONResponse SupplierIngredient
+
+func (response GetSupplierIngredient200JSONResponse) VisitGetSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSupplierIngredient404JSONResponse Error
+
+func (response GetSupplierIngredient404JSONResponse) VisitGetSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSupplierIngredient500JSONResponse Error
+
+func (response GetSupplierIngredient500JSONResponse) VisitGetSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSupplierIngredientRequestObject struct {
+	Id     int64 `json:"id"`
+	Params UpdateSupplierIngredientParams
+	Body   *UpdateSupplierIngredientJSONRequestBody
+}
+
+type UpdateSupplierIngredientResponseObject interface {
+	VisitUpdateSupplierIngredientResponse(w http.ResponseWriter) error
+}
+
+type UpdateSupplierIngredient200JSONResponse SupplierIngredient
+
+func (response UpdateSupplierIngredient200JSONResponse) VisitUpdateSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSupplierIngredient400JSONResponse Error
+
+func (response UpdateSupplierIngredient400JSONResponse) VisitUpdateSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSupplierIngredient404JSONResponse Error
+
+func (response UpdateSupplierIngredient404JSONResponse) VisitUpdateSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSupplierIngredient409JSONResponse Error
+
+func (response UpdateSupplierIngredient409JSONResponse) VisitUpdateSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateSupplierIngredient500JSONResponse Error
+
+func (response UpdateSupplierIngredient500JSONResponse) VisitUpdateSupplierIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetSuppliersRequestObject struct {
 	Params GetSuppliersParams
 }
@@ -3723,6 +4348,21 @@ type StrictServerInterface interface {
 	// UpdateStore 店舗情報更新
 	// (PUT /api/stores/{id})
 	UpdateStore(ctx context.Context, request UpdateStoreRequestObject) (UpdateStoreResponseObject, error)
+	// GetSupplierIngredients 仕入条件一覧取得
+	// (GET /api/supplier-ingredients)
+	GetSupplierIngredients(ctx context.Context, request GetSupplierIngredientsRequestObject) (GetSupplierIngredientsResponseObject, error)
+	// CreateSupplierIngredient 仕入条件新規登録
+	// (POST /api/supplier-ingredients)
+	CreateSupplierIngredient(ctx context.Context, request CreateSupplierIngredientRequestObject) (CreateSupplierIngredientResponseObject, error)
+	// DeleteSupplierIngredient 仕入条件無効化
+	// (DELETE /api/supplier-ingredients/{id})
+	DeleteSupplierIngredient(ctx context.Context, request DeleteSupplierIngredientRequestObject) (DeleteSupplierIngredientResponseObject, error)
+	// GetSupplierIngredient 仕入条件詳細取得
+	// (GET /api/supplier-ingredients/{id})
+	GetSupplierIngredient(ctx context.Context, request GetSupplierIngredientRequestObject) (GetSupplierIngredientResponseObject, error)
+	// UpdateSupplierIngredient 仕入条件情報更新
+	// (PUT /api/supplier-ingredients/{id})
+	UpdateSupplierIngredient(ctx context.Context, request UpdateSupplierIngredientRequestObject) (UpdateSupplierIngredientResponseObject, error)
 	// GetSuppliers 仕入先一覧取得
 	// (GET /api/suppliers)
 	GetSuppliers(ctx context.Context, request GetSuppliersRequestObject) (GetSuppliersResponseObject, error)
@@ -4519,6 +5159,151 @@ func (sh *strictHandler) UpdateStore(w http.ResponseWriter, r *http.Request, id 
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateStoreResponseObject); ok {
 		if err := validResponse.VisitUpdateStoreResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSupplierIngredients operation middleware
+func (sh *strictHandler) GetSupplierIngredients(w http.ResponseWriter, r *http.Request, params GetSupplierIngredientsParams) {
+	var request GetSupplierIngredientsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetSupplierIngredients(ctx, request.(GetSupplierIngredientsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSupplierIngredients")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSupplierIngredientsResponseObject); ok {
+		if err := validResponse.VisitGetSupplierIngredientsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateSupplierIngredient operation middleware
+func (sh *strictHandler) CreateSupplierIngredient(w http.ResponseWriter, r *http.Request) {
+	var request CreateSupplierIngredientRequestObject
+
+	var body CreateSupplierIngredientJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateSupplierIngredient(ctx, request.(CreateSupplierIngredientRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateSupplierIngredient")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateSupplierIngredientResponseObject); ok {
+		if err := validResponse.VisitCreateSupplierIngredientResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteSupplierIngredient operation middleware
+func (sh *strictHandler) DeleteSupplierIngredient(w http.ResponseWriter, r *http.Request, id int64, params DeleteSupplierIngredientParams) {
+	var request DeleteSupplierIngredientRequestObject
+
+	request.Id = id
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.DeleteSupplierIngredient(ctx, request.(DeleteSupplierIngredientRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteSupplierIngredient")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteSupplierIngredientResponseObject); ok {
+		if err := validResponse.VisitDeleteSupplierIngredientResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSupplierIngredient operation middleware
+func (sh *strictHandler) GetSupplierIngredient(w http.ResponseWriter, r *http.Request, id int64, params GetSupplierIngredientParams) {
+	var request GetSupplierIngredientRequestObject
+
+	request.Id = id
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetSupplierIngredient(ctx, request.(GetSupplierIngredientRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSupplierIngredient")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSupplierIngredientResponseObject); ok {
+		if err := validResponse.VisitGetSupplierIngredientResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateSupplierIngredient operation middleware
+func (sh *strictHandler) UpdateSupplierIngredient(w http.ResponseWriter, r *http.Request, id int64, params UpdateSupplierIngredientParams) {
+	var request UpdateSupplierIngredientRequestObject
+
+	request.Id = id
+	request.Params = params
+
+	var body UpdateSupplierIngredientJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.UpdateSupplierIngredient(ctx, request.(UpdateSupplierIngredientRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateSupplierIngredient")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateSupplierIngredientResponseObject); ok {
+		if err := validResponse.VisitUpdateSupplierIngredientResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

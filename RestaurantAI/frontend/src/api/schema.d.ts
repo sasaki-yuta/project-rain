@@ -265,6 +265,47 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/supplier-ingredients": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 仕入条件一覧取得 */
+        get: operations["getSupplierIngredients"];
+        put?: never;
+        /** 仕入条件新規登録 */
+        post: operations["createSupplierIngredient"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/supplier-ingredients/{id}": {
+        parameters: {
+            query: {
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        /** 仕入条件詳細取得 */
+        get: operations["getSupplierIngredient"];
+        /** 仕入条件情報更新 */
+        put: operations["updateSupplierIngredient"];
+        post?: never;
+        /** 仕入条件無効化 */
+        delete: operations["deleteSupplierIngredient"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -560,6 +601,89 @@ export interface components {
             address: string | null;
             notes: string | null;
             is_active: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        SupplierIngredientCreate: {
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            supplier_id: number;
+            /** Format: int64 */
+            ingredient_id: number;
+            /**
+             * @description 包装数量（0より大きい値）
+             * @example 1000.000
+             */
+            package_quantity: string;
+            /**
+             * @description 包装価格
+             * @example 2000.00
+             */
+            package_price: string;
+            /** @example 1 */
+            minimum_order_packages: number;
+            /** @example 1 */
+            lead_time_days: number;
+        };
+        SupplierIngredientUpdate: {
+            /** Format: int64 */
+            supplier_id: number;
+            /** Format: int64 */
+            ingredient_id: number;
+            /**
+             * @description 包装数量（0より大きい値）
+             * @example 1000.000
+             */
+            package_quantity: string;
+            /**
+             * @description 包装価格
+             * @example 2000.00
+             */
+            package_price: string;
+            /** @example 1 */
+            minimum_order_packages: number;
+            /** @example 1 */
+            lead_time_days: number;
+            is_active: boolean;
+        };
+        SupplierIngredient: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            supplier_id: number;
+            /** Format: int64 */
+            ingredient_id: number;
+            /**
+             * @description 包装数量（0より大きい値）
+             * @example 1000.000
+             */
+            package_quantity: string;
+            /**
+             * @description 包装価格
+             * @example 2000.00
+             */
+            package_price: string;
+            /** @example 1 */
+            minimum_order_packages: number;
+            /** @example 1 */
+            lead_time_days: number;
+            supplier_name: string;
+            ingredient_name: string;
+            unit: string;
+            /** @example 2.000000 */
+            unit_price: string;
+            /** @example 1000.000 */
+            minimum_order_quantity: string;
+            /** @example 2000.00 */
+            minimum_order_amount: string;
+            is_active: boolean;
+            /** @description 店舗・仕入先・食材・仕入条件がすべて有効な場合にtrue */
+            is_available: boolean;
             /** Format: date-time */
             created_at: string;
             /** Format: date-time */
@@ -1966,6 +2090,237 @@ export interface operations {
                 content?: never;
             };
             /** @description 仕入先なし */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSupplierIngredients: {
+        parameters: {
+            query: {
+                store_id: number;
+                supplier_id?: number;
+                ingredient_id?: number;
+                available_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 仕入条件一覧 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierIngredient"][];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createSupplierIngredient: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierIngredientCreate"];
+            };
+        };
+        responses: {
+            /** @description 登録成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierIngredient"];
+                };
+            };
+            /** @description 入力内容不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 仕入先と食材の組み合わせ重複 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSupplierIngredient: {
+        parameters: {
+            query: {
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 仕入条件詳細 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierIngredient"];
+                };
+            };
+            /** @description 仕入条件が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    updateSupplierIngredient: {
+        parameters: {
+            query: {
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SupplierIngredientUpdate"];
+            };
+        };
+        responses: {
+            /** @description 更新成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SupplierIngredient"];
+                };
+            };
+            /** @description 入力内容不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 仕入条件が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 競合エラー */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    deleteSupplierIngredient: {
+        parameters: {
+            query: {
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 無効化成功 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 仕入条件が存在しない */
             404: {
                 headers: {
                     [name: string]: unknown;

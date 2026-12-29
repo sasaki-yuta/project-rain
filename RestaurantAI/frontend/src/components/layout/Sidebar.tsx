@@ -14,6 +14,7 @@ import {
   Calculator,
   Brain,
   Settings,
+  ClipboardList,
 } from 'lucide-react'
 
 const menus = [
@@ -36,6 +37,7 @@ const menus = [
       { path: '/ingredient-categories', label: '食材カテゴリ', icon: Tags,},
       { path: '/ingredients', label: '食材管理', icon: Carrot },
       { path: '/suppliers', label: '仕入先管理', icon: Truck },
+      { label: '仕入条件管理', path: '/supplier-ingredients', icon: ClipboardList },
     ],
   },
   {
@@ -107,7 +109,7 @@ export default function Sidebar({
       </nav>
 
       <div className="sidebar-footer">
-        Restaurant AI v0.4.0
+        Restaurant AI v0.9.0
       </div>
     </aside>
   )
