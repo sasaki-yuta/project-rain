@@ -1,0 +1,761 @@
+openapi: 3.0.3
+
+info:
+  title: RestaurantAI API
+  description: 飲食店経営AIシステム REST API
+  version: 0.4.0
+
+servers:
+  - url: /
+    description: RestaurantAI Server
+
+tags:
+  - name: System
+    description: システム管理
+  - name: Stores
+    description: 店舗管理
+  - name: Products
+    description: 商品管理
+  - name: ProductCategories
+    description: 商品カテゴリ管理
+
+paths:
+  /api/products/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+
+    get:
+      tags: [Products]
+      summary: 商品詳細取得
+      operationId: getProduct
+
+      responses:
+        '200':
+          description: 商品詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+
+        '404':
+          description: 商品が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags: [Products]
+      summary: 商品更新
+      operationId: updateProduct
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductUpdate'
+
+      responses:
+        '200':
+          description: 商品更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '404':
+          description: 商品が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '409':
+          description: 商品コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags: [Products]
+      summary: 商品無効化
+      operationId: deleteProduct
+
+      responses:
+        '204':
+          description: 商品無効化成功
+
+        '404':
+          description: 商品が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/health:
+    get:
+      tags:
+        - System
+      summary: システム稼働状態取得
+      operationId: getHealth
+
+      responses:
+        '200':
+          description: 正常稼働
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+
+        '503':
+          description: データベース接続異常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+
+  /api/stores:
+    get:
+      tags:
+        - Stores
+      summary: 店舗一覧取得
+      operationId: getStores
+
+      responses:
+        '200':
+          description: 店舗一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Store'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/products:
+    get:
+      tags: [Products]
+      summary: 商品一覧取得
+      operationId: getProducts
+      parameters:
+        - name: store_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          example: 1
+
+      responses:
+        '200':
+          description: 商品一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      tags: [Products]
+      summary: 商品登録
+      operationId: createProduct
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCreate'
+
+      responses:
+        '201':
+          description: 商品登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '409':
+          description: 商品コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/product-categories:
+    get:
+      tags: [ProductCategories]
+      summary: 商品カテゴリ一覧取得
+      operationId: getProductCategories
+      parameters:
+        - name: store_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            format: int64
+            minimum: 1
+          example: 1
+
+      responses:
+        '200':
+          description: 商品カテゴリ一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductCategory'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      tags: [ProductCategories]
+      summary: 商品カテゴリ登録
+      operationId: createProductCategory
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryCreate'
+
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '409':
+          description: カテゴリ名重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /api/product-categories/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+
+    get:
+      tags: [ProductCategories]
+      summary: 商品カテゴリ詳細取得
+      operationId: getProductCategory
+
+      responses:
+        '200':
+          description: 商品カテゴリ詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+
+        '404':
+          description: カテゴリが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    put:
+      tags: [ProductCategories]
+      summary: 商品カテゴリ更新
+      operationId: updateProductCategory
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryUpdate'
+
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '404':
+          description: カテゴリが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '409':
+          description: 名前重複または有効な所属商品あり
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    delete:
+      tags: [ProductCategories]
+      summary: 商品カテゴリ無効化
+      operationId: deleteProductCategory
+
+      responses:
+        '204':
+          description: 無効化成功
+
+        '404':
+          description: カテゴリが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '409':
+          description: 有効な所属商品が存在する
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Health:
+      type: object
+      required:
+        - status
+        - backend
+        - database
+
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+            - error
+
+        backend:
+          type: string
+          enum:
+            - connected
+            - disconnected
+
+        database:
+          type: string
+          enum:
+            - connected
+            - disconnected
+
+    Store:
+      type: object
+
+      required:
+        - id
+        - name
+        - address
+        - created_at
+        - updated_at
+
+      properties:
+        id:
+          type: integer
+          format: int64
+
+        name:
+          type: string
+          example: Restaurant AI Test Store
+
+        address:
+          type: string
+          nullable: true
+          example: 東京都
+
+        created_at:
+          type: string
+          format: date-time
+
+        updated_at:
+          type: string
+          format: date-time
+
+    Error:
+      type: object
+      required:
+        - error
+
+      properties:
+        error:
+          type: string
+
+    Product:
+      type: object
+
+      required:
+        - id
+        - store_id
+        - category_id
+        - category_name
+        - code
+        - name
+        - description
+        - selling_price
+        - is_active
+        - created_at
+        - updated_at
+
+      properties:
+        id:
+          type: integer
+          format: int64
+
+        store_id:
+          type: integer
+          format: int64
+
+        category_id:
+          type: integer
+          format: int64
+
+        category_name:
+          type: string
+          example: パスタ
+
+        code:
+          type: string
+          example: P001
+
+        name:
+          type: string
+          example: ペペロンチーノ
+
+        description:
+          type: string
+          nullable: true
+
+        selling_price:
+          type: string
+          example: "1200.00"
+
+        is_active:
+          type: boolean
+
+        created_at:
+          type: string
+          format: date-time
+
+        updated_at:
+          type: string
+          format: date-time
+
+    ProductCategory:
+      type: object
+
+      required:
+        - id
+        - store_id
+        - name
+        - description
+        - sort_order
+        - is_active
+        - created_at
+        - updated_at
+
+      properties:
+        id:
+          type: integer
+          format: int64
+
+        store_id:
+          type: integer
+          format: int64
+
+        name:
+          type: string
+          example: パスタ
+
+        description:
+          type: string
+          nullable: true
+
+        sort_order:
+          type: integer
+
+        is_active:
+          type: boolean
+
+        created_at:
+          type: string
+          format: date-time
+
+        updated_at:
+          type: string
+          format: date-time
+
+    ProductCreate:
+      type: object
+
+      required:
+        - store_id
+        - category_id
+        - code
+        - name
+        - selling_price
+
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+
+        category_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 2
+
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: P006
+
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: カルボナーラ
+
+        description:
+          type: string
+          nullable: true
+          example: 卵とチーズを使用したパスタ
+
+        selling_price:
+          type: string
+          pattern: '^[0-9]{1,10}(\.[0-9]{1,2})?$'
+          example: "1500.00"
+
+    ProductUpdate:
+      type: object
+
+      required:
+        - category_id
+        - code
+        - name
+        - selling_price
+        - is_active
+
+      properties:
+        category_id:
+          type: integer
+          format: int64
+          minimum: 1
+
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+
+        description:
+          type: string
+          nullable: true
+
+        selling_price:
+          type: string
+          pattern: '^[0-9]{1,10}(\.[0-9]{1,2})?$'
+
+        is_active:
+          type: boolean
+
+    ProductCategoryCreate:
+      type: object
+      required:
+        - store_id
+        - name
+        - sort_order
+
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: スープ
+
+        description:
+          type: string
+          nullable: true
+
+        sort_order:
+          type: integer
+          minimum: 0
+          maximum: 999999
+          example: 80
+
+    ProductCategoryUpdate:
+      type: object
+      required:
+        - name
+        - sort_order
+        - is_active
+
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+
+        description:
+          type: string
+          nullable: true
+
+        sort_order:
+          type: integer
+          minimum: 0
+          maximum: 999999
+
+        is_active:
+          type: boolean

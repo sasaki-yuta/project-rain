@@ -1,0 +1,101 @@
+services:
+
+  # ==============================
+  # Nginx / React Frontend
+  # ==============================
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+
+    container_name: restaurant-nginx
+
+    ports:
+      - "8081:80"
+
+    depends_on:
+      - backend
+      - swagger-ui
+
+    restart: unless-stopped
+
+
+  # ==============================
+  # Go Backend
+  # ==============================
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: restaurant-backend
+
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: ${TZ}
+
+    expose:
+      - "8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+
+  # ==============================
+  # PostgreSQL
+  # ==============================
+  postgres:
+    image: postgres:18-alpine
+
+    container_name: restaurant-postgres
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TZ: ${TZ}
+      PGTZ: ${TZ}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./database/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+    restart: unless-stopped
+
+  swagger-ui:
+    image: swaggerapi/swagger-ui:latest
+
+    container_name: restaurant-swagger-ui
+
+    environment:
+      SWAGGER_JSON: /spec/openapi.yaml
+      BASE_URL: /swagger
+
+    volumes:
+      - ./openapi/openapi.yaml:/spec/openapi.yaml:ro
+
+    expose:
+      - "8080"
+
+    restart: unless-stopped
+
+# ==============================
+# Persistent Storage
+# ==============================
+volumes:
+  postgres_data:
