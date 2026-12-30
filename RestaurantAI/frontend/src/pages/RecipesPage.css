@@ -1,0 +1,660 @@
+.recipes-page {
+  --rc-background: #101b2b;
+  --rc-panel: #1e3047;
+  --rc-border: #334155;
+  --rc-gold: #c9a96e;
+  --rc-muted: #94a3b8;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  color: #e2e8f0;
+}
+
+.recipes-page h1,
+.recipes-page h2,
+.recipes-page h3,
+.recipes-page h4 {
+  margin: 0;
+  color: #f8fafc;
+}
+
+.recipes-page h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+}
+
+.recipes-page h1 svg {
+  color: var(--rc-gold);
+}
+
+.recipes-page h2 {
+  font-size: 20px;
+}
+
+.recipes-page h3 {
+  font-size: 17px;
+}
+
+.recipes-page p {
+  margin: 6px 0;
+}
+
+.rc-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.rc-muted {
+  color: var(--rc-muted, #94a3b8);
+  font-size: 13px;
+}
+
+.rc-gold {
+  color: var(--rc-gold);
+  font-weight: 600;
+}
+
+.rc-positive {
+  color: #4ade80 !important;
+}
+
+.rc-danger {
+  color: #f87171 !important;
+}
+
+.rc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rc-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 13px;
+  border: 1px solid var(--rc-border);
+  border-radius: 7px;
+  background: var(--rc-background);
+  color: #e2e8f0;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+
+.rc-button:hover:not(:disabled) {
+  background: #334155;
+}
+
+.rc-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rc-primary {
+  background: var(--rc-gold);
+  color: #101b2b;
+  border-color: var(--rc-gold);
+  font-weight: 700;
+}
+
+.rc-primary:hover:not(:disabled) {
+  background: #ddc18d;
+}
+
+.rc-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.rc-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px;
+  background: var(--rc-panel);
+  border: 1px solid var(--rc-border);
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.rc-stat span {
+  color: var(--rc-muted);
+  font-size: 12px;
+}
+
+.rc-stat strong {
+  color: var(--rc-gold);
+  font-size: 24px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-stats-note {
+  margin-top: -12px !important;
+}
+
+.rc-panel {
+  background: var(--rc-panel);
+  border: 1px solid var(--rc-border);
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.rc-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) 1fr 1fr;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.recipes-page input:not([type="checkbox"]),
+.recipes-page select,
+.recipes-page textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: var(--rc-background);
+  color: #e2e8f0;
+  border: 1px solid var(--rc-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.recipes-page input:focus,
+.recipes-page select:focus,
+.recipes-page textarea:focus {
+  outline: 1px solid var(--rc-gold);
+  border-color: var(--rc-gold);
+}
+
+.recipes-page select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rc-search {
+  display: flex;
+  align-items: center;
+  background: var(--rc-background);
+  border: 1px solid var(--rc-border);
+  border-radius: 6px;
+  padding-left: 12px;
+  color: var(--rc-muted);
+}
+
+.rc-search input {
+  border: none !important;
+  background: transparent !important;
+}
+
+.rc-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.rc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rc-table th,
+.rc-table td {
+  padding: 13px 10px;
+  border-bottom: 1px solid var(--rc-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.rc-table th {
+  color: var(--rc-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rc-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-table tbody tr:hover {
+  background: #263b54;
+}
+
+.rc-product-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 150px;
+}
+
+.rc-product-name small {
+  color: var(--rc-muted);
+  font-size: 11px;
+}
+
+.rc-table-rate {
+  min-width: 75px;
+}
+
+.rc-table-rate strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.rc-rate-track {
+  height: 7px;
+  background: #334155;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.rc-rate-fill {
+  height: 100%;
+  background: var(--rc-gold);
+  border-radius: 10px;
+}
+
+.rc-rate-over {
+  background: #ef4444;
+}
+
+.rc-status {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.rc-status-active {
+  color: #4ade80;
+  background: #14532d55;
+}
+
+.rc-status-warning {
+  color: #fbbf24;
+  background: #78350f55;
+}
+
+.rc-status-inactive {
+  color: #94a3b8;
+  background: #334155;
+}
+
+.rc-error,
+.rc-success {
+  padding: 12px 15px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+
+.rc-error {
+  color: #fca5a5;
+  background: #7f1d1d33;
+  border: 1px solid #991b1b;
+}
+
+.rc-success {
+  color: #86efac;
+  background: #14532d33;
+  border: 1px solid #166534;
+}
+
+.rc-empty {
+  padding: 25px 10px;
+  text-align: center;
+  color: var(--rc-muted);
+}
+
+.rc-form-panel form {
+  margin-top: 20px;
+}
+
+.rc-form-panel fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.rc-form-panel label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.rc-editor-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.rc-editor-main,
+.rc-editor-side {
+  min-width: 0;
+}
+
+.rc-editor-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.rc-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.rc-full {
+  grid-column: 1 / -1;
+}
+
+.rc-form-panel textarea {
+  resize: vertical;
+}
+
+.rc-form-panel .rc-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+.rc-checkbox input {
+  accent-color: var(--rc-gold);
+}
+
+.rc-items-heading {
+  margin-top: 26px;
+  margin-bottom: 15px;
+}
+
+.rc-ingredient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rc-ingredient-card {
+  background: var(--rc-background);
+  border: 1px solid var(--rc-border);
+  border-radius: 9px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rc-ingredient-card .rc-form-grid {
+  margin-top: 0;
+}
+
+.rc-item-price {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.rc-item-price span {
+  color: var(--rc-muted);
+  font-size: 12px;
+}
+
+.rc-item-price strong {
+  color: var(--rc-gold);
+  font-size: 19px;
+}
+
+.rc-cost-panel {
+  background: var(--rc-background);
+  border: 1px solid var(--rc-border);
+  border-radius: 10px;
+  padding: 17px;
+}
+
+.rc-cost-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.rc-cost-grid .rc-stat {
+  padding: 12px;
+}
+
+.rc-cost-grid .rc-stat strong {
+  font-size: 19px;
+}
+
+.rc-rate-section {
+  margin: 18px 0 22px;
+}
+
+.rc-rate-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.rc-composition-bar {
+  display: flex;
+  height: 19px;
+  background: var(--rc-border);
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.rc-cost-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.rc-cost-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.rc-color-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rc-cost-item-name {
+  flex: 1;
+  min-width: 65px;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rc-cost-item-name small {
+  color: var(--rc-muted);
+  font-size: 10px;
+}
+
+.rc-item-graph {
+  flex: 0.8;
+  min-width: 25px;
+  height: 8px;
+  background: var(--rc-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.rc-item-graph > div {
+  height: 100%;
+}
+
+.rc-cost-amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rc-cost-percent {
+  min-width: 43px;
+  color: var(--rc-muted);
+  text-align: right;
+}
+
+.rc-calculate {
+  width: 100%;
+  border-color: var(--rc-gold);
+  color: var(--rc-gold);
+}
+
+.rc-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid var(--rc-border);
+  margin-top: 24px;
+  padding-top: 20px;
+}
+
+@media (max-width: 1200px) {
+  .rc-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rc-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .rc-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rc-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .recipes-page {
+    gap: 15px;
+  }
+
+  .rc-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rc-panel {
+    padding: 13px;
+  }
+
+  .rc-stat {
+    padding: 12px;
+  }
+
+  .rc-stat strong {
+    font-size: 19px;
+  }
+
+  .rc-form-grid,
+  .rc-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rc-table,
+  .rc-table tbody,
+  .rc-table tr,
+  .rc-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .rc-table thead {
+    display: none;
+  }
+
+  .rc-table tbody tr {
+    border: 1px solid var(--rc-border);
+    background: var(--rc-background);
+    border-radius: 9px;
+    margin-bottom: 13px;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  .rc-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    text-align: right;
+    padding: 9px 3px;
+  }
+
+  .rc-table td::before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--rc-muted);
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .rc-table td:first-child {
+    display: block;
+    text-align: left;
+  }
+
+  .rc-table td:first-child::before {
+    display: none;
+  }
+
+  .rc-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .rc-table-rate {
+    width: 100px;
+  }
+
+  .rc-form-actions .rc-button {
+    flex: 1;
+  }
+
+  .rc-item-graph {
+    display: none;
+  }
+
+  .rc-cost-panel {
+    padding: 12px;
+  }
+}

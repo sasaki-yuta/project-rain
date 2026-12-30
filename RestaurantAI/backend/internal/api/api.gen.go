@@ -197,6 +197,27 @@ func (e IngredientUpdateUnit) Valid() bool {
 	}
 }
 
+// Defines values for RecipeItemUnit.
+const (
+	RecipeItemUnitG     RecipeItemUnit = "g"
+	RecipeItemUnitMl    RecipeItemUnit = "ml"
+	RecipeItemUnitPiece RecipeItemUnit = "piece"
+)
+
+// Valid indicates whether the value is a known member of the RecipeItemUnit enum.
+func (e RecipeItemUnit) Valid() bool {
+	switch e {
+	case RecipeItemUnitG:
+		return true
+	case RecipeItemUnitMl:
+		return true
+	case RecipeItemUnitPiece:
+		return true
+	default:
+		return false
+	}
+}
+
 // Error defines model for Error.
 type Error struct {
 	Error string `json:"error"`
@@ -424,6 +445,136 @@ type ProductUpdate struct {
 	IsActive     bool    `json:"is_active"`
 	Name         string  `json:"name"`
 	SellingPrice string  `json:"selling_price"`
+}
+
+// Recipe defines model for Recipe.
+type Recipe struct {
+	CostPerServing     *string      `json:"cost_per_serving"`
+	CreatedAt          time.Time    `json:"created_at"`
+	FoodCostMargin     *string      `json:"food_cost_margin"`
+	FoodCostRate       *string      `json:"food_cost_rate"`
+	Id                 int64        `json:"id"`
+	IngredientCount    int64        `json:"ingredient_count"`
+	Instructions       *string      `json:"instructions"`
+	IsActive           bool         `json:"is_active"`
+	IsAvailable        bool         `json:"is_available"`
+	Items              []RecipeItem `json:"items"`
+	Name               string       `json:"name"`
+	Notes              *string      `json:"notes"`
+	PreparationMinutes *int         `json:"preparation_minutes"`
+	ProductCode        string       `json:"product_code"`
+	ProductId          int64        `json:"product_id"`
+	ProductName        string       `json:"product_name"`
+	SellingPrice       string       `json:"selling_price"`
+	Servings           string       `json:"servings"`
+	StoreId            int64        `json:"store_id"`
+	TotalRecipeCost    *string      `json:"total_recipe_cost"`
+	UpdatedAt          time.Time    `json:"updated_at"`
+}
+
+// RecipeCalculateRequest defines model for RecipeCalculateRequest.
+type RecipeCalculateRequest struct {
+	Items     []RecipeItemInput `json:"items"`
+	ProductId int64             `json:"product_id"`
+	Servings  string            `json:"servings"`
+	StoreId   int64             `json:"store_id"`
+}
+
+// RecipeCalculatedItem defines model for RecipeCalculatedItem.
+type RecipeCalculatedItem struct {
+	IngredientId     int64  `json:"ingredient_id"`
+	IngredientName   string `json:"ingredient_name"`
+	ItemCost         string `json:"item_cost"`
+	Quantity         string `json:"quantity"`
+	StandardUnitCost string `json:"standard_unit_cost"`
+	Unit             string `json:"unit"`
+}
+
+// RecipeCalculation defines model for RecipeCalculation.
+type RecipeCalculation struct {
+	CostPerServing  string                 `json:"cost_per_serving"`
+	FoodCostMargin  string                 `json:"food_cost_margin"`
+	FoodCostRate    *string                `json:"food_cost_rate"`
+	IngredientCount int64                  `json:"ingredient_count"`
+	Items           []RecipeCalculatedItem `json:"items"`
+	ProductId       int64                  `json:"product_id"`
+	SellingPrice    string                 `json:"selling_price"`
+	Servings        string                 `json:"servings"`
+	StoreId         int64                  `json:"store_id"`
+	TotalRecipeCost string                 `json:"total_recipe_cost"`
+}
+
+// RecipeCreate defines model for RecipeCreate.
+type RecipeCreate struct {
+	Instructions       *string           `json:"instructions"`
+	Items              []RecipeItemInput `json:"items"`
+	Name               string            `json:"name"`
+	Notes              *string           `json:"notes"`
+	PreparationMinutes *int              `json:"preparation_minutes"`
+	ProductId          int64             `json:"product_id"`
+	Servings           string            `json:"servings"`
+	StoreId            int64             `json:"store_id"`
+}
+
+// RecipeItem defines model for RecipeItem.
+type RecipeItem struct {
+	Id                 int64          `json:"id"`
+	IngredientCode     string         `json:"ingredient_code"`
+	IngredientId       int64          `json:"ingredient_id"`
+	IngredientIsActive bool           `json:"ingredient_is_active"`
+	IngredientName     string         `json:"ingredient_name"`
+	ItemCost           string         `json:"item_cost"`
+	Notes              *string        `json:"notes"`
+	Quantity           string         `json:"quantity"`
+	RecipeId           int64          `json:"recipe_id"`
+	SortOrder          int            `json:"sort_order"`
+	StandardUnitCost   string         `json:"standard_unit_cost"`
+	StoreId            int64          `json:"store_id"`
+	Unit               RecipeItemUnit `json:"unit"`
+}
+
+// RecipeItemUnit defines model for RecipeItem.Unit.
+type RecipeItemUnit string
+
+// RecipeItemInput defines model for RecipeItemInput.
+type RecipeItemInput struct {
+	IngredientId int64   `json:"ingredient_id"`
+	Notes        *string `json:"notes"`
+	Quantity     string  `json:"quantity"`
+	SortOrder    int     `json:"sort_order"`
+}
+
+// RecipeSummary defines model for RecipeSummary.
+type RecipeSummary struct {
+	CostPerServing  *string   `json:"cost_per_serving"`
+	CreatedAt       time.Time `json:"created_at"`
+	FoodCostMargin  *string   `json:"food_cost_margin"`
+	FoodCostRate    *string   `json:"food_cost_rate"`
+	Id              int64     `json:"id"`
+	IngredientCount int64     `json:"ingredient_count"`
+	IsActive        bool      `json:"is_active"`
+	IsAvailable     bool      `json:"is_available"`
+	Name            string    `json:"name"`
+	ProductCode     string    `json:"product_code"`
+	ProductId       int64     `json:"product_id"`
+	ProductName     string    `json:"product_name"`
+	SellingPrice    string    `json:"selling_price"`
+	Servings        string    `json:"servings"`
+	StoreId         int64     `json:"store_id"`
+	TotalRecipeCost *string   `json:"total_recipe_cost"`
+	UpdatedAt       time.Time `json:"updated_at"`
+}
+
+// RecipeUpdate defines model for RecipeUpdate.
+type RecipeUpdate struct {
+	Instructions       *string           `json:"instructions"`
+	IsActive           bool              `json:"is_active"`
+	Items              []RecipeItemInput `json:"items"`
+	Name               string            `json:"name"`
+	Notes              *string           `json:"notes"`
+	PreparationMinutes *int              `json:"preparation_minutes"`
+	ProductId          int64             `json:"product_id"`
+	Servings           string            `json:"servings"`
 }
 
 // Store defines model for Store.
@@ -714,6 +865,28 @@ type UpdateProductParams struct {
 	StoreId int64 `form:"store_id" json:"store_id"`
 }
 
+// GetRecipesParams defines parameters for GetRecipes.
+type GetRecipesParams struct {
+	StoreId       int64  `form:"store_id" json:"store_id"`
+	ProductId     *int64 `form:"product_id,omitempty" json:"product_id,omitempty"`
+	AvailableOnly *bool  `form:"available_only,omitempty" json:"available_only,omitempty"`
+}
+
+// DeleteRecipeParams defines parameters for DeleteRecipe.
+type DeleteRecipeParams struct {
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
+// GetRecipeParams defines parameters for GetRecipe.
+type GetRecipeParams struct {
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
+// UpdateRecipeParams defines parameters for UpdateRecipe.
+type UpdateRecipeParams struct {
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
 // GetSupplierIngredientsParams defines parameters for GetSupplierIngredients.
 type GetSupplierIngredientsParams struct {
 	StoreId       int64  `form:"store_id" json:"store_id"`
@@ -780,6 +953,15 @@ type CreateProductJSONRequestBody = ProductCreate
 
 // UpdateProductJSONRequestBody defines body for UpdateProduct for application/json ContentType.
 type UpdateProductJSONRequestBody = ProductUpdate
+
+// CreateRecipeJSONRequestBody defines body for CreateRecipe for application/json ContentType.
+type CreateRecipeJSONRequestBody = RecipeCreate
+
+// CalculateRecipeJSONRequestBody defines body for CalculateRecipe for application/json ContentType.
+type CalculateRecipeJSONRequestBody = RecipeCalculateRequest
+
+// UpdateRecipeJSONRequestBody defines body for UpdateRecipe for application/json ContentType.
+type UpdateRecipeJSONRequestBody = RecipeUpdate
 
 // CreateStoreJSONRequestBody defines body for CreateStore for application/json ContentType.
 type CreateStoreJSONRequestBody = StoreCreate
@@ -864,6 +1046,24 @@ type ServerInterface interface {
 	// UpdateProduct 商品更新
 	// (PUT /api/products/{id})
 	UpdateProduct(w http.ResponseWriter, r *http.Request, id int64, params UpdateProductParams)
+	// GetRecipes レシピ一覧取得
+	// (GET /api/recipes)
+	GetRecipes(w http.ResponseWriter, r *http.Request, params GetRecipesParams)
+	// CreateRecipe レシピ新規登録
+	// (POST /api/recipes)
+	CreateRecipe(w http.ResponseWriter, r *http.Request)
+	// CalculateRecipe 保存前のレシピ原価計算
+	// (POST /api/recipes/calculate)
+	CalculateRecipe(w http.ResponseWriter, r *http.Request)
+	// DeleteRecipe レシピ無効化
+	// (DELETE /api/recipes/{id})
+	DeleteRecipe(w http.ResponseWriter, r *http.Request, id int64, params DeleteRecipeParams)
+	// GetRecipe レシピ詳細取得
+	// (GET /api/recipes/{id})
+	GetRecipe(w http.ResponseWriter, r *http.Request, id int64, params GetRecipeParams)
+	// UpdateRecipe レシピ更新
+	// (PUT /api/recipes/{id})
+	UpdateRecipe(w http.ResponseWriter, r *http.Request, id int64, params UpdateRecipeParams)
 	// GetStores 店舗一覧取得
 	// (GET /api/stores)
 	GetStores(w http.ResponseWriter, r *http.Request)
@@ -1626,6 +1826,219 @@ func (siw *ServerInterfaceWrapper) UpdateProduct(w http.ResponseWriter, r *http.
 	handler.ServeHTTP(w, r)
 }
 
+// GetRecipes operation middleware
+func (siw *ServerInterfaceWrapper) GetRecipes(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetRecipesParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_id", r.URL.Query(), &params.ProductId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "available_only" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "available_only", r.URL.Query(), &params.AvailableOnly, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "available_only"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "available_only", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetRecipes(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateRecipe operation middleware
+func (siw *ServerInterfaceWrapper) CreateRecipe(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateRecipe(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CalculateRecipe operation middleware
+func (siw *ServerInterfaceWrapper) CalculateRecipe(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CalculateRecipe(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// DeleteRecipe operation middleware
+func (siw *ServerInterfaceWrapper) DeleteRecipe(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params DeleteRecipeParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DeleteRecipe(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetRecipe operation middleware
+func (siw *ServerInterfaceWrapper) GetRecipe(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetRecipeParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetRecipe(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateRecipe operation middleware
+func (siw *ServerInterfaceWrapper) UpdateRecipe(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateRecipeParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateRecipe(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetStores operation middleware
 func (siw *ServerInterfaceWrapper) GetStores(w http.ResponseWriter, r *http.Request) {
 
@@ -2273,6 +2686,12 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/supplier-ingredients/{id}", wrapper.DeleteSupplierIngredient)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/supplier-ingredients/{id}", wrapper.GetSupplierIngredient)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/supplier-ingredients/{id}", wrapper.UpdateSupplierIngredient)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/recipes", wrapper.GetRecipes)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/recipes", wrapper.CreateRecipe)
+	m.HandleFunc(http.MethodDelete+" "+options.BaseURL+"/api/recipes/{id}", wrapper.DeleteRecipe)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/recipes/{id}", wrapper.GetRecipe)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/recipes/{id}", wrapper.UpdateRecipe)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/recipes/calculate", wrapper.CalculateRecipe)
 
 	return m
 }
@@ -3444,6 +3863,346 @@ func (response UpdateProduct500JSONResponse) VisitUpdateProductResponse(w http.R
 	return err
 }
 
+type GetRecipesRequestObject struct {
+	Params GetRecipesParams
+}
+
+type GetRecipesResponseObject interface {
+	VisitGetRecipesResponse(w http.ResponseWriter) error
+}
+
+type GetRecipes200JSONResponse []RecipeSummary
+
+func (response GetRecipes200JSONResponse) VisitGetRecipesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetRecipes400JSONResponse Error
+
+func (response GetRecipes400JSONResponse) VisitGetRecipesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetRecipes500JSONResponse Error
+
+func (response GetRecipes500JSONResponse) VisitGetRecipesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateRecipeRequestObject struct {
+	Body *CreateRecipeJSONRequestBody
+}
+
+type CreateRecipeResponseObject interface {
+	VisitCreateRecipeResponse(w http.ResponseWriter) error
+}
+
+type CreateRecipe201JSONResponse Recipe
+
+func (response CreateRecipe201JSONResponse) VisitCreateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateRecipe400JSONResponse Error
+
+func (response CreateRecipe400JSONResponse) VisitCreateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateRecipe409JSONResponse Error
+
+func (response CreateRecipe409JSONResponse) VisitCreateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateRecipe500JSONResponse Error
+
+func (response CreateRecipe500JSONResponse) VisitCreateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CalculateRecipeRequestObject struct {
+	Body *CalculateRecipeJSONRequestBody
+}
+
+type CalculateRecipeResponseObject interface {
+	VisitCalculateRecipeResponse(w http.ResponseWriter) error
+}
+
+type CalculateRecipe200JSONResponse RecipeCalculation
+
+func (response CalculateRecipe200JSONResponse) VisitCalculateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CalculateRecipe400JSONResponse Error
+
+func (response CalculateRecipe400JSONResponse) VisitCalculateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CalculateRecipe500JSONResponse Error
+
+func (response CalculateRecipe500JSONResponse) VisitCalculateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteRecipeRequestObject struct {
+	Id     int64 `json:"id"`
+	Params DeleteRecipeParams
+}
+
+type DeleteRecipeResponseObject interface {
+	VisitDeleteRecipeResponse(w http.ResponseWriter) error
+}
+
+type DeleteRecipe204Response struct {
+}
+
+func (response DeleteRecipe204Response) VisitDeleteRecipeResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DeleteRecipe404JSONResponse Error
+
+func (response DeleteRecipe404JSONResponse) VisitDeleteRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type DeleteRecipe500JSONResponse Error
+
+func (response DeleteRecipe500JSONResponse) VisitDeleteRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetRecipeRequestObject struct {
+	Id     int64 `json:"id"`
+	Params GetRecipeParams
+}
+
+type GetRecipeResponseObject interface {
+	VisitGetRecipeResponse(w http.ResponseWriter) error
+}
+
+type GetRecipe200JSONResponse Recipe
+
+func (response GetRecipe200JSONResponse) VisitGetRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetRecipe404JSONResponse Error
+
+func (response GetRecipe404JSONResponse) VisitGetRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetRecipe500JSONResponse Error
+
+func (response GetRecipe500JSONResponse) VisitGetRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateRecipeRequestObject struct {
+	Id     int64 `json:"id"`
+	Params UpdateRecipeParams
+	Body   *UpdateRecipeJSONRequestBody
+}
+
+type UpdateRecipeResponseObject interface {
+	VisitUpdateRecipeResponse(w http.ResponseWriter) error
+}
+
+type UpdateRecipe200JSONResponse Recipe
+
+func (response UpdateRecipe200JSONResponse) VisitUpdateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateRecipe400JSONResponse Error
+
+func (response UpdateRecipe400JSONResponse) VisitUpdateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateRecipe404JSONResponse Error
+
+func (response UpdateRecipe404JSONResponse) VisitUpdateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateRecipe409JSONResponse Error
+
+func (response UpdateRecipe409JSONResponse) VisitUpdateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateRecipe500JSONResponse Error
+
+func (response UpdateRecipe500JSONResponse) VisitUpdateRecipeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetStoresRequestObject struct {
 }
 
@@ -4333,6 +5092,24 @@ type StrictServerInterface interface {
 	// UpdateProduct 商品更新
 	// (PUT /api/products/{id})
 	UpdateProduct(ctx context.Context, request UpdateProductRequestObject) (UpdateProductResponseObject, error)
+	// GetRecipes レシピ一覧取得
+	// (GET /api/recipes)
+	GetRecipes(ctx context.Context, request GetRecipesRequestObject) (GetRecipesResponseObject, error)
+	// CreateRecipe レシピ新規登録
+	// (POST /api/recipes)
+	CreateRecipe(ctx context.Context, request CreateRecipeRequestObject) (CreateRecipeResponseObject, error)
+	// CalculateRecipe 保存前のレシピ原価計算
+	// (POST /api/recipes/calculate)
+	CalculateRecipe(ctx context.Context, request CalculateRecipeRequestObject) (CalculateRecipeResponseObject, error)
+	// DeleteRecipe レシピ無効化
+	// (DELETE /api/recipes/{id})
+	DeleteRecipe(ctx context.Context, request DeleteRecipeRequestObject) (DeleteRecipeResponseObject, error)
+	// GetRecipe レシピ詳細取得
+	// (GET /api/recipes/{id})
+	GetRecipe(ctx context.Context, request GetRecipeRequestObject) (GetRecipeResponseObject, error)
+	// UpdateRecipe レシピ更新
+	// (PUT /api/recipes/{id})
+	UpdateRecipe(ctx context.Context, request UpdateRecipeRequestObject) (UpdateRecipeResponseObject, error)
 	// GetStores 店舗一覧取得
 	// (GET /api/stores)
 	GetStores(ctx context.Context, request GetStoresRequestObject) (GetStoresResponseObject, error)
@@ -5019,6 +5796,182 @@ func (sh *strictHandler) UpdateProduct(w http.ResponseWriter, r *http.Request, i
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateProductResponseObject); ok {
 		if err := validResponse.VisitUpdateProductResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetRecipes operation middleware
+func (sh *strictHandler) GetRecipes(w http.ResponseWriter, r *http.Request, params GetRecipesParams) {
+	var request GetRecipesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetRecipes(ctx, request.(GetRecipesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetRecipes")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetRecipesResponseObject); ok {
+		if err := validResponse.VisitGetRecipesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateRecipe operation middleware
+func (sh *strictHandler) CreateRecipe(w http.ResponseWriter, r *http.Request) {
+	var request CreateRecipeRequestObject
+
+	var body CreateRecipeJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateRecipe(ctx, request.(CreateRecipeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateRecipe")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateRecipeResponseObject); ok {
+		if err := validResponse.VisitCreateRecipeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CalculateRecipe operation middleware
+func (sh *strictHandler) CalculateRecipe(w http.ResponseWriter, r *http.Request) {
+	var request CalculateRecipeRequestObject
+
+	var body CalculateRecipeJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CalculateRecipe(ctx, request.(CalculateRecipeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CalculateRecipe")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CalculateRecipeResponseObject); ok {
+		if err := validResponse.VisitCalculateRecipeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// DeleteRecipe operation middleware
+func (sh *strictHandler) DeleteRecipe(w http.ResponseWriter, r *http.Request, id int64, params DeleteRecipeParams) {
+	var request DeleteRecipeRequestObject
+
+	request.Id = id
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.DeleteRecipe(ctx, request.(DeleteRecipeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DeleteRecipe")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DeleteRecipeResponseObject); ok {
+		if err := validResponse.VisitDeleteRecipeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetRecipe operation middleware
+func (sh *strictHandler) GetRecipe(w http.ResponseWriter, r *http.Request, id int64, params GetRecipeParams) {
+	var request GetRecipeRequestObject
+
+	request.Id = id
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetRecipe(ctx, request.(GetRecipeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetRecipe")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetRecipeResponseObject); ok {
+		if err := validResponse.VisitGetRecipeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateRecipe operation middleware
+func (sh *strictHandler) UpdateRecipe(w http.ResponseWriter, r *http.Request, id int64, params UpdateRecipeParams) {
+	var request UpdateRecipeRequestObject
+
+	request.Id = id
+	request.Params = params
+
+	var body UpdateRecipeJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.UpdateRecipe(ctx, request.(UpdateRecipeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateRecipe")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateRecipeResponseObject); ok {
+		if err := validResponse.VisitUpdateRecipeResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

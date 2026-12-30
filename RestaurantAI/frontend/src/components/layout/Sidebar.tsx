@@ -109,7 +109,7 @@ export default function Sidebar({
       </nav>
 
       <div className="sidebar-footer">
-        Restaurant AI v0.9.0
+        Restaurant AI v0.10.0
       </div>
     </aside>
   )

@@ -306,6 +306,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/recipes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** レシピ一覧取得 */
+        get: operations["getRecipes"];
+        put?: never;
+        /** レシピ新規登録 */
+        post: operations["createRecipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recipes/{id}": {
+        parameters: {
+            query: {
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        /** レシピ詳細取得 */
+        get: operations["getRecipe"];
+        /** レシピ更新 */
+        put: operations["updateRecipe"];
+        post?: never;
+        /** レシピ無効化 */
+        delete: operations["deleteRecipe"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/recipes/calculate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 保存前のレシピ原価計算 */
+        post: operations["calculateRecipe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -688,6 +746,142 @@ export interface components {
             created_at: string;
             /** Format: date-time */
             updated_at: string;
+        };
+        RecipeItemInput: {
+            /** Format: int64 */
+            ingredient_id: number;
+            quantity: string;
+            sort_order: number;
+            notes?: string | null;
+        };
+        RecipeItem: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            recipe_id: number;
+            /** Format: int64 */
+            ingredient_id: number;
+            ingredient_code: string;
+            ingredient_name: string;
+            /** @enum {string} */
+            unit: "g" | "ml" | "piece";
+            quantity: string;
+            standard_unit_cost: string;
+            item_cost: string;
+            ingredient_is_active: boolean;
+            sort_order: number;
+            notes: string | null;
+        };
+        RecipeCreate: {
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            product_id: number;
+            name: string;
+            servings: string;
+            instructions?: string | null;
+            preparation_minutes?: number | null;
+            notes?: string | null;
+            items: components["schemas"]["RecipeItemInput"][];
+        };
+        RecipeUpdate: {
+            /** Format: int64 */
+            product_id: number;
+            name: string;
+            servings: string;
+            instructions?: string | null;
+            preparation_minutes?: number | null;
+            notes?: string | null;
+            items: components["schemas"]["RecipeItemInput"][];
+            is_active: boolean;
+        };
+        RecipeSummary: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            product_id: number;
+            product_code: string;
+            product_name: string;
+            name: string;
+            servings: string;
+            selling_price: string;
+            /** Format: int64 */
+            ingredient_count: number;
+            total_recipe_cost: string | null;
+            cost_per_serving: string | null;
+            food_cost_margin: string | null;
+            food_cost_rate: string | null;
+            is_active: boolean;
+            is_available: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        Recipe: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            product_id: number;
+            product_code: string;
+            product_name: string;
+            name: string;
+            servings: string;
+            selling_price: string;
+            /** Format: int64 */
+            ingredient_count: number;
+            total_recipe_cost: string | null;
+            cost_per_serving: string | null;
+            food_cost_margin: string | null;
+            food_cost_rate: string | null;
+            is_active: boolean;
+            is_available: boolean;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+            instructions: string | null;
+            preparation_minutes: number | null;
+            notes: string | null;
+            items: components["schemas"]["RecipeItem"][];
+        };
+        RecipeCalculateRequest: {
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            product_id: number;
+            servings: string;
+            items: components["schemas"]["RecipeItemInput"][];
+        };
+        RecipeCalculatedItem: {
+            /** Format: int64 */
+            ingredient_id: number;
+            ingredient_name: string;
+            unit: string;
+            quantity: string;
+            standard_unit_cost: string;
+            item_cost: string;
+        };
+        RecipeCalculation: {
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            product_id: number;
+            selling_price: string;
+            servings: string;
+            /** Format: int64 */
+            ingredient_count: number;
+            total_recipe_cost: string;
+            cost_per_serving: string;
+            food_cost_margin: string;
+            food_cost_rate: string | null;
+            items: components["schemas"]["RecipeCalculatedItem"][];
         };
     };
     responses: never;
@@ -2322,6 +2516,287 @@ export interface operations {
             };
             /** @description 仕入条件が存在しない */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getRecipes: {
+        parameters: {
+            query: {
+                store_id: number;
+                product_id?: number;
+                available_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description レシピ一覧 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipeSummary"][];
+                };
+            };
+            /** @description 不正な入力 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createRecipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecipeCreate"];
+            };
+        };
+        responses: {
+            /** @description 登録成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recipe"];
+                };
+            };
+            /** @description 不正な入力 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 重複登録 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getRecipe: {
+        parameters: {
+            query: {
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description レシピ詳細 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recipe"];
+                };
+            };
+            /** @description レシピが存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    updateRecipe: {
+        parameters: {
+            query: {
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecipeUpdate"];
+            };
+        };
+        responses: {
+            /** @description 更新成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recipe"];
+                };
+            };
+            /** @description 不正な入力 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description レシピが存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description データ競合 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    deleteRecipe: {
+        parameters: {
+            query: {
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 無効化成功 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description レシピが存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    calculateRecipe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RecipeCalculateRequest"];
+            };
+        };
+        responses: {
+            /** @description 原価計算結果 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RecipeCalculation"];
+                };
+            };
+            /** @description 不正な入力 */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

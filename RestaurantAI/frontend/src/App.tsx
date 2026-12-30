@@ -11,6 +11,7 @@ import IngredientsPage from './pages/IngredientsPage'
 import StoresPage from './pages/StoresPage'
 import SuppliersPage from './pages/SuppliersPage'
 import SupplierIngredientsPage from './pages/SupplierIngredientsPage'
+import RecipesPage from './pages/RecipesPage'
 
 import './styles/layout.css'
 
@@ -48,15 +49,16 @@ export default function App() {
               path="suppliers"
               element={<SuppliersPage />}
             />
-            
+
             <Route
               path="supplier-ingredients"
               element={<SupplierIngredientsPage />}
             />
 
-            <Route path="recipes" element={
-              <PlaceholderPage title="レシピ管理" />
-            } />
+            <Route
+              path="recipes"
+              element={<RecipesPage />}
+            />
 
             <Route path="inventory" element={
               <PlaceholderPage title="在庫管理" />
