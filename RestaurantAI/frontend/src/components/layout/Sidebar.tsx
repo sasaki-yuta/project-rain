@@ -10,6 +10,7 @@ import {
   BookOpen,
   Package,
   ShoppingCart,
+  Receipt,
   ChartNoAxesCombined,
   Calculator,
   Brain,
@@ -44,9 +45,10 @@ const menus = [
     title: '店舗運営',
     items: [
       { path: '/recipes', label: 'レシピ管理', icon: BookOpen },
+      { path: '/sales', label: '売上管理', icon: Receipt },
+      { path: '/sales-analysis', label: '売上分析', icon: ChartNoAxesCombined },
       { path: '/inventory', label: '在庫管理', icon: Package },
       { path: '/purchases', label: '仕入れ管理', icon: ShoppingCart },
-      { path: '/sales', label: '売上管理', icon: ChartNoAxesCombined },
     ],
   },
   {
@@ -109,7 +111,7 @@ export default function Sidebar({
       </nav>
 
       <div className="sidebar-footer">
-        Restaurant AI v0.10.0
+        Restaurant AI v0.11.0
       </div>
     </aside>
   )

@@ -12,6 +12,8 @@ import StoresPage from './pages/StoresPage'
 import SuppliersPage from './pages/SuppliersPage'
 import SupplierIngredientsPage from './pages/SupplierIngredientsPage'
 import RecipesPage from './pages/RecipesPage'
+import SalesPage from './pages/SalesPage'
+import SalesAnalysisPage from './pages/SalesAnalysisPage'
 
 import './styles/layout.css'
 
@@ -60,16 +62,22 @@ export default function App() {
               element={<RecipesPage />}
             />
 
+            <Route
+              path="sales"
+              element={<SalesPage />}
+            />
+
+            <Route
+              path="sales-analysis"
+              element={<SalesAnalysisPage />}
+            />
+
             <Route path="inventory" element={
               <PlaceholderPage title="在庫管理" />
             } />
 
             <Route path="purchases" element={
               <PlaceholderPage title="仕入れ管理" />
-            } />
-
-            <Route path="sales" element={
-              <PlaceholderPage title="売上管理" />
             } />
 
             <Route path="simulation" element={

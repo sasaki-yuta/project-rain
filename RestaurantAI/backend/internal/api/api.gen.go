@@ -10,6 +10,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"time"
 
@@ -212,6 +213,288 @@ func (e RecipeItemUnit) Valid() bool {
 	case RecipeItemUnitMl:
 		return true
 	case RecipeItemUnitPiece:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SalePaymentMethod.
+const (
+	SalePaymentMethodCash            SalePaymentMethod = "cash"
+	SalePaymentMethodCreditCard      SalePaymentMethod = "credit_card"
+	SalePaymentMethodElectronicMoney SalePaymentMethod = "electronic_money"
+	SalePaymentMethodOther           SalePaymentMethod = "other"
+	SalePaymentMethodQrPayment       SalePaymentMethod = "qr_payment"
+	SalePaymentMethodUnknown         SalePaymentMethod = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the SalePaymentMethod enum.
+func (e SalePaymentMethod) Valid() bool {
+	switch e {
+	case SalePaymentMethodCash:
+		return true
+	case SalePaymentMethodCreditCard:
+		return true
+	case SalePaymentMethodElectronicMoney:
+		return true
+	case SalePaymentMethodOther:
+		return true
+	case SalePaymentMethodQrPayment:
+		return true
+	case SalePaymentMethodUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SaleStatus.
+const (
+	SaleStatusCancelled SaleStatus = "cancelled"
+	SaleStatusCompleted SaleStatus = "completed"
+)
+
+// Valid indicates whether the value is a known member of the SaleStatus enum.
+func (e SaleStatus) Valid() bool {
+	switch e {
+	case SaleStatusCancelled:
+		return true
+	case SaleStatusCompleted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SaleCreatePaymentMethod.
+const (
+	SaleCreatePaymentMethodCash            SaleCreatePaymentMethod = "cash"
+	SaleCreatePaymentMethodCreditCard      SaleCreatePaymentMethod = "credit_card"
+	SaleCreatePaymentMethodElectronicMoney SaleCreatePaymentMethod = "electronic_money"
+	SaleCreatePaymentMethodOther           SaleCreatePaymentMethod = "other"
+	SaleCreatePaymentMethodQrPayment       SaleCreatePaymentMethod = "qr_payment"
+	SaleCreatePaymentMethodUnknown         SaleCreatePaymentMethod = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the SaleCreatePaymentMethod enum.
+func (e SaleCreatePaymentMethod) Valid() bool {
+	switch e {
+	case SaleCreatePaymentMethodCash:
+		return true
+	case SaleCreatePaymentMethodCreditCard:
+		return true
+	case SaleCreatePaymentMethodElectronicMoney:
+		return true
+	case SaleCreatePaymentMethodOther:
+		return true
+	case SaleCreatePaymentMethodQrPayment:
+		return true
+	case SaleCreatePaymentMethodUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SaleItemCostStatus.
+const (
+	SaleItemCostStatusCalculated  SaleItemCostStatus = "calculated"
+	SaleItemCostStatusUnavailable SaleItemCostStatus = "unavailable"
+)
+
+// Valid indicates whether the value is a known member of the SaleItemCostStatus enum.
+func (e SaleItemCostStatus) Valid() bool {
+	switch e {
+	case SaleItemCostStatusCalculated:
+		return true
+	case SaleItemCostStatusUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SaleItemIngredientUnit.
+const (
+	SaleItemIngredientUnitG     SaleItemIngredientUnit = "g"
+	SaleItemIngredientUnitMl    SaleItemIngredientUnit = "ml"
+	SaleItemIngredientUnitPiece SaleItemIngredientUnit = "piece"
+)
+
+// Valid indicates whether the value is a known member of the SaleItemIngredientUnit enum.
+func (e SaleItemIngredientUnit) Valid() bool {
+	switch e {
+	case SaleItemIngredientUnitG:
+		return true
+	case SaleItemIngredientUnitMl:
+		return true
+	case SaleItemIngredientUnitPiece:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SalePreviewPaymentMethod.
+const (
+	SalePreviewPaymentMethodCash            SalePreviewPaymentMethod = "cash"
+	SalePreviewPaymentMethodCreditCard      SalePreviewPaymentMethod = "credit_card"
+	SalePreviewPaymentMethodElectronicMoney SalePreviewPaymentMethod = "electronic_money"
+	SalePreviewPaymentMethodOther           SalePreviewPaymentMethod = "other"
+	SalePreviewPaymentMethodQrPayment       SalePreviewPaymentMethod = "qr_payment"
+	SalePreviewPaymentMethodUnknown         SalePreviewPaymentMethod = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the SalePreviewPaymentMethod enum.
+func (e SalePreviewPaymentMethod) Valid() bool {
+	switch e {
+	case SalePreviewPaymentMethodCash:
+		return true
+	case SalePreviewPaymentMethodCreditCard:
+		return true
+	case SalePreviewPaymentMethodElectronicMoney:
+		return true
+	case SalePreviewPaymentMethodOther:
+		return true
+	case SalePreviewPaymentMethodQrPayment:
+		return true
+	case SalePreviewPaymentMethodUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SalePreviewIngredientUnit.
+const (
+	SalePreviewIngredientUnitG     SalePreviewIngredientUnit = "g"
+	SalePreviewIngredientUnitMl    SalePreviewIngredientUnit = "ml"
+	SalePreviewIngredientUnitPiece SalePreviewIngredientUnit = "piece"
+)
+
+// Valid indicates whether the value is a known member of the SalePreviewIngredientUnit enum.
+func (e SalePreviewIngredientUnit) Valid() bool {
+	switch e {
+	case SalePreviewIngredientUnitG:
+		return true
+	case SalePreviewIngredientUnitMl:
+		return true
+	case SalePreviewIngredientUnitPiece:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SalePreviewItemCostStatus.
+const (
+	SalePreviewItemCostStatusCalculated  SalePreviewItemCostStatus = "calculated"
+	SalePreviewItemCostStatusUnavailable SalePreviewItemCostStatus = "unavailable"
+)
+
+// Valid indicates whether the value is a known member of the SalePreviewItemCostStatus enum.
+func (e SalePreviewItemCostStatus) Valid() bool {
+	switch e {
+	case SalePreviewItemCostStatusCalculated:
+		return true
+	case SalePreviewItemCostStatusUnavailable:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SalePreviewRequestPaymentMethod.
+const (
+	SalePreviewRequestPaymentMethodCash            SalePreviewRequestPaymentMethod = "cash"
+	SalePreviewRequestPaymentMethodCreditCard      SalePreviewRequestPaymentMethod = "credit_card"
+	SalePreviewRequestPaymentMethodElectronicMoney SalePreviewRequestPaymentMethod = "electronic_money"
+	SalePreviewRequestPaymentMethodOther           SalePreviewRequestPaymentMethod = "other"
+	SalePreviewRequestPaymentMethodQrPayment       SalePreviewRequestPaymentMethod = "qr_payment"
+	SalePreviewRequestPaymentMethodUnknown         SalePreviewRequestPaymentMethod = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the SalePreviewRequestPaymentMethod enum.
+func (e SalePreviewRequestPaymentMethod) Valid() bool {
+	switch e {
+	case SalePreviewRequestPaymentMethodCash:
+		return true
+	case SalePreviewRequestPaymentMethodCreditCard:
+		return true
+	case SalePreviewRequestPaymentMethodElectronicMoney:
+		return true
+	case SalePreviewRequestPaymentMethodOther:
+		return true
+	case SalePreviewRequestPaymentMethodQrPayment:
+		return true
+	case SalePreviewRequestPaymentMethodUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SaleSummaryPaymentMethod.
+const (
+	SaleSummaryPaymentMethodCash            SaleSummaryPaymentMethod = "cash"
+	SaleSummaryPaymentMethodCreditCard      SaleSummaryPaymentMethod = "credit_card"
+	SaleSummaryPaymentMethodElectronicMoney SaleSummaryPaymentMethod = "electronic_money"
+	SaleSummaryPaymentMethodOther           SaleSummaryPaymentMethod = "other"
+	SaleSummaryPaymentMethodQrPayment       SaleSummaryPaymentMethod = "qr_payment"
+	SaleSummaryPaymentMethodUnknown         SaleSummaryPaymentMethod = "unknown"
+)
+
+// Valid indicates whether the value is a known member of the SaleSummaryPaymentMethod enum.
+func (e SaleSummaryPaymentMethod) Valid() bool {
+	switch e {
+	case SaleSummaryPaymentMethodCash:
+		return true
+	case SaleSummaryPaymentMethodCreditCard:
+		return true
+	case SaleSummaryPaymentMethodElectronicMoney:
+		return true
+	case SaleSummaryPaymentMethodOther:
+		return true
+	case SaleSummaryPaymentMethodQrPayment:
+		return true
+	case SaleSummaryPaymentMethodUnknown:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SaleSummaryStatus.
+const (
+	SaleSummaryStatusCancelled SaleSummaryStatus = "cancelled"
+	SaleSummaryStatusCompleted SaleSummaryStatus = "completed"
+)
+
+// Valid indicates whether the value is a known member of the SaleSummaryStatus enum.
+func (e SaleSummaryStatus) Valid() bool {
+	switch e {
+	case SaleSummaryStatusCancelled:
+		return true
+	case SaleSummaryStatusCompleted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetSalesParamsStatus.
+const (
+	GetSalesParamsStatusCancelled GetSalesParamsStatus = "cancelled"
+	GetSalesParamsStatusCompleted GetSalesParamsStatus = "completed"
+)
+
+// Valid indicates whether the value is a known member of the GetSalesParamsStatus enum.
+func (e GetSalesParamsStatus) Valid() bool {
+	switch e {
+	case GetSalesParamsStatusCancelled:
+		return true
+	case GetSalesParamsStatusCompleted:
 		return true
 	default:
 		return false
@@ -577,6 +860,265 @@ type RecipeUpdate struct {
 	Servings           string            `json:"servings"`
 }
 
+// Sale defines model for Sale.
+type Sale struct {
+	BusinessDate       openapi_types.Date `json:"business_date"`
+	CancellationReason *string            `json:"cancellation_reason"`
+	CancelledAt        *time.Time         `json:"cancelled_at"`
+	CreatedAt          time.Time          `json:"created_at"`
+	CustomerCount      *int               `json:"customer_count"`
+	Id                 int64              `json:"id"`
+	Items              []SaleItem         `json:"items"`
+	Notes              *string            `json:"notes"`
+	PaymentMethod      SalePaymentMethod  `json:"payment_method"`
+	SaleNumber         string             `json:"sale_number"`
+	SoldAt             time.Time          `json:"sold_at"`
+	Status             SaleStatus         `json:"status"`
+	StoreId            int64              `json:"store_id"`
+	Totals             SaleTotals         `json:"totals"`
+	UpdatedAt          time.Time          `json:"updated_at"`
+}
+
+// SalePaymentMethod defines model for Sale.PaymentMethod.
+type SalePaymentMethod string
+
+// SaleStatus defines model for Sale.Status.
+type SaleStatus string
+
+// SaleCancelRequest defines model for SaleCancelRequest.
+type SaleCancelRequest struct {
+	// Reason Example: 会計入力ミス
+	Reason string `json:"reason"`
+}
+
+// SaleCreate defines model for SaleCreate.
+type SaleCreate struct {
+	CustomerCount *int                    `json:"customer_count"`
+	Items         []SaleItemInput         `json:"items"`
+	Notes         *string                 `json:"notes"`
+	PaymentMethod SaleCreatePaymentMethod `json:"payment_method"`
+	SoldAt        *time.Time              `json:"sold_at,omitempty"`
+	StoreId       int64                   `json:"store_id"`
+}
+
+// SaleCreatePaymentMethod defines model for SaleCreate.PaymentMethod.
+type SaleCreatePaymentMethod string
+
+// SaleItem defines model for SaleItem.
+type SaleItem struct {
+	CostStatus     SaleItemCostStatus   `json:"cost_status"`
+	CreatedAt      time.Time            `json:"created_at"`
+	DiscountAmount string               `json:"discount_amount"`
+	FoodCostAmount *string              `json:"food_cost_amount"`
+	FoodCostMargin *string              `json:"food_cost_margin"`
+	GrossAmount    string               `json:"gross_amount"`
+	Id             int64                `json:"id"`
+	Ingredients    []SaleItemIngredient `json:"ingredients"`
+	NetAmount      string               `json:"net_amount"`
+	Notes          *string              `json:"notes"`
+	ProductCode    string               `json:"product_code"`
+	ProductId      int64                `json:"product_id"`
+	ProductName    string               `json:"product_name"`
+	Quantity       int                  `json:"quantity"`
+	RecipeId       *int64               `json:"recipe_id"`
+	RecipeName     *string              `json:"recipe_name"`
+	SaleId         int64                `json:"sale_id"`
+	SortOrder      int                  `json:"sort_order"`
+	StoreId        int64                `json:"store_id"`
+	UnitFoodCost   *string              `json:"unit_food_cost"`
+	UnitPrice      string               `json:"unit_price"`
+}
+
+// SaleItemCostStatus defines model for SaleItem.CostStatus.
+type SaleItemCostStatus string
+
+// SaleItemIngredient defines model for SaleItemIngredient.
+type SaleItemIngredient struct {
+	CreatedAt        time.Time              `json:"created_at"`
+	FoodCostAmount   string                 `json:"food_cost_amount"`
+	Id               int64                  `json:"id"`
+	IngredientCode   string                 `json:"ingredient_code"`
+	IngredientId     int64                  `json:"ingredient_id"`
+	IngredientName   string                 `json:"ingredient_name"`
+	Quantity         string                 `json:"quantity"`
+	SaleItemId       int64                  `json:"sale_item_id"`
+	StandardUnitCost string                 `json:"standard_unit_cost"`
+	StoreId          int64                  `json:"store_id"`
+	Unit             SaleItemIngredientUnit `json:"unit"`
+}
+
+// SaleItemIngredientUnit defines model for SaleItemIngredient.Unit.
+type SaleItemIngredientUnit string
+
+// SaleItemInput defines model for SaleItemInput.
+type SaleItemInput struct {
+	// DiscountAmount Example: 0.00
+	DiscountAmount *string `json:"discount_amount,omitempty"`
+	Notes          *string `json:"notes"`
+	ProductId      int64   `json:"product_id"`
+	Quantity       int     `json:"quantity"`
+
+	// UnitPrice Example: 1200.00
+	UnitPrice *string `json:"unit_price,omitempty"`
+}
+
+// SaleList defines model for SaleList.
+type SaleList struct {
+	Items      []SaleSummary `json:"items"`
+	Limit      int           `json:"limit"`
+	Offset     int64         `json:"offset"`
+	TotalCount int64         `json:"total_count"`
+}
+
+// SalePreview defines model for SalePreview.
+type SalePreview struct {
+	BusinessDate  openapi_types.Date       `json:"business_date"`
+	CustomerCount *int                     `json:"customer_count"`
+	Items         []SalePreviewItem        `json:"items"`
+	Notes         *string                  `json:"notes"`
+	PaymentMethod SalePreviewPaymentMethod `json:"payment_method"`
+	SoldAt        time.Time                `json:"sold_at"`
+	StoreId       int64                    `json:"store_id"`
+	Totals        SaleTotals               `json:"totals"`
+}
+
+// SalePreviewPaymentMethod defines model for SalePreview.PaymentMethod.
+type SalePreviewPaymentMethod string
+
+// SalePreviewIngredient defines model for SalePreviewIngredient.
+type SalePreviewIngredient struct {
+	FoodCostAmount   string                    `json:"food_cost_amount"`
+	IngredientCode   string                    `json:"ingredient_code"`
+	IngredientId     int64                     `json:"ingredient_id"`
+	IngredientName   string                    `json:"ingredient_name"`
+	Quantity         string                    `json:"quantity"`
+	StandardUnitCost string                    `json:"standard_unit_cost"`
+	Unit             SalePreviewIngredientUnit `json:"unit"`
+}
+
+// SalePreviewIngredientUnit defines model for SalePreviewIngredient.Unit.
+type SalePreviewIngredientUnit string
+
+// SalePreviewItem defines model for SalePreviewItem.
+type SalePreviewItem struct {
+	CostStatus     SalePreviewItemCostStatus `json:"cost_status"`
+	DiscountAmount string                    `json:"discount_amount"`
+	FoodCostAmount *string                   `json:"food_cost_amount"`
+	FoodCostMargin *string                   `json:"food_cost_margin"`
+	GrossAmount    string                    `json:"gross_amount"`
+	Ingredients    []SalePreviewIngredient   `json:"ingredients"`
+	NetAmount      string                    `json:"net_amount"`
+	Notes          *string                   `json:"notes"`
+	ProductCode    string                    `json:"product_code"`
+	ProductId      int64                     `json:"product_id"`
+	ProductName    string                    `json:"product_name"`
+	Quantity       int                       `json:"quantity"`
+	RecipeId       *int64                    `json:"recipe_id"`
+	RecipeName     *string                   `json:"recipe_name"`
+	SortOrder      int                       `json:"sort_order"`
+	UnitFoodCost   *string                   `json:"unit_food_cost"`
+	UnitPrice      string                    `json:"unit_price"`
+}
+
+// SalePreviewItemCostStatus defines model for SalePreviewItem.CostStatus.
+type SalePreviewItemCostStatus string
+
+// SalePreviewRequest defines model for SalePreviewRequest.
+type SalePreviewRequest struct {
+	CustomerCount *int                            `json:"customer_count"`
+	Items         []SaleItemInput                 `json:"items"`
+	Notes         *string                         `json:"notes"`
+	PaymentMethod SalePreviewRequestPaymentMethod `json:"payment_method"`
+	SoldAt        *time.Time                      `json:"sold_at,omitempty"`
+	StoreId       int64                           `json:"store_id"`
+}
+
+// SalePreviewRequestPaymentMethod defines model for SalePreviewRequest.PaymentMethod.
+type SalePreviewRequestPaymentMethod string
+
+// SaleSummary defines model for SaleSummary.
+type SaleSummary struct {
+	BusinessDate       openapi_types.Date       `json:"business_date"`
+	CancellationReason *string                  `json:"cancellation_reason"`
+	CancelledAt        *time.Time               `json:"cancelled_at"`
+	CreatedAt          time.Time                `json:"created_at"`
+	CustomerCount      *int                     `json:"customer_count"`
+	Id                 int64                    `json:"id"`
+	Notes              *string                  `json:"notes"`
+	PaymentMethod      SaleSummaryPaymentMethod `json:"payment_method"`
+	SaleNumber         string                   `json:"sale_number"`
+	SoldAt             time.Time                `json:"sold_at"`
+	Status             SaleSummaryStatus        `json:"status"`
+	StoreId            int64                    `json:"store_id"`
+	Totals             SaleTotals               `json:"totals"`
+	UpdatedAt          time.Time                `json:"updated_at"`
+}
+
+// SaleSummaryPaymentMethod defines model for SaleSummary.PaymentMethod.
+type SaleSummaryPaymentMethod string
+
+// SaleSummaryStatus defines model for SaleSummary.Status.
+type SaleSummaryStatus string
+
+// SaleTotals defines model for SaleTotals.
+type SaleTotals struct {
+	DiscountAmount       string  `json:"discount_amount"`
+	FoodCostAmount       *string `json:"food_cost_amount"`
+	FoodCostMargin       *string `json:"food_cost_margin"`
+	FoodCostRate         *string `json:"food_cost_rate"`
+	GrossAmount          string  `json:"gross_amount"`
+	IsCostComplete       bool    `json:"is_cost_complete"`
+	ItemCount            int64   `json:"item_count"`
+	KnownFoodCostAmount  string  `json:"known_food_cost_amount"`
+	NetAmount            string  `json:"net_amount"`
+	TotalQuantity        int64   `json:"total_quantity"`
+	UnknownCostItemCount int64   `json:"unknown_cost_item_count"`
+}
+
+// SalesByDayItem defines model for SalesByDayItem.
+type SalesByDayItem struct {
+	AverageCustomerAmount    *string            `json:"average_customer_amount"`
+	AverageSaleAmount        *string            `json:"average_sale_amount"`
+	BusinessDate             openapi_types.Date `json:"business_date"`
+	CustomerCount            int64              `json:"customer_count"`
+	SaleCount                int64              `json:"sale_count"`
+	Totals                   SaleTotals         `json:"totals"`
+	UnknownCustomerSaleCount int64              `json:"unknown_customer_sale_count"`
+}
+
+// SalesByHourItem defines model for SalesByHourItem.
+type SalesByHourItem struct {
+	AverageCustomerAmount    *string    `json:"average_customer_amount"`
+	AverageSaleAmount        *string    `json:"average_sale_amount"`
+	CustomerCount            int64      `json:"customer_count"`
+	Hour                     int        `json:"hour"`
+	SaleCount                int64      `json:"sale_count"`
+	Totals                   SaleTotals `json:"totals"`
+	UnknownCustomerSaleCount int64      `json:"unknown_customer_sale_count"`
+}
+
+// SalesByProductItem defines model for SalesByProductItem.
+type SalesByProductItem struct {
+	ProductCode string     `json:"product_code"`
+	ProductId   int64      `json:"product_id"`
+	ProductName string     `json:"product_name"`
+	SaleCount   int64      `json:"sale_count"`
+	Totals      SaleTotals `json:"totals"`
+}
+
+// SalesSummary defines model for SalesSummary.
+type SalesSummary struct {
+	AverageCustomerAmount    *string            `json:"average_customer_amount"`
+	AverageSaleAmount        *string            `json:"average_sale_amount"`
+	CustomerCount            int64              `json:"customer_count"`
+	DateFrom                 openapi_types.Date `json:"date_from"`
+	DateTo                   openapi_types.Date `json:"date_to"`
+	SaleCount                int64              `json:"sale_count"`
+	StoreId                  int64              `json:"store_id"`
+	Totals                   SaleTotals         `json:"totals"`
+	UnknownCustomerSaleCount int64              `json:"unknown_customer_sale_count"`
+}
+
 // Store defines model for Store.
 type Store struct {
 	Address *string `json:"address"`
@@ -887,6 +1429,93 @@ type UpdateRecipeParams struct {
 	StoreId int64 `form:"store_id" json:"store_id"`
 }
 
+// GetSalesParams defines parameters for GetSales.
+type GetSalesParams struct {
+	// StoreId 店舗ID
+	StoreId   int64                 `form:"store_id" json:"store_id"`
+	DateFrom  *openapi_types.Date   `form:"date_from,omitempty" json:"date_from,omitempty"`
+	DateTo    *openapi_types.Date   `form:"date_to,omitempty" json:"date_to,omitempty"`
+	Status    *GetSalesParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+	ProductId *int64                `form:"product_id,omitempty" json:"product_id,omitempty"`
+	Limit     *int                  `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset    *int                  `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetSalesParamsStatus defines parameters for GetSales.
+type GetSalesParamsStatus string
+
+// GetSalesByDayParams defines parameters for GetSalesByDay.
+type GetSalesByDayParams struct {
+	// StoreId 店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+
+	// DateFrom 集計開始営業日
+	DateFrom openapi_types.Date `form:"date_from" json:"date_from"`
+
+	// DateTo 集計終了営業日（当日を含む）
+	DateTo openapi_types.Date `form:"date_to" json:"date_to"`
+}
+
+// GetSalesByHourParams defines parameters for GetSalesByHour.
+type GetSalesByHourParams struct {
+	// StoreId 店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+
+	// DateFrom 集計開始営業日
+	DateFrom openapi_types.Date `form:"date_from" json:"date_from"`
+
+	// DateTo 集計終了営業日（当日を含む）
+	DateTo openapi_types.Date `form:"date_to" json:"date_to"`
+}
+
+// GetSalesByProductParams defines parameters for GetSalesByProduct.
+type GetSalesByProductParams struct {
+	// StoreId 店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+
+	// DateFrom 集計開始営業日
+	DateFrom openapi_types.Date `form:"date_from" json:"date_from"`
+
+	// DateTo 集計終了営業日（当日を含む）
+	DateTo openapi_types.Date `form:"date_to" json:"date_to"`
+}
+
+// ExportSalesParams defines parameters for ExportSales.
+type ExportSalesParams struct {
+	// StoreId 店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+
+	// DateFrom 集計開始営業日
+	DateFrom openapi_types.Date `form:"date_from" json:"date_from"`
+
+	// DateTo 集計終了営業日（当日を含む）
+	DateTo openapi_types.Date `form:"date_to" json:"date_to"`
+}
+
+// GetSalesSummaryParams defines parameters for GetSalesSummary.
+type GetSalesSummaryParams struct {
+	// StoreId 店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+
+	// DateFrom 集計開始営業日
+	DateFrom openapi_types.Date `form:"date_from" json:"date_from"`
+
+	// DateTo 集計終了営業日（当日を含む）
+	DateTo openapi_types.Date `form:"date_to" json:"date_to"`
+}
+
+// GetSaleParams defines parameters for GetSale.
+type GetSaleParams struct {
+	// StoreId 店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
+// CancelSaleParams defines parameters for CancelSale.
+type CancelSaleParams struct {
+	// StoreId 店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
 // GetSupplierIngredientsParams defines parameters for GetSupplierIngredients.
 type GetSupplierIngredientsParams struct {
 	StoreId       int64  `form:"store_id" json:"store_id"`
@@ -962,6 +1591,15 @@ type CalculateRecipeJSONRequestBody = RecipeCalculateRequest
 
 // UpdateRecipeJSONRequestBody defines body for UpdateRecipe for application/json ContentType.
 type UpdateRecipeJSONRequestBody = RecipeUpdate
+
+// CreateSaleJSONRequestBody defines body for CreateSale for application/json ContentType.
+type CreateSaleJSONRequestBody = SaleCreate
+
+// PreviewSaleJSONRequestBody defines body for PreviewSale for application/json ContentType.
+type PreviewSaleJSONRequestBody = SalePreviewRequest
+
+// CancelSaleJSONRequestBody defines body for CancelSale for application/json ContentType.
+type CancelSaleJSONRequestBody = SaleCancelRequest
 
 // CreateStoreJSONRequestBody defines body for CreateStore for application/json ContentType.
 type CreateStoreJSONRequestBody = StoreCreate
@@ -1064,6 +1702,36 @@ type ServerInterface interface {
 	// UpdateRecipe レシピ更新
 	// (PUT /api/recipes/{id})
 	UpdateRecipe(w http.ResponseWriter, r *http.Request, id int64, params UpdateRecipeParams)
+	// GetSales 売上一覧取得
+	// (GET /api/sales)
+	GetSales(w http.ResponseWriter, r *http.Request, params GetSalesParams)
+	// CreateSale 売上登録
+	// (POST /api/sales)
+	CreateSale(w http.ResponseWriter, r *http.Request)
+	// GetSalesByDay 日別売上
+	// (GET /api/sales/by-day)
+	GetSalesByDay(w http.ResponseWriter, r *http.Request, params GetSalesByDayParams)
+	// GetSalesByHour 時間帯別売上
+	// (GET /api/sales/by-hour)
+	GetSalesByHour(w http.ResponseWriter, r *http.Request, params GetSalesByHourParams)
+	// GetSalesByProduct 商品別売上
+	// (GET /api/sales/by-product)
+	GetSalesByProduct(w http.ResponseWriter, r *http.Request, params GetSalesByProductParams)
+	// ExportSales 売上CSV出力
+	// (GET /api/sales/export)
+	ExportSales(w http.ResponseWriter, r *http.Request, params ExportSalesParams)
+	// PreviewSale 売上登録前の計算
+	// (POST /api/sales/preview)
+	PreviewSale(w http.ResponseWriter, r *http.Request)
+	// GetSalesSummary 売上集計
+	// (GET /api/sales/summary)
+	GetSalesSummary(w http.ResponseWriter, r *http.Request, params GetSalesSummaryParams)
+	// GetSale 売上詳細取得
+	// (GET /api/sales/{id})
+	GetSale(w http.ResponseWriter, r *http.Request, id int64, params GetSaleParams)
+	// CancelSale 売上取消
+	// (POST /api/sales/{id}/cancel)
+	CancelSale(w http.ResponseWriter, r *http.Request, id int64, params CancelSaleParams)
 	// GetStores 店舗一覧取得
 	// (GET /api/stores)
 	GetStores(w http.ResponseWriter, r *http.Request)
@@ -2039,6 +2707,524 @@ func (siw *ServerInterfaceWrapper) UpdateRecipe(w http.ResponseWriter, r *http.R
 	handler.ServeHTTP(w, r)
 }
 
+// GetSales operation middleware
+func (siw *ServerInterfaceWrapper) GetSales(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSalesParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "date_from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "date_from", r.URL.Query(), &params.DateFrom, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "date_to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "date_to", r.URL.Query(), &params.DateTo, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_to", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "status" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "status", r.URL.Query(), &params.Status, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "status"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "status", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "product_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "product_id", r.URL.Query(), &params.ProductId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "product_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "product_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSales(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateSale operation middleware
+func (siw *ServerInterfaceWrapper) CreateSale(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateSale(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSalesByDay operation middleware
+func (siw *ServerInterfaceWrapper) GetSalesByDay(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSalesByDayParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_from", r.URL.Query(), &params.DateFrom, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_to", r.URL.Query(), &params.DateTo, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_to", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSalesByDay(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSalesByHour operation middleware
+func (siw *ServerInterfaceWrapper) GetSalesByHour(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSalesByHourParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_from", r.URL.Query(), &params.DateFrom, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_to", r.URL.Query(), &params.DateTo, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_to", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSalesByHour(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSalesByProduct operation middleware
+func (siw *ServerInterfaceWrapper) GetSalesByProduct(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSalesByProductParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_from", r.URL.Query(), &params.DateFrom, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_to", r.URL.Query(), &params.DateTo, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_to", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSalesByProduct(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ExportSales operation middleware
+func (siw *ServerInterfaceWrapper) ExportSales(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params ExportSalesParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_from", r.URL.Query(), &params.DateFrom, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_to", r.URL.Query(), &params.DateTo, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_to", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ExportSales(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PreviewSale operation middleware
+func (siw *ServerInterfaceWrapper) PreviewSale(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PreviewSale(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSalesSummary operation middleware
+func (siw *ServerInterfaceWrapper) GetSalesSummary(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSalesSummaryParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_from", r.URL.Query(), &params.DateFrom, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Required query parameter "date_to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "date_to", r.URL.Query(), &params.DateTo, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_to", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSalesSummary(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetSale operation middleware
+func (siw *ServerInterfaceWrapper) GetSale(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetSaleParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetSale(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CancelSale operation middleware
+func (siw *ServerInterfaceWrapper) CancelSale(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "id" -------------
+	var id int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "id", r.PathValue("id"), &id, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params CancelSaleParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CancelSale(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 // GetStores operation middleware
 func (siw *ServerInterfaceWrapper) GetStores(w http.ResponseWriter, r *http.Request) {
 
@@ -2692,6 +3878,16 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/recipes/{id}", wrapper.GetRecipe)
 	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/recipes/{id}", wrapper.UpdateRecipe)
 	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/recipes/calculate", wrapper.CalculateRecipe)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales", wrapper.GetSales)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/sales", wrapper.CreateSale)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/sales/preview", wrapper.PreviewSale)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales/{id}", wrapper.GetSale)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/sales/{id}/cancel", wrapper.CancelSale)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales/summary", wrapper.GetSalesSummary)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales/by-product", wrapper.GetSalesByProduct)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales/by-hour", wrapper.GetSalesByHour)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales/by-day", wrapper.GetSalesByDay)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales/export", wrapper.ExportSales)
 
 	return m
 }
@@ -4203,6 +5399,571 @@ func (response UpdateRecipe500JSONResponse) VisitUpdateRecipeResponse(w http.Res
 	return err
 }
 
+type GetSalesRequestObject struct {
+	Params GetSalesParams
+}
+
+type GetSalesResponseObject interface {
+	VisitGetSalesResponse(w http.ResponseWriter) error
+}
+
+type GetSales200JSONResponse SaleList
+
+func (response GetSales200JSONResponse) VisitGetSalesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSales400JSONResponse Error
+
+func (response GetSales400JSONResponse) VisitGetSalesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSales500JSONResponse Error
+
+func (response GetSales500JSONResponse) VisitGetSalesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSaleRequestObject struct {
+	Body *CreateSaleJSONRequestBody
+}
+
+type CreateSaleResponseObject interface {
+	VisitCreateSaleResponse(w http.ResponseWriter) error
+}
+
+type CreateSale201JSONResponse Sale
+
+func (response CreateSale201JSONResponse) VisitCreateSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSale400JSONResponse Error
+
+func (response CreateSale400JSONResponse) VisitCreateSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSale409JSONResponse Error
+
+func (response CreateSale409JSONResponse) VisitCreateSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateSale500JSONResponse Error
+
+func (response CreateSale500JSONResponse) VisitCreateSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesByDayRequestObject struct {
+	Params GetSalesByDayParams
+}
+
+type GetSalesByDayResponseObject interface {
+	VisitGetSalesByDayResponse(w http.ResponseWriter) error
+}
+
+type GetSalesByDay200JSONResponse []SalesByDayItem
+
+func (response GetSalesByDay200JSONResponse) VisitGetSalesByDayResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesByDay400JSONResponse Error
+
+func (response GetSalesByDay400JSONResponse) VisitGetSalesByDayResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesByDay500JSONResponse Error
+
+func (response GetSalesByDay500JSONResponse) VisitGetSalesByDayResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesByHourRequestObject struct {
+	Params GetSalesByHourParams
+}
+
+type GetSalesByHourResponseObject interface {
+	VisitGetSalesByHourResponse(w http.ResponseWriter) error
+}
+
+type GetSalesByHour200JSONResponse []SalesByHourItem
+
+func (response GetSalesByHour200JSONResponse) VisitGetSalesByHourResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesByHour400JSONResponse Error
+
+func (response GetSalesByHour400JSONResponse) VisitGetSalesByHourResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesByHour500JSONResponse Error
+
+func (response GetSalesByHour500JSONResponse) VisitGetSalesByHourResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesByProductRequestObject struct {
+	Params GetSalesByProductParams
+}
+
+type GetSalesByProductResponseObject interface {
+	VisitGetSalesByProductResponse(w http.ResponseWriter) error
+}
+
+type GetSalesByProduct200JSONResponse []SalesByProductItem
+
+func (response GetSalesByProduct200JSONResponse) VisitGetSalesByProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesByProduct400JSONResponse Error
+
+func (response GetSalesByProduct400JSONResponse) VisitGetSalesByProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesByProduct500JSONResponse Error
+
+func (response GetSalesByProduct500JSONResponse) VisitGetSalesByProductResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportSalesRequestObject struct {
+	Params ExportSalesParams
+}
+
+type ExportSalesResponseObject interface {
+	VisitExportSalesResponse(w http.ResponseWriter) error
+}
+
+type ExportSales200ResponseHeaders struct {
+	ContentDisposition *string
+}
+
+type ExportSales200TextcsvResponse struct {
+	Body          io.Reader
+	Headers       ExportSales200ResponseHeaders
+	ContentLength int64
+}
+
+func (response ExportSales200TextcsvResponse) VisitExportSalesResponse(w http.ResponseWriter) error {
+
+	w.Header().Set("Content-Type", "text/csv")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	if response.Headers.ContentDisposition != nil {
+		{
+			v, err := runtime.StyleParamWithOptions("simple", false, "Content-Disposition", *response.Headers.ContentDisposition, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return fmt.Errorf("error styling response header Content-Disposition: %w", err)
+			}
+			w.Header().Set("Content-Disposition", v)
+		}
+	}
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	_, err := io.Copy(w, response.Body)
+	return err
+}
+
+type ExportSales400JSONResponse Error
+
+func (response ExportSales400JSONResponse) VisitExportSalesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type ExportSales500JSONResponse Error
+
+func (response ExportSales500JSONResponse) VisitExportSalesResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewSaleRequestObject struct {
+	Body *PreviewSaleJSONRequestBody
+}
+
+type PreviewSaleResponseObject interface {
+	VisitPreviewSaleResponse(w http.ResponseWriter) error
+}
+
+type PreviewSale200JSONResponse SalePreview
+
+func (response PreviewSale200JSONResponse) VisitPreviewSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewSale400JSONResponse Error
+
+func (response PreviewSale400JSONResponse) VisitPreviewSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type PreviewSale500JSONResponse Error
+
+func (response PreviewSale500JSONResponse) VisitPreviewSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesSummaryRequestObject struct {
+	Params GetSalesSummaryParams
+}
+
+type GetSalesSummaryResponseObject interface {
+	VisitGetSalesSummaryResponse(w http.ResponseWriter) error
+}
+
+type GetSalesSummary200JSONResponse SalesSummary
+
+func (response GetSalesSummary200JSONResponse) VisitGetSalesSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesSummary400JSONResponse Error
+
+func (response GetSalesSummary400JSONResponse) VisitGetSalesSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSalesSummary500JSONResponse Error
+
+func (response GetSalesSummary500JSONResponse) VisitGetSalesSummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSaleRequestObject struct {
+	Id     int64 `json:"id"`
+	Params GetSaleParams
+}
+
+type GetSaleResponseObject interface {
+	VisitGetSaleResponse(w http.ResponseWriter) error
+}
+
+type GetSale200JSONResponse Sale
+
+func (response GetSale200JSONResponse) VisitGetSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSale404JSONResponse Error
+
+func (response GetSale404JSONResponse) VisitGetSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetSale500JSONResponse Error
+
+func (response GetSale500JSONResponse) VisitGetSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CancelSaleRequestObject struct {
+	Id     int64 `json:"id"`
+	Params CancelSaleParams
+	Body   *CancelSaleJSONRequestBody
+}
+
+type CancelSaleResponseObject interface {
+	VisitCancelSaleResponse(w http.ResponseWriter) error
+}
+
+type CancelSale200JSONResponse Sale
+
+func (response CancelSale200JSONResponse) VisitCancelSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CancelSale400JSONResponse Error
+
+func (response CancelSale400JSONResponse) VisitCancelSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CancelSale404JSONResponse Error
+
+func (response CancelSale404JSONResponse) VisitCancelSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CancelSale409JSONResponse Error
+
+func (response CancelSale409JSONResponse) VisitCancelSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CancelSale500JSONResponse Error
+
+func (response CancelSale500JSONResponse) VisitCancelSaleResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
 type GetStoresRequestObject struct {
 }
 
@@ -5110,6 +6871,36 @@ type StrictServerInterface interface {
 	// UpdateRecipe レシピ更新
 	// (PUT /api/recipes/{id})
 	UpdateRecipe(ctx context.Context, request UpdateRecipeRequestObject) (UpdateRecipeResponseObject, error)
+	// GetSales 売上一覧取得
+	// (GET /api/sales)
+	GetSales(ctx context.Context, request GetSalesRequestObject) (GetSalesResponseObject, error)
+	// CreateSale 売上登録
+	// (POST /api/sales)
+	CreateSale(ctx context.Context, request CreateSaleRequestObject) (CreateSaleResponseObject, error)
+	// GetSalesByDay 日別売上
+	// (GET /api/sales/by-day)
+	GetSalesByDay(ctx context.Context, request GetSalesByDayRequestObject) (GetSalesByDayResponseObject, error)
+	// GetSalesByHour 時間帯別売上
+	// (GET /api/sales/by-hour)
+	GetSalesByHour(ctx context.Context, request GetSalesByHourRequestObject) (GetSalesByHourResponseObject, error)
+	// GetSalesByProduct 商品別売上
+	// (GET /api/sales/by-product)
+	GetSalesByProduct(ctx context.Context, request GetSalesByProductRequestObject) (GetSalesByProductResponseObject, error)
+	// ExportSales 売上CSV出力
+	// (GET /api/sales/export)
+	ExportSales(ctx context.Context, request ExportSalesRequestObject) (ExportSalesResponseObject, error)
+	// PreviewSale 売上登録前の計算
+	// (POST /api/sales/preview)
+	PreviewSale(ctx context.Context, request PreviewSaleRequestObject) (PreviewSaleResponseObject, error)
+	// GetSalesSummary 売上集計
+	// (GET /api/sales/summary)
+	GetSalesSummary(ctx context.Context, request GetSalesSummaryRequestObject) (GetSalesSummaryResponseObject, error)
+	// GetSale 売上詳細取得
+	// (GET /api/sales/{id})
+	GetSale(ctx context.Context, request GetSaleRequestObject) (GetSaleResponseObject, error)
+	// CancelSale 売上取消
+	// (POST /api/sales/{id}/cancel)
+	CancelSale(ctx context.Context, request CancelSaleRequestObject) (CancelSaleResponseObject, error)
 	// GetStores 店舗一覧取得
 	// (GET /api/stores)
 	GetStores(ctx context.Context, request GetStoresRequestObject) (GetStoresResponseObject, error)
@@ -5972,6 +7763,285 @@ func (sh *strictHandler) UpdateRecipe(w http.ResponseWriter, r *http.Request, id
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateRecipeResponseObject); ok {
 		if err := validResponse.VisitUpdateRecipeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSales operation middleware
+func (sh *strictHandler) GetSales(w http.ResponseWriter, r *http.Request, params GetSalesParams) {
+	var request GetSalesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetSales(ctx, request.(GetSalesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSales")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSalesResponseObject); ok {
+		if err := validResponse.VisitGetSalesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateSale operation middleware
+func (sh *strictHandler) CreateSale(w http.ResponseWriter, r *http.Request) {
+	var request CreateSaleRequestObject
+
+	var body CreateSaleJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateSale(ctx, request.(CreateSaleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateSale")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateSaleResponseObject); ok {
+		if err := validResponse.VisitCreateSaleResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSalesByDay operation middleware
+func (sh *strictHandler) GetSalesByDay(w http.ResponseWriter, r *http.Request, params GetSalesByDayParams) {
+	var request GetSalesByDayRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetSalesByDay(ctx, request.(GetSalesByDayRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSalesByDay")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSalesByDayResponseObject); ok {
+		if err := validResponse.VisitGetSalesByDayResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSalesByHour operation middleware
+func (sh *strictHandler) GetSalesByHour(w http.ResponseWriter, r *http.Request, params GetSalesByHourParams) {
+	var request GetSalesByHourRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetSalesByHour(ctx, request.(GetSalesByHourRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSalesByHour")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSalesByHourResponseObject); ok {
+		if err := validResponse.VisitGetSalesByHourResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSalesByProduct operation middleware
+func (sh *strictHandler) GetSalesByProduct(w http.ResponseWriter, r *http.Request, params GetSalesByProductParams) {
+	var request GetSalesByProductRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetSalesByProduct(ctx, request.(GetSalesByProductRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSalesByProduct")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSalesByProductResponseObject); ok {
+		if err := validResponse.VisitGetSalesByProductResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ExportSales operation middleware
+func (sh *strictHandler) ExportSales(w http.ResponseWriter, r *http.Request, params ExportSalesParams) {
+	var request ExportSalesRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.ExportSales(ctx, request.(ExportSalesRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ExportSales")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ExportSalesResponseObject); ok {
+		if err := validResponse.VisitExportSalesResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PreviewSale operation middleware
+func (sh *strictHandler) PreviewSale(w http.ResponseWriter, r *http.Request) {
+	var request PreviewSaleRequestObject
+
+	var body PreviewSaleJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.PreviewSale(ctx, request.(PreviewSaleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PreviewSale")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PreviewSaleResponseObject); ok {
+		if err := validResponse.VisitPreviewSaleResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSalesSummary operation middleware
+func (sh *strictHandler) GetSalesSummary(w http.ResponseWriter, r *http.Request, params GetSalesSummaryParams) {
+	var request GetSalesSummaryRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetSalesSummary(ctx, request.(GetSalesSummaryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSalesSummary")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSalesSummaryResponseObject); ok {
+		if err := validResponse.VisitGetSalesSummaryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetSale operation middleware
+func (sh *strictHandler) GetSale(w http.ResponseWriter, r *http.Request, id int64, params GetSaleParams) {
+	var request GetSaleRequestObject
+
+	request.Id = id
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetSale(ctx, request.(GetSaleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetSale")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetSaleResponseObject); ok {
+		if err := validResponse.VisitGetSaleResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CancelSale operation middleware
+func (sh *strictHandler) CancelSale(w http.ResponseWriter, r *http.Request, id int64, params CancelSaleParams) {
+	var request CancelSaleRequestObject
+
+	request.Id = id
+	request.Params = params
+
+	var body CancelSaleJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CancelSale(ctx, request.(CancelSaleRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CancelSale")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CancelSaleResponseObject); ok {
+		if err := validResponse.VisitCancelSaleResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

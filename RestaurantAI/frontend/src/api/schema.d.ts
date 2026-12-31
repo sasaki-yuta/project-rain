@@ -364,6 +364,184 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/sales": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 売上一覧取得 */
+        get: operations["getSales"];
+        put?: never;
+        /**
+         * 売上登録
+         * @description 売上・明細・食材消費量を単一トランザクションで登録する。原価は登録時点の標準原価を保存する。
+         */
+        post: operations["createSale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 売上登録前の計算
+         * @description 売上金額・食材原価・消費量を計算する。データベースへの登録は行わない。
+         */
+        post: operations["previewSale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 売上詳細取得 */
+        get: operations["getSale"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 売上取消
+         * @description 売上を物理削除せず、取消状態へ変更する。
+         */
+        post: operations["cancelSale"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 売上集計
+         * @description 指定営業日の範囲で取消されていない売上を集計する。
+         */
+        get: operations["getSalesSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales/by-product": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 商品別売上
+         * @description 指定営業日の範囲で取消されていない売上を集計する。
+         */
+        get: operations["getSalesByProduct"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales/by-hour": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 時間帯別売上
+         * @description 指定営業日の範囲で取消されていない売上を集計する。
+         */
+        get: operations["getSalesByHour"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales/by-day": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 日別売上
+         * @description 指定営業日の範囲で取消されていない売上を集計する。
+         */
+        get: operations["getSalesByDay"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/sales/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 売上CSV出力
+         * @description 指定営業日の売上明細をCSV形式で出力する。取消済み売上は除外する。
+         */
+        get: operations["exportSales"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -882,6 +1060,267 @@ export interface components {
             food_cost_margin: string;
             food_cost_rate: string | null;
             items: components["schemas"]["RecipeCalculatedItem"][];
+        };
+        SaleItemInput: {
+            /** Format: int64 */
+            product_id: number;
+            quantity: number;
+            /** @example 1200.00 */
+            unit_price?: string;
+            /**
+             * @default 0.00
+             * @example 0.00
+             */
+            discount_amount: string;
+            notes?: string | null;
+        };
+        SaleCreate: {
+            /** Format: int64 */
+            store_id: number;
+            /** Format: date-time */
+            sold_at?: string;
+            customer_count?: number | null;
+            /** @enum {string} */
+            payment_method: "cash" | "credit_card" | "electronic_money" | "qr_payment" | "other" | "unknown";
+            notes?: string | null;
+            items: components["schemas"]["SaleItemInput"][];
+        };
+        SalePreviewRequest: {
+            /** Format: int64 */
+            store_id: number;
+            /** Format: date-time */
+            sold_at?: string;
+            customer_count?: number | null;
+            /** @enum {string} */
+            payment_method: "cash" | "credit_card" | "electronic_money" | "qr_payment" | "other" | "unknown";
+            notes?: string | null;
+            items: components["schemas"]["SaleItemInput"][];
+        };
+        SalePreviewIngredient: {
+            /** Format: int64 */
+            ingredient_id: number;
+            ingredient_code: string;
+            ingredient_name: string;
+            /** @enum {string} */
+            unit: "g" | "ml" | "piece";
+            quantity: string;
+            standard_unit_cost: string;
+            food_cost_amount: string;
+        };
+        SaleItemIngredient: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            sale_item_id: number;
+            /** Format: int64 */
+            ingredient_id: number;
+            ingredient_code: string;
+            ingredient_name: string;
+            /** @enum {string} */
+            unit: "g" | "ml" | "piece";
+            quantity: string;
+            standard_unit_cost: string;
+            food_cost_amount: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        SalePreviewItem: {
+            /** Format: int64 */
+            product_id: number;
+            product_code: string;
+            product_name: string;
+            /** Format: int64 */
+            recipe_id: number | null;
+            recipe_name: string | null;
+            quantity: number;
+            unit_price: string;
+            discount_amount: string;
+            gross_amount: string;
+            net_amount: string;
+            unit_food_cost: string | null;
+            food_cost_amount: string | null;
+            food_cost_margin: string | null;
+            /** @enum {string} */
+            cost_status: "calculated" | "unavailable";
+            sort_order: number;
+            notes: string | null;
+            ingredients: components["schemas"]["SalePreviewIngredient"][];
+        };
+        SaleItem: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            sale_id: number;
+            /** Format: int64 */
+            product_id: number;
+            product_code: string;
+            product_name: string;
+            /** Format: int64 */
+            recipe_id: number | null;
+            recipe_name: string | null;
+            quantity: number;
+            unit_price: string;
+            discount_amount: string;
+            gross_amount: string;
+            net_amount: string;
+            unit_food_cost: string | null;
+            food_cost_amount: string | null;
+            food_cost_margin: string | null;
+            /** @enum {string} */
+            cost_status: "calculated" | "unavailable";
+            sort_order: number;
+            notes: string | null;
+            ingredients: components["schemas"]["SaleItemIngredient"][];
+            /** Format: date-time */
+            created_at: string;
+        };
+        SaleTotals: {
+            /** Format: int64 */
+            item_count: number;
+            /** Format: int64 */
+            total_quantity: number;
+            gross_amount: string;
+            discount_amount: string;
+            net_amount: string;
+            known_food_cost_amount: string;
+            food_cost_amount: string | null;
+            food_cost_margin: string | null;
+            food_cost_rate: string | null;
+            /** Format: int64 */
+            unknown_cost_item_count: number;
+            is_cost_complete: boolean;
+        };
+        SalePreview: {
+            /** Format: int64 */
+            store_id: number;
+            /** Format: date-time */
+            sold_at: string;
+            /** Format: date */
+            business_date: string;
+            customer_count: number | null;
+            /** @enum {string} */
+            payment_method: "cash" | "credit_card" | "electronic_money" | "qr_payment" | "other" | "unknown";
+            notes: string | null;
+            totals: components["schemas"]["SaleTotals"];
+            items: components["schemas"]["SalePreviewItem"][];
+        };
+        SaleSummary: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            store_id: number;
+            sale_number: string;
+            /** Format: date-time */
+            sold_at: string;
+            /** Format: date */
+            business_date: string;
+            customer_count: number | null;
+            /** @enum {string} */
+            payment_method: "cash" | "credit_card" | "electronic_money" | "qr_payment" | "other" | "unknown";
+            /** @enum {string} */
+            status: "completed" | "cancelled";
+            notes: string | null;
+            /** Format: date-time */
+            cancelled_at: string | null;
+            cancellation_reason: string | null;
+            totals: components["schemas"]["SaleTotals"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        Sale: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            store_id: number;
+            sale_number: string;
+            /** Format: date-time */
+            sold_at: string;
+            /** Format: date */
+            business_date: string;
+            customer_count: number | null;
+            /** @enum {string} */
+            payment_method: "cash" | "credit_card" | "electronic_money" | "qr_payment" | "other" | "unknown";
+            /** @enum {string} */
+            status: "completed" | "cancelled";
+            notes: string | null;
+            /** Format: date-time */
+            cancelled_at: string | null;
+            cancellation_reason: string | null;
+            totals: components["schemas"]["SaleTotals"];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+            items: components["schemas"]["SaleItem"][];
+        };
+        SaleList: {
+            items: components["schemas"]["SaleSummary"][];
+            /** Format: int64 */
+            total_count: number;
+            limit: number;
+            /** Format: int64 */
+            offset: number;
+        };
+        SaleCancelRequest: {
+            /** @example 会計入力ミス */
+            reason: string;
+        };
+        SalesSummary: {
+            /** Format: int64 */
+            store_id: number;
+            /** Format: date */
+            date_from: string;
+            /** Format: date */
+            date_to: string;
+            /** Format: int64 */
+            sale_count: number;
+            /** Format: int64 */
+            customer_count: number;
+            /** Format: int64 */
+            unknown_customer_sale_count: number;
+            average_sale_amount: string | null;
+            average_customer_amount: string | null;
+            totals: components["schemas"]["SaleTotals"];
+        };
+        SalesByProductItem: {
+            /** Format: int64 */
+            product_id: number;
+            product_code: string;
+            product_name: string;
+            /** Format: int64 */
+            sale_count: number;
+            totals: components["schemas"]["SaleTotals"];
+        };
+        SalesByHourItem: {
+            hour: number;
+            /** Format: int64 */
+            sale_count: number;
+            /** Format: int64 */
+            customer_count: number;
+            /** Format: int64 */
+            unknown_customer_sale_count: number;
+            average_sale_amount: string | null;
+            average_customer_amount: string | null;
+            totals: components["schemas"]["SaleTotals"];
+        };
+        SalesByDayItem: {
+            /** Format: date */
+            business_date: string;
+            /** Format: int64 */
+            sale_count: number;
+            /** Format: int64 */
+            customer_count: number;
+            /** Format: int64 */
+            unknown_customer_sale_count: number;
+            average_sale_amount: string | null;
+            average_customer_amount: string | null;
+            totals: components["schemas"]["SaleTotals"];
         };
     };
     responses: never;
@@ -2796,6 +3235,480 @@ export interface operations {
                 };
             };
             /** @description 不正な入力 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSales: {
+        parameters: {
+            query: {
+                /** @description 店舗ID */
+                store_id: number;
+                date_from?: string;
+                date_to?: string;
+                status?: "completed" | "cancelled";
+                product_id?: number;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 取得成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SaleList"];
+                };
+            };
+            /** @description 不正な検索条件 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    createSale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaleCreate"];
+            };
+        };
+        responses: {
+            /** @description 登録成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sale"];
+                };
+            };
+            /** @description 不正な売上データ */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 登録競合 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    previewSale: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SalePreviewRequest"];
+            };
+        };
+        responses: {
+            /** @description 計算成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalePreview"];
+                };
+            };
+            /** @description 不正な売上データ */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSale: {
+        parameters: {
+            query: {
+                /** @description 店舗ID */
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 取得成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sale"];
+                };
+            };
+            /** @description 売上が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    cancelSale: {
+        parameters: {
+            query: {
+                /** @description 店舗ID */
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaleCancelRequest"];
+            };
+        };
+        responses: {
+            /** @description 取消成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Sale"];
+                };
+            };
+            /** @description 不正な取消理由 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 売上が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description 既に取消済み */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSalesSummary: {
+        parameters: {
+            query: {
+                /** @description 店舗ID */
+                store_id: number;
+                /** @description 集計開始営業日 */
+                date_from: string;
+                /** @description 集計終了営業日（当日を含む） */
+                date_to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 集計成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesSummary"];
+                };
+            };
+            /** @description 不正な集計条件 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSalesByProduct: {
+        parameters: {
+            query: {
+                /** @description 店舗ID */
+                store_id: number;
+                /** @description 集計開始営業日 */
+                date_from: string;
+                /** @description 集計終了営業日（当日を含む） */
+                date_to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 集計成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesByProductItem"][];
+                };
+            };
+            /** @description 不正な集計条件 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSalesByHour: {
+        parameters: {
+            query: {
+                /** @description 店舗ID */
+                store_id: number;
+                /** @description 集計開始営業日 */
+                date_from: string;
+                /** @description 集計終了営業日（当日を含む） */
+                date_to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 集計成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesByHourItem"][];
+                };
+            };
+            /** @description 不正な集計条件 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getSalesByDay: {
+        parameters: {
+            query: {
+                /** @description 店舗ID */
+                store_id: number;
+                /** @description 集計開始営業日 */
+                date_from: string;
+                /** @description 集計終了営業日（当日を含む） */
+                date_to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 集計成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SalesByDayItem"][];
+                };
+            };
+            /** @description 不正な集計条件 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    exportSales: {
+        parameters: {
+            query: {
+                /** @description 店舗ID */
+                store_id: number;
+                /** @description 集計開始営業日 */
+                date_from: string;
+                /** @description 集計終了営業日（当日を含む） */
+                date_to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description CSV出力成功 */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description 不正な出力条件 */
             400: {
                 headers: {
                     [name: string]: unknown;

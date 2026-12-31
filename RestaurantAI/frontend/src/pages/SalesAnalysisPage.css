@@ -1,0 +1,521 @@
+.sales-analysis-page {
+  --sa-primary: #263b52;
+  --sa-accent: #52758d;
+  --sa-border: #e2e8f0;
+  --sa-text: #1e293b;
+  --sa-muted: #64748b;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  color: var(--sa-text);
+}
+
+.sa-page-title svg {
+  color: #d4b17a;
+  flex-shrink: 0;
+}
+
+.sales-analysis-page *,
+.sales-analysis-page *::before,
+.sales-analysis-page *::after {
+  box-sizing: border-box;
+}
+
+/* ページヘッダー */
+
+.sa-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sa-page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sa-primary);
+}
+
+.sa-page-title h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.sa-page-header p {
+  margin: 8px 0 0;
+  color: var(--sa-muted);
+  font-size: 14px;
+}
+
+/* パネル */
+
+.sa-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--sa-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.sa-panel-heading {
+  margin-bottom: 20px;
+}
+
+.sa-panel-heading h2,
+.sa-filter-heading h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.sa-panel-heading p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--sa-muted);
+}
+
+/* 集計条件 */
+
+.sa-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.sa-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.sa-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.sa-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sa-filters input {
+  min-width: 155px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--sa-text);
+}
+
+.sa-filters input:focus {
+  outline: 2px solid #93c5fd;
+  outline-offset: 1px;
+}
+
+.sa-applied-range {
+  margin: 16px 0 0;
+  color: var(--sa-muted);
+  font-size: 13px;
+}
+
+/* ボタン */
+
+.sa-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.sa-button:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.sa-button-primary {
+  border-color: var(--sa-primary);
+  background: var(--sa-primary);
+  color: #ffffff;
+}
+
+.sa-button-primary:hover:not(:disabled) {
+  background: #38536e;
+}
+
+.sa-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sa-button:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+}
+
+/* サマリーカード */
+
+.sa-metrics {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sa-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  min-height: 116px;
+  padding: 19px;
+  border: 1px solid var(--sa-border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.sa-metric-highlight {
+  border-top: 3px solid var(--sa-accent);
+}
+
+.sa-metric-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sa-muted);
+}
+
+.sa-metric-value {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.sa-metric-description {
+  color: var(--sa-muted);
+  font-size: 12px;
+}
+
+/* グラフ */
+
+.sa-chart-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sa-chart {
+  display: block;
+  width: 100%;
+  min-width: 580px;
+  height: auto;
+}
+
+.sa-chart-grid {
+  stroke: #e2e8f0;
+  stroke-width: 1;
+}
+
+.sa-chart-label {
+  fill: #64748b;
+  font-size: 11px;
+  font-family: inherit;
+}
+
+.sa-chart-line {
+  fill: none;
+  stroke: #52758d;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.sa-chart-dot {
+  fill: #52758d;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+}
+
+.sa-chart-bar {
+  fill: #52758d;
+}
+
+.sa-chart-bar:hover {
+  fill: #263b52;
+}
+
+/* 商品別ランキング */
+
+.sa-ranking {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sa-ranking-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sa-ranking-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 14px;
+}
+
+.sa-ranking-name {
+  overflow-wrap: anywhere;
+}
+
+.sa-ranking-heading strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-ranking-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #e2e8f0;
+}
+
+.sa-ranking-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--sa-accent);
+  transition: width 0.2s ease;
+}
+
+.sa-ranking-description {
+  text-align: right;
+  font-size: 12px;
+  color: var(--sa-muted);
+}
+
+/* データテーブル */
+
+.sa-details {
+  margin-top: 20px;
+  border-top: 1px solid var(--sa-border);
+  padding-top: 14px;
+}
+
+.sa-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sa-primary);
+}
+
+.sa-details[open] summary {
+  margin-bottom: 16px;
+}
+
+.sa-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.sa-table th {
+  padding: 12px 14px;
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 600;
+}
+
+.sa-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  font-variant-numeric: tabular-nums;
+}
+
+.sa-table th,
+.sa-table td {
+  text-align: right;
+}
+
+.sa-table th:first-child,
+.sa-table td:first-child {
+  text-align: left;
+}
+
+.sa-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.sa-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sa-known-cost {
+  display: block;
+  margin-top: 5px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* エラー・注意表示 */
+
+.sa-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 17px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sa-notice svg {
+  flex-shrink: 0;
+}
+
+.sa-notice p {
+  margin: 5px 0 0;
+}
+
+.sa-notice-warning {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+
+.sa-warning-text {
+  color: #b45309;
+  font-weight: 600;
+}
+
+.sa-error {
+  padding: 14px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.sa-filters + .sa-error {
+  margin-top: 12px;
+}
+
+.sa-loading,
+.sa-empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.sa-footnote {
+  margin: 0;
+  color: var(--sa-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* タブレット */
+
+@media (max-width: 1100px) {
+  .sa-metrics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* スマートフォン */
+
+@media (max-width: 600px) {
+  .sales-analysis-page {
+    gap: 16px;
+  }
+
+  .sa-page-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .sa-page-title h1 {
+    font-size: 22px;
+  }
+
+  .sa-panel {
+    padding: 15px;
+  }
+
+  .sa-metrics {
+    gap: 10px;
+  }
+
+  .sa-metric {
+    min-height: 100px;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .sa-metric-value {
+    font-size: 20px;
+  }
+
+  .sa-filters {
+    align-items: stretch;
+  }
+
+  .sa-filters label {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+
+  .sa-filters input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .sa-filters button {
+    flex: 1 1 120px;
+  }
+
+  .sa-ranking-heading {
+    font-size: 13px;
+  }
+
+  .sa-table th,
+  .sa-table td {
+    padding: 10px 12px;
+  }
+}

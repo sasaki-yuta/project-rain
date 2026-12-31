@@ -1,0 +1,836 @@
+.sales-page {
+  --sl-background: #101b2b;
+  --sl-panel: #1e3047;
+  --sl-border: #334155;
+  --sl-gold: #c9a96e;
+  --sl-muted: #94a3b8;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  color: #e2e8f0;
+}
+
+/* ========================================
+   見出し
+   ======================================== */
+
+.sales-page h1,
+.sales-page h2,
+.sales-page h3,
+.sales-page h4 {
+  color: #f8fafc;
+  margin: 0;
+}
+
+.sales-page h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+}
+
+.sales-page h1 svg {
+  color: var(--sl-gold);
+}
+
+.sales-page h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+}
+
+.sales-page h3 {
+  font-size: 17px;
+}
+
+.sales-page h4 {
+  font-size: 15px;
+}
+
+.sales-page p {
+  margin: 7px 0;
+}
+
+.sl-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sl-muted {
+  color: var(--sl-muted, #94a3b8);
+  font-size: 13px;
+}
+
+.sl-gold {
+  color: var(--sl-gold);
+  font-weight: 700;
+}
+
+.sl-danger {
+  color: #f87171 !important;
+}
+
+/* ========================================
+   ボタン
+   ======================================== */
+
+.sl-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.sl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 13px;
+  background: var(--sl-background);
+  color: #e2e8f0;
+  border: 1px solid var(--sl-border);
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.sl-button:hover:not(:disabled) {
+  background: #334155;
+}
+
+.sl-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sl-primary {
+  background: var(--sl-gold);
+  border-color: var(--sl-gold);
+  color: #101b2b;
+  font-weight: 700;
+}
+
+.sl-primary:hover:not(:disabled) {
+  background: #ddc18d;
+}
+
+.sl-calculate {
+  width: 100%;
+  border-color: var(--sl-gold);
+  color: var(--sl-gold);
+  margin-top: 16px;
+}
+
+/* ========================================
+   入力フォーム
+   ======================================== */
+
+.sales-page input,
+.sales-page select,
+.sales-page textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  background: var(--sl-background);
+  color: #e2e8f0;
+  border: 1px solid var(--sl-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font: inherit;
+  color-scheme: dark;
+}
+
+.sales-page input:focus,
+.sales-page select:focus,
+.sales-page textarea:focus {
+  outline: 1px solid var(--sl-gold);
+  border-color: var(--sl-gold);
+}
+
+.sales-page label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.sales-page textarea {
+  resize: vertical;
+}
+
+.sales-page fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.sales-page fieldset:disabled {
+  opacity: 0.78;
+}
+
+/* ========================================
+   集計カード
+   ======================================== */
+
+.sl-summary-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sl-stats {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sl-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 16px;
+  min-width: 0;
+  border: 1px solid var(--sl-border);
+  background: var(--sl-panel);
+  border-radius: 10px;
+}
+
+.sl-stat span {
+  color: var(--sl-muted);
+  font-size: 12px;
+}
+
+.sl-stat strong {
+  color: var(--sl-gold);
+  font-size: 24px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   共通パネル
+   ======================================== */
+
+.sl-panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--sl-border);
+  border-radius: 12px;
+  background: var(--sl-panel);
+}
+
+.sl-empty {
+  padding: 25px 10px;
+  text-align: center;
+  color: var(--sl-muted);
+}
+
+.sl-error,
+.sl-success,
+.sl-warning {
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 7px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.sl-error {
+  background: #7f1d1d33;
+  border: 1px solid #991b1b;
+  color: #fca5a5;
+}
+
+.sl-success {
+  background: #14532d33;
+  border: 1px solid #166534;
+  color: #86efac;
+}
+
+.sl-warning {
+  background: #78350f33;
+  border: 1px solid #92400e;
+  color: #fcd34d;
+}
+
+.sl-warning svg {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+/* ========================================
+   売上検索
+   ======================================== */
+
+.sl-filters {
+  display: grid;
+  grid-template-columns:
+    minmax(130px, 1fr)
+    minmax(130px, 1fr)
+    minmax(180px, 1.3fr)
+    minmax(120px, 1fr)
+    auto;
+  align-items: end;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+/* ========================================
+   売上一覧テーブル
+   ======================================== */
+
+.sl-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.sl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sl-table th,
+.sl-table td {
+  border-bottom: 1px solid var(--sl-border);
+  padding: 13px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.sl-table th {
+  color: var(--sl-muted);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sl-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.sl-table tbody tr:hover {
+  background: #263b54;
+}
+
+.sl-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sl-sale-number,
+.sl-product-name {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 100px;
+}
+
+.sl-sale-number {
+  min-width: 140px;
+}
+
+.sl-sale-number small,
+.sl-product-name small {
+  font-size: 11px;
+  color: var(--sl-muted);
+  overflow-wrap: anywhere;
+}
+
+.sl-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.sl-status-completed {
+  background: #14532d55;
+  color: #4ade80;
+}
+
+.sl-status-cancelled {
+  background: #78350f55;
+  color: #fbbf24;
+}
+
+.sl-pagination {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* ========================================
+   売上登録フォーム
+   ======================================== */
+
+.sl-form-panel form {
+  margin-top: 20px;
+}
+
+.sl-editor-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.sl-editor-main,
+.sl-editor-side {
+  min-width: 0;
+}
+
+.sl-editor-side {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.sl-form-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.sl-full {
+  grid-column: 1 / -1;
+}
+
+.sl-items-heading {
+  margin-top: 25px !important;
+  margin-bottom: 15px !important;
+}
+
+.sl-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sl-item-card {
+  min-width: 0;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--sl-border);
+  border-radius: 9px;
+  background: var(--sl-background);
+}
+
+.sl-item-card .sl-form-grid {
+  margin-top: 0;
+}
+
+.sl-line-amount {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  overflow-wrap: anywhere;
+  gap: 9px;
+}
+
+.sl-line-amount span {
+  font-size: 12px;
+  color: var(--sl-muted);
+}
+
+.sl-line-amount strong {
+  font-size: 19px;
+  color: var(--sl-gold);
+}
+
+.sl-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid var(--sl-border);
+  padding-top: 18px;
+  margin-top: 22px;
+}
+
+/* ========================================
+   会計金額・原価プレビュー
+   ======================================== */
+
+.sl-cost-panel {
+  background: var(--sl-background);
+  border: 1px solid var(--sl-border);
+  border-radius: 10px;
+  padding: 17px;
+}
+
+.sl-total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 13px 0;
+  font-size: 14px;
+}
+
+.sl-total-row span {
+  color: var(--sl-muted);
+}
+
+.sl-total-row strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.sl-grand-total {
+  border-top: 1px solid var(--sl-border);
+  padding-top: 16px;
+}
+
+.sl-grand-total strong {
+  font-size: 25px;
+  color: var(--sl-gold);
+}
+
+.sl-cost-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.sl-cost-grid .sl-stat {
+  padding: 12px;
+  background: #17263b;
+}
+
+.sl-cost-grid .sl-stat strong {
+  font-size: 19px;
+}
+
+.sl-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.sl-preview-item {
+  background: var(--sl-panel);
+  border: 1px solid var(--sl-border);
+  border-radius: 7px;
+  padding: 12px;
+}
+
+.sl-preview-item summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.sl-preview-item summary span {
+  margin-left: 8px;
+  color: var(--sl-muted);
+}
+
+.sl-ingredient-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sl-ingredient-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--sl-border);
+  font-size: 12px;
+}
+
+.sl-ingredient-row div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sl-ingredient-row small {
+  color: var(--sl-muted);
+}
+
+/* ========================================
+   売上詳細
+   ======================================== */
+
+.sl-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--sl-border);
+}
+
+.sl-detail-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.sl-detail-header strong {
+  overflow-wrap: anywhere;
+}
+
+.sl-detail-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.sl-detail-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sl-detail-grid span,
+.sl-detail-note span {
+  font-size: 12px;
+  color: var(--sl-muted);
+}
+
+.sl-detail-grid strong {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.sl-detail-note {
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.sl-detail-item summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.sl-detail-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.sl-detail-item summary::after {
+  content: "▾";
+  color: var(--sl-gold);
+}
+
+.sl-detail-item:not([open]) summary::after {
+  transform: rotate(-90deg);
+}
+
+.sl-detail-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: auto;
+  gap: 5px;
+  color: var(--sl-gold);
+}
+
+.sl-detail-price small {
+  color: var(--sl-muted);
+}
+
+.sl-cancel-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--sl-border);
+}
+
+.sl-cancel-section label {
+  margin-top: 10px;
+}
+
+/* ========================================
+   タブレット
+   ======================================== */
+
+@media (max-width: 1200px) {
+
+  .sl-editor-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sl-stats {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .sl-filters {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .sl-filters > button {
+    grid-column: 1 / -1;
+  }
+
+}
+
+/* ========================================
+   スマートフォン
+   ======================================== */
+
+@media (max-width: 700px) {
+
+  .sales-page {
+    gap: 14px;
+  }
+
+  .sl-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sl-panel {
+    padding: 13px;
+  }
+
+  .sl-stat {
+    padding: 12px;
+  }
+
+  .sl-stat strong {
+    font-size: 19px;
+  }
+
+  .sl-summary-section .sl-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sl-filters {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .sl-form-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .sl-detail-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .sl-table,
+  .sl-table tbody,
+  .sl-table tr,
+  .sl-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .sl-table thead {
+    display: none;
+  }
+
+  .sl-table tbody tr {
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    padding: 10px;
+    background: var(--sl-background);
+    border: 1px solid var(--sl-border);
+    border-radius: 9px;
+  }
+
+  .sl-table td {
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 4px;
+    text-align: right;
+  }
+
+  .sl-table td::before {
+    content: attr(data-label);
+    color: var(--sl-muted);
+    font-size: 12px;
+    flex-shrink: 0;
+    text-align: left;
+  }
+
+  .sl-table td:first-child {
+    display: block;
+    text-align: left;
+  }
+
+  .sl-table td:first-child::before {
+    display: none;
+  }
+
+  .sl-table td:last-child {
+    border-bottom: none;
+  }
+
+  .sl-pagination {
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .sl-form-actions .sl-button {
+    flex: 1;
+  }
+
+  .sl-cost-panel {
+    padding: 12px;
+  }
+
+  .sl-grand-total strong {
+    font-size: 21px;
+  }
+
+}
+
+/* ========================================
+   小型スマートフォン
+   ======================================== */
+
+@media (max-width: 390px) {
+
+  .sl-form-grid,
+  .sl-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sl-stat strong {
+    font-size: 17px;
+  }
+
+  .sl-cost-grid .sl-stat strong {
+    font-size: 16px;
+  }
+
+}
