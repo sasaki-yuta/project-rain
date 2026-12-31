@@ -198,6 +198,90 @@ func (e IngredientUpdateUnit) Valid() bool {
 	}
 }
 
+// Defines values for InventoryAnalysisItemStockStatus.
+const (
+	InventoryAnalysisItemStockStatusLow           InventoryAnalysisItemStockStatus = "low"
+	InventoryAnalysisItemStockStatusNegative      InventoryAnalysisItemStockStatus = "negative"
+	InventoryAnalysisItemStockStatusNormal        InventoryAnalysisItemStockStatus = "normal"
+	InventoryAnalysisItemStockStatusUninitialized InventoryAnalysisItemStockStatus = "uninitialized"
+)
+
+// Valid indicates whether the value is a known member of the InventoryAnalysisItemStockStatus enum.
+func (e InventoryAnalysisItemStockStatus) Valid() bool {
+	switch e {
+	case InventoryAnalysisItemStockStatusLow:
+		return true
+	case InventoryAnalysisItemStockStatusNegative:
+		return true
+	case InventoryAnalysisItemStockStatusNormal:
+		return true
+	case InventoryAnalysisItemStockStatusUninitialized:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InventoryMovementType.
+const (
+	InventoryMovementTypeAdjustment   InventoryMovementType = "adjustment"
+	InventoryMovementTypeManualIssue  InventoryMovementType = "manual_issue"
+	InventoryMovementTypeOpening      InventoryMovementType = "opening"
+	InventoryMovementTypeReceipt      InventoryMovementType = "receipt"
+	InventoryMovementTypeSale         InventoryMovementType = "sale"
+	InventoryMovementTypeSaleReversal InventoryMovementType = "sale_reversal"
+	InventoryMovementTypeStocktake    InventoryMovementType = "stocktake"
+	InventoryMovementTypeWaste        InventoryMovementType = "waste"
+)
+
+// Valid indicates whether the value is a known member of the InventoryMovementType enum.
+func (e InventoryMovementType) Valid() bool {
+	switch e {
+	case InventoryMovementTypeAdjustment:
+		return true
+	case InventoryMovementTypeManualIssue:
+		return true
+	case InventoryMovementTypeOpening:
+		return true
+	case InventoryMovementTypeReceipt:
+		return true
+	case InventoryMovementTypeSale:
+		return true
+	case InventoryMovementTypeSaleReversal:
+		return true
+	case InventoryMovementTypeStocktake:
+		return true
+	case InventoryMovementTypeWaste:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InventoryStockStatus.
+const (
+	InventoryStockStatusLow           InventoryStockStatus = "low"
+	InventoryStockStatusNegative      InventoryStockStatus = "negative"
+	InventoryStockStatusNormal        InventoryStockStatus = "normal"
+	InventoryStockStatusUninitialized InventoryStockStatus = "uninitialized"
+)
+
+// Valid indicates whether the value is a known member of the InventoryStockStatus enum.
+func (e InventoryStockStatus) Valid() bool {
+	switch e {
+	case InventoryStockStatusLow:
+		return true
+	case InventoryStockStatusNegative:
+		return true
+	case InventoryStockStatusNormal:
+		return true
+	case InventoryStockStatusUninitialized:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RecipeItemUnit.
 const (
 	RecipeItemUnitG     RecipeItemUnit = "g"
@@ -641,6 +725,296 @@ type IngredientUpdateStorageType string
 
 // IngredientUpdateUnit defines model for IngredientUpdate.Unit.
 type IngredientUpdateUnit string
+
+// InventoryAdjustmentRequest defines model for InventoryAdjustmentRequest.
+type InventoryAdjustmentRequest struct {
+	// IngredientId Example: 1
+	IngredientId int64   `json:"ingredient_id"`
+	Notes        *string `json:"notes"`
+
+	// QuantityDelta 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	QuantityDelta string `json:"quantity_delta"`
+	Reason        string `json:"reason"`
+
+	// StoreId Example: 1
+	StoreId int64 `json:"store_id"`
+}
+
+// InventoryAnalysisDailyResponse defines model for InventoryAnalysisDailyResponse.
+type InventoryAnalysisDailyResponse struct {
+	DateFrom       string                 `json:"date_from"`
+	DateTo         string                 `json:"date_to"`
+	IngredientId   int64                  `json:"ingredient_id"`
+	IngredientName string                 `json:"ingredient_name"`
+	Items          []InventoryAnalysisDay `json:"items"`
+	StoreId        int64                  `json:"store_id"`
+	Unit           string                 `json:"unit"`
+}
+
+// InventoryAnalysisDay defines model for InventoryAnalysisDay.
+type InventoryAnalysisDay struct {
+	ClosingQuantity     *string `json:"closing_quantity"`
+	Date                string  `json:"date"`
+	IsObserved          bool    `json:"is_observed"`
+	ManualIssueQuantity *string `json:"manual_issue_quantity"`
+	SaleQuantity        *string `json:"sale_quantity"`
+	WasteQuantity       *string `json:"waste_quantity"`
+}
+
+// InventoryAnalysisItem defines model for InventoryAnalysisItem.
+type InventoryAnalysisItem struct {
+	AverageDailyOutflow  *string                          `json:"average_daily_outflow"`
+	CurrentQuantity      *string                          `json:"current_quantity"`
+	IngredientCode       string                           `json:"ingredient_code"`
+	IngredientId         int64                            `json:"ingredient_id"`
+	IngredientName       string                           `json:"ingredient_name"`
+	IsActive             bool                             `json:"is_active"`
+	IsTracking           bool                             `json:"is_tracking"`
+	ManualIssueQuantity  *string                          `json:"manual_issue_quantity"`
+	MinimumStockQuantity string                           `json:"minimum_stock_quantity"`
+	ObservedDays         int                              `json:"observed_days"`
+	RecommendedQuantity  *string                          `json:"recommended_quantity"`
+	RemainingDays        *string                          `json:"remaining_days"`
+	SafetyStockQuantity  string                           `json:"safety_stock_quantity"`
+	SaleQuantity         *string                          `json:"sale_quantity"`
+	StandardUnitCost     *string                          `json:"standard_unit_cost"`
+	StockStatus          InventoryAnalysisItemStockStatus `json:"stock_status"`
+	TotalOutflowQuantity *string                          `json:"total_outflow_quantity"`
+	Unit                 string                           `json:"unit"`
+	ValuationAmount      *string                          `json:"valuation_amount"`
+	WasteQuantity        *string                          `json:"waste_quantity"`
+	WasteRate            *string                          `json:"waste_rate"`
+}
+
+// InventoryAnalysisItemStockStatus defines model for InventoryAnalysisItem.StockStatus.
+type InventoryAnalysisItemStockStatus string
+
+// InventoryAnalysisResponse defines model for InventoryAnalysisResponse.
+type InventoryAnalysisResponse struct {
+	CoverDays      int                          `json:"cover_days"`
+	DateFrom       string                       `json:"date_from"`
+	DateTo         string                       `json:"date_to"`
+	Days           int                          `json:"days"`
+	Items          []InventoryAnalysisItem      `json:"items"`
+	StoreId        int64                        `json:"store_id"`
+	Summary        InventoryAnalysisSummary     `json:"summary"`
+	SyncAlertCount int64                        `json:"sync_alert_count"`
+	SyncAlerts     []InventoryAnalysisSyncAlert `json:"sync_alerts"`
+}
+
+// InventoryAnalysisSkippedIngredient defines model for InventoryAnalysisSkippedIngredient.
+type InventoryAnalysisSkippedIngredient struct {
+	IngredientId int64  `json:"ingredient_id"`
+	Reason       string `json:"reason"`
+}
+
+// InventoryAnalysisSummary defines model for InventoryAnalysisSummary.
+type InventoryAnalysisSummary struct {
+	IngredientCount           int64   `json:"ingredient_count"`
+	LowStockCount             int64   `json:"low_stock_count"`
+	NegativeStockCount        int64   `json:"negative_stock_count"`
+	TrackedCount              int64   `json:"tracked_count"`
+	UninitializedCount        int64   `json:"uninitialized_count"`
+	ValuationAmount           *string `json:"valuation_amount"`
+	ValuationUnavailableCount int64   `json:"valuation_unavailable_count"`
+}
+
+// InventoryAnalysisSyncAlert defines model for InventoryAnalysisSyncAlert.
+type InventoryAnalysisSyncAlert struct {
+	AppliedMovementCount          int64                                `json:"applied_movement_count"`
+	BeforeTrackingIngredientCount int64                                `json:"before_tracking_ingredient_count"`
+	MissingSnapshotItemCount      int64                                `json:"missing_snapshot_item_count"`
+	ProcessedAt                   time.Time                            `json:"processed_at"`
+	SaleId                        int64                                `json:"sale_id"`
+	SaleNumber                    string                               `json:"sale_number"`
+	SkippedIngredients            []InventoryAnalysisSkippedIngredient `json:"skipped_ingredients"`
+	SyncStatus                    string                               `json:"sync_status"`
+	UninitializedIngredientCount  int64                                `json:"uninitialized_ingredient_count"`
+}
+
+// InventoryError defines model for InventoryError.
+type InventoryError struct {
+	Error string `json:"error"`
+}
+
+// InventoryLevel defines model for InventoryLevel.
+type InventoryLevel struct {
+	// CurrentQuantity 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	CurrentQuantity *string `json:"current_quantity"`
+	IngredientCode  string  `json:"ingredient_code"`
+
+	// IngredientId Example: 1
+	IngredientId       int64      `json:"ingredient_id"`
+	IngredientIsActive bool       `json:"ingredient_is_active"`
+	IngredientName     string     `json:"ingredient_name"`
+	IsTracking         bool       `json:"is_tracking"`
+	LastMovementAt     *time.Time `json:"last_movement_at"`
+
+	// MinimumStockQuantity 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	MinimumStockQuantity string `json:"minimum_stock_quantity"`
+	MovementVersion      int64  `json:"movement_version"`
+
+	// SafetyStockQuantity 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	SafetyStockQuantity string               `json:"safety_stock_quantity"`
+	StockStatus         InventoryStockStatus `json:"stock_status"`
+
+	// StoreId Example: 1
+	StoreId           int64      `json:"store_id"`
+	TrackingStartedAt *time.Time `json:"tracking_started_at"`
+
+	// Unit Example: g
+	Unit      string     `json:"unit"`
+	UpdatedAt *time.Time `json:"updated_at"`
+}
+
+// InventoryList defines model for InventoryList.
+type InventoryList struct {
+	Items      []InventoryLevel `json:"items"`
+	Limit      int              `json:"limit"`
+	Offset     int64            `json:"offset"`
+	TotalCount int64            `json:"total_count"`
+}
+
+// InventoryMovement defines model for InventoryMovement.
+type InventoryMovement struct {
+	// CountedQuantity 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	CountedQuantity *string               `json:"counted_quantity"`
+	CreatedAt       time.Time             `json:"created_at"`
+	Id              int64                 `json:"id"`
+	IngredientCode  string                `json:"ingredient_code"`
+	IngredientId    int64                 `json:"ingredient_id"`
+	IngredientName  string                `json:"ingredient_name"`
+	MovementType    InventoryMovementType `json:"movement_type"`
+	Notes           *string               `json:"notes"`
+
+	// QuantityAfter 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	QuantityAfter string `json:"quantity_after"`
+
+	// QuantityBefore 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	QuantityBefore string `json:"quantity_before"`
+
+	// QuantityDelta 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	QuantityDelta        string `json:"quantity_delta"`
+	Reason               string `json:"reason"`
+	ReversalOfMovementId *int64 `json:"reversal_of_movement_id"`
+	SaleId               *int64 `json:"sale_id"`
+	SequenceNo           int64  `json:"sequence_no"`
+	StoreId              int64  `json:"store_id"`
+	Unit                 string `json:"unit"`
+}
+
+// InventoryMovementList defines model for InventoryMovementList.
+type InventoryMovementList struct {
+	Items      []InventoryMovement `json:"items"`
+	Limit      int                 `json:"limit"`
+	Offset     int64               `json:"offset"`
+	TotalCount int64               `json:"total_count"`
+}
+
+// InventoryMovementResult defines model for InventoryMovementResult.
+type InventoryMovementResult struct {
+	Inventory InventoryLevel    `json:"inventory"`
+	Movement  InventoryMovement `json:"movement"`
+}
+
+// InventoryMovementType defines model for InventoryMovementType.
+type InventoryMovementType string
+
+// InventoryOpeningRequest defines model for InventoryOpeningRequest.
+type InventoryOpeningRequest struct {
+	// CountedQuantity 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	CountedQuantity string `json:"counted_quantity"`
+
+	// IngredientId Example: 1
+	IngredientId int64   `json:"ingredient_id"`
+	Notes        *string `json:"notes"`
+	Reason       string  `json:"reason"`
+
+	// StoreId Example: 1
+	StoreId int64 `json:"store_id"`
+}
+
+// InventoryQuantityRequest defines model for InventoryQuantityRequest.
+type InventoryQuantityRequest struct {
+	// IngredientId Example: 1
+	IngredientId int64   `json:"ingredient_id"`
+	Notes        *string `json:"notes"`
+
+	// Quantity 食材の基本単位。整数部21桁、小数部9桁以内。 数値として0より大きいこと。
+	//
+	// Example: 1000.000000000
+	Quantity string `json:"quantity"`
+	Reason   string `json:"reason"`
+
+	// StoreId Example: 1
+	StoreId int64 `json:"store_id"`
+}
+
+// InventorySettingsUpdate defines model for InventorySettingsUpdate.
+type InventorySettingsUpdate struct {
+	// MinimumStockQuantity 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	MinimumStockQuantity string `json:"minimum_stock_quantity"`
+
+	// SafetyStockQuantity 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	SafetyStockQuantity string `json:"safety_stock_quantity"`
+}
+
+// InventoryStockStatus defines model for InventoryStockStatus.
+type InventoryStockStatus string
+
+// InventoryStocktakeRequest defines model for InventoryStocktakeRequest.
+type InventoryStocktakeRequest struct {
+	// CountedQuantity 食材の基本単位。整数部21桁、小数部9桁以内。
+	//
+	// Example: 1000.000000000
+	CountedQuantity string `json:"counted_quantity"`
+
+	// ExpectedVersion Example: 5
+	ExpectedVersion int64 `json:"expected_version"`
+
+	// IngredientId Example: 1
+	IngredientId int64   `json:"ingredient_id"`
+	Notes        *string `json:"notes"`
+	Reason       string  `json:"reason"`
+
+	// StoreId Example: 1
+	StoreId int64 `json:"store_id"`
+}
+
+// InventorySummary defines model for InventorySummary.
+type InventorySummary struct {
+	ActiveOnly              bool  `json:"active_only"`
+	InactiveIngredientCount int64 `json:"inactive_ingredient_count"`
+	IngredientCount         int64 `json:"ingredient_count"`
+	LowStockCount           int64 `json:"low_stock_count"`
+	NegativeStockCount      int64 `json:"negative_stock_count"`
+	NormalCount             int64 `json:"normal_count"`
+	StoreId                 int64 `json:"store_id"`
+	TrackedCount            int64 `json:"tracked_count"`
+	UninitializedCount      int64 `json:"uninitialized_count"`
+}
 
 // Product defines model for Product.
 type Product struct {
@@ -1367,6 +1741,104 @@ type UpdateIngredientParams struct {
 	StoreId int64 `form:"store_id" json:"store_id"`
 }
 
+// GetInventoryParams defines parameters for GetInventory.
+type GetInventoryParams struct {
+	// StoreId 対象店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+
+	// ActiveOnly trueの場合は有効食材のみ
+	ActiveOnly *bool `form:"active_only,omitempty" json:"active_only,omitempty"`
+
+	// StockStatus 在庫状態による絞り込み
+	StockStatus *InventoryStockStatus `form:"stock_status,omitempty" json:"stock_status,omitempty"`
+
+	// Q 食材名またはコードの部分一致検索
+	Q *string `form:"q,omitempty" json:"q,omitempty"`
+
+	// Limit 取得件数
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset 取得開始位置
+	Offset *int64 `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetInventoryAlertsParams defines parameters for GetInventoryAlerts.
+type GetInventoryAlertsParams struct {
+	// StoreId 対象店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+
+	// ActiveOnly trueの場合は有効食材のみ
+	ActiveOnly *bool `form:"active_only,omitempty" json:"active_only,omitempty"`
+
+	// Limit 取得件数
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset 取得開始位置
+	Offset *int64 `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetInventoryAnalysisParams defines parameters for GetInventoryAnalysis.
+type GetInventoryAnalysisParams struct {
+	StoreId    int64 `form:"store_id" json:"store_id"`
+	Days       *int  `form:"days,omitempty" json:"days,omitempty"`
+	CoverDays  *int  `form:"cover_days,omitempty" json:"cover_days,omitempty"`
+	ActiveOnly *bool `form:"active_only,omitempty" json:"active_only,omitempty"`
+}
+
+// GetInventoryAnalysisDailyParams defines parameters for GetInventoryAnalysisDaily.
+type GetInventoryAnalysisDailyParams struct {
+	StoreId int64 `form:"store_id" json:"store_id"`
+	Days    *int  `form:"days,omitempty" json:"days,omitempty"`
+}
+
+// GetInventoryMovementsParams defines parameters for GetInventoryMovements.
+type GetInventoryMovementsParams struct {
+	// StoreId 対象店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+
+	// IngredientId 食材ID
+	IngredientId *int64 `form:"ingredient_id,omitempty" json:"ingredient_id,omitempty"`
+
+	// MovementType 移動種別
+	MovementType *InventoryMovementType `form:"movement_type,omitempty" json:"movement_type,omitempty"`
+
+	// SaleId 関連売上ID
+	SaleId *int64 `form:"sale_id,omitempty" json:"sale_id,omitempty"`
+
+	// DateFrom 開始日
+	DateFrom *openapi_types.Date `form:"date_from,omitempty" json:"date_from,omitempty"`
+
+	// DateTo 終了日
+	DateTo *openapi_types.Date `form:"date_to,omitempty" json:"date_to,omitempty"`
+
+	// Limit 取得件数
+	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// Offset 取得開始位置
+	Offset *int64 `form:"offset,omitempty" json:"offset,omitempty"`
+}
+
+// GetInventorySummaryParams defines parameters for GetInventorySummary.
+type GetInventorySummaryParams struct {
+	// StoreId 対象店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+
+	// ActiveOnly trueの場合は有効食材のみ
+	ActiveOnly *bool `form:"active_only,omitempty" json:"active_only,omitempty"`
+}
+
+// GetInventoryItemParams defines parameters for GetInventoryItem.
+type GetInventoryItemParams struct {
+	// StoreId 対象店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
+// UpdateInventorySettingsParams defines parameters for UpdateInventorySettings.
+type UpdateInventorySettingsParams struct {
+	// StoreId 対象店舗ID
+	StoreId int64 `form:"store_id" json:"store_id"`
+}
+
 // GetProductCategoriesParams defines parameters for GetProductCategories.
 type GetProductCategoriesParams struct {
 	StoreId int64 `form:"store_id" json:"store_id"`
@@ -1571,6 +2043,27 @@ type CreateIngredientJSONRequestBody = IngredientCreate
 // UpdateIngredientJSONRequestBody defines body for UpdateIngredient for application/json ContentType.
 type UpdateIngredientJSONRequestBody = IngredientUpdate
 
+// CreateInventoryAdjustmentJSONRequestBody defines body for CreateInventoryAdjustment for application/json ContentType.
+type CreateInventoryAdjustmentJSONRequestBody = InventoryAdjustmentRequest
+
+// CreateInventoryIssueJSONRequestBody defines body for CreateInventoryIssue for application/json ContentType.
+type CreateInventoryIssueJSONRequestBody = InventoryQuantityRequest
+
+// CreateInventoryOpeningJSONRequestBody defines body for CreateInventoryOpening for application/json ContentType.
+type CreateInventoryOpeningJSONRequestBody = InventoryOpeningRequest
+
+// CreateInventoryReceiptJSONRequestBody defines body for CreateInventoryReceipt for application/json ContentType.
+type CreateInventoryReceiptJSONRequestBody = InventoryQuantityRequest
+
+// CreateInventoryStocktakeJSONRequestBody defines body for CreateInventoryStocktake for application/json ContentType.
+type CreateInventoryStocktakeJSONRequestBody = InventoryStocktakeRequest
+
+// CreateInventoryWasteJSONRequestBody defines body for CreateInventoryWaste for application/json ContentType.
+type CreateInventoryWasteJSONRequestBody = InventoryQuantityRequest
+
+// UpdateInventorySettingsJSONRequestBody defines body for UpdateInventorySettings for application/json ContentType.
+type UpdateInventorySettingsJSONRequestBody = InventorySettingsUpdate
+
 // CreateProductCategoryJSONRequestBody defines body for CreateProductCategory for application/json ContentType.
 type CreateProductCategoryJSONRequestBody = ProductCategoryCreate
 
@@ -1654,6 +2147,48 @@ type ServerInterface interface {
 	// UpdateIngredient 食材更新
 	// (PUT /api/ingredients/{id})
 	UpdateIngredient(w http.ResponseWriter, r *http.Request, id int64, params UpdateIngredientParams)
+	// GetInventory 在庫一覧取得
+	// (GET /api/inventory)
+	GetInventory(w http.ResponseWriter, r *http.Request, params GetInventoryParams)
+	// CreateInventoryAdjustment 在庫調整
+	// (POST /api/inventory/adjustments)
+	CreateInventoryAdjustment(w http.ResponseWriter, r *http.Request)
+	// GetInventoryAlerts 在庫不足一覧取得
+	// (GET /api/inventory/alerts)
+	GetInventoryAlerts(w http.ResponseWriter, r *http.Request, params GetInventoryAlertsParams)
+	// GetInventoryAnalysis 在庫分析・仕入推奨情報取得
+	// (GET /api/inventory/analysis)
+	GetInventoryAnalysis(w http.ResponseWriter, r *http.Request, params GetInventoryAnalysisParams)
+	// GetInventoryAnalysisDaily 食材別日次在庫推移
+	// (GET /api/inventory/analysis/{ingredient_id}/daily)
+	GetInventoryAnalysisDaily(w http.ResponseWriter, r *http.Request, ingredientId int64, params GetInventoryAnalysisDailyParams)
+	// CreateInventoryIssue 手動出庫登録
+	// (POST /api/inventory/issues)
+	CreateInventoryIssue(w http.ResponseWriter, r *http.Request)
+	// GetInventoryMovements 在庫移動履歴取得
+	// (GET /api/inventory/movements)
+	GetInventoryMovements(w http.ResponseWriter, r *http.Request, params GetInventoryMovementsParams)
+	// CreateInventoryOpening 初期在庫登録
+	// (POST /api/inventory/opening)
+	CreateInventoryOpening(w http.ResponseWriter, r *http.Request)
+	// CreateInventoryReceipt 入庫登録
+	// (POST /api/inventory/receipts)
+	CreateInventoryReceipt(w http.ResponseWriter, r *http.Request)
+	// CreateInventoryStocktake 棚卸登録
+	// (POST /api/inventory/stocktakes)
+	CreateInventoryStocktake(w http.ResponseWriter, r *http.Request)
+	// GetInventorySummary 在庫サマリー取得
+	// (GET /api/inventory/summary)
+	GetInventorySummary(w http.ResponseWriter, r *http.Request, params GetInventorySummaryParams)
+	// CreateInventoryWaste 廃棄登録
+	// (POST /api/inventory/waste)
+	CreateInventoryWaste(w http.ResponseWriter, r *http.Request)
+	// GetInventoryItem 食材別在庫取得
+	// (GET /api/inventory/{ingredient_id})
+	GetInventoryItem(w http.ResponseWriter, r *http.Request, ingredientId int64, params GetInventoryItemParams)
+	// UpdateInventorySettings 在庫設定更新
+	// (PUT /api/inventory/{ingredient_id}/settings)
+	UpdateInventorySettings(w http.ResponseWriter, r *http.Request, ingredientId int64, params UpdateInventorySettingsParams)
 	// GetProductCategories 商品カテゴリ一覧取得
 	// (GET /api/product-categories)
 	GetProductCategories(w http.ResponseWriter, r *http.Request, params GetProductCategoriesParams)
@@ -2139,6 +2674,641 @@ func (siw *ServerInterfaceWrapper) UpdateIngredient(w http.ResponseWriter, r *ht
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.UpdateIngredient(w, r, id, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetInventory operation middleware
+func (siw *ServerInterfaceWrapper) GetInventory(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetInventoryParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "active_only" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "active_only", r.URL.Query(), &params.ActiveOnly, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "active_only"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "active_only", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "stock_status" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "stock_status", r.URL.Query(), &params.StockStatus, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "stock_status"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "stock_status", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "q" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "q", r.URL.Query(), &params.Q, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "q"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "q", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetInventory(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateInventoryAdjustment operation middleware
+func (siw *ServerInterfaceWrapper) CreateInventoryAdjustment(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateInventoryAdjustment(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetInventoryAlerts operation middleware
+func (siw *ServerInterfaceWrapper) GetInventoryAlerts(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetInventoryAlertsParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "active_only" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "active_only", r.URL.Query(), &params.ActiveOnly, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "active_only"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "active_only", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetInventoryAlerts(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetInventoryAnalysis operation middleware
+func (siw *ServerInterfaceWrapper) GetInventoryAnalysis(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetInventoryAnalysisParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "days" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "days", r.URL.Query(), &params.Days, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "days"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "days", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "cover_days" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "cover_days", r.URL.Query(), &params.CoverDays, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "cover_days"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "cover_days", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "active_only" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "active_only", r.URL.Query(), &params.ActiveOnly, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "active_only"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "active_only", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetInventoryAnalysis(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetInventoryAnalysisDaily operation middleware
+func (siw *ServerInterfaceWrapper) GetInventoryAnalysisDaily(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "ingredient_id" -------------
+	var ingredientId int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "ingredient_id", r.PathValue("ingredient_id"), &ingredientId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ingredient_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetInventoryAnalysisDailyParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "days" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "days", r.URL.Query(), &params.Days, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "days"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "days", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetInventoryAnalysisDaily(w, r, ingredientId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateInventoryIssue operation middleware
+func (siw *ServerInterfaceWrapper) CreateInventoryIssue(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateInventoryIssue(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetInventoryMovements operation middleware
+func (siw *ServerInterfaceWrapper) GetInventoryMovements(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetInventoryMovementsParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "ingredient_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "ingredient_id", r.URL.Query(), &params.IngredientId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "ingredient_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ingredient_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "movement_type" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "movement_type", r.URL.Query(), &params.MovementType, runtime.BindQueryParameterOptions{Type: "string", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "movement_type"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "movement_type", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "sale_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "sale_id", r.URL.Query(), &params.SaleId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "sale_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "sale_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "date_from" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "date_from", r.URL.Query(), &params.DateFrom, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_from"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_from", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "date_to" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "date_to", r.URL.Query(), &params.DateTo, runtime.BindQueryParameterOptions{Type: "string", Format: "date"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "date_to"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "date_to", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "limit" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "limit", r.URL.Query(), &params.Limit, runtime.BindQueryParameterOptions{Type: "integer", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "limit"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "limit", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "offset" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "offset", r.URL.Query(), &params.Offset, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "offset"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "offset", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetInventoryMovements(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateInventoryOpening operation middleware
+func (siw *ServerInterfaceWrapper) CreateInventoryOpening(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateInventoryOpening(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateInventoryReceipt operation middleware
+func (siw *ServerInterfaceWrapper) CreateInventoryReceipt(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateInventoryReceipt(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateInventoryStocktake operation middleware
+func (siw *ServerInterfaceWrapper) CreateInventoryStocktake(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateInventoryStocktake(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetInventorySummary operation middleware
+func (siw *ServerInterfaceWrapper) GetInventorySummary(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetInventorySummaryParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	// ------------- Optional query parameter "active_only" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, false, "active_only", r.URL.Query(), &params.ActiveOnly, runtime.BindQueryParameterOptions{Type: "boolean", Format: ""})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "active_only"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "active_only", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetInventorySummary(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// CreateInventoryWaste operation middleware
+func (siw *ServerInterfaceWrapper) CreateInventoryWaste(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.CreateInventoryWaste(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetInventoryItem operation middleware
+func (siw *ServerInterfaceWrapper) GetInventoryItem(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "ingredient_id" -------------
+	var ingredientId int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "ingredient_id", r.PathValue("ingredient_id"), &ingredientId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ingredient_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params GetInventoryItemParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetInventoryItem(w, r, ingredientId, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// UpdateInventorySettings operation middleware
+func (siw *ServerInterfaceWrapper) UpdateInventorySettings(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+	_ = err
+
+	// ------------- Path parameter "ingredient_id" -------------
+	var ingredientId int64
+
+	err = runtime.BindStyledParameterWithOptions("simple", "ingredient_id", r.PathValue("ingredient_id"), &ingredientId, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationPath, Explode: false, Required: true, Type: "integer", Format: "int64", ValueIsUnescaped: true})
+	if err != nil {
+		siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "ingredient_id", Err: err})
+		return
+	}
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params UpdateInventorySettingsParams
+
+	// ------------- Required query parameter "store_id" -------------
+
+	err = runtime.BindQueryParameterWithOptions("form", true, true, "store_id", r.URL.Query(), &params.StoreId, runtime.BindQueryParameterOptions{Type: "integer", Format: "int64"})
+	if err != nil {
+		var requiredError *runtime.RequiredParameterError
+		if errors.As(err, &requiredError) {
+			siw.ErrorHandlerFunc(w, r, &RequiredParamError{ParamName: "store_id"})
+		} else {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "store_id", Err: err})
+		}
+		return
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.UpdateInventorySettings(w, r, ingredientId, params)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -3888,6 +5058,20 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales/by-hour", wrapper.GetSalesByHour)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales/by-day", wrapper.GetSalesByDay)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/sales/export", wrapper.ExportSales)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/inventory", wrapper.GetInventory)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/inventory/summary", wrapper.GetInventorySummary)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/inventory/{ingredient_id}", wrapper.GetInventoryItem)
+	m.HandleFunc(http.MethodPut+" "+options.BaseURL+"/api/inventory/{ingredient_id}/settings", wrapper.UpdateInventorySettings)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/inventory/alerts", wrapper.GetInventoryAlerts)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/inventory/movements", wrapper.GetInventoryMovements)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/inventory/opening", wrapper.CreateInventoryOpening)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/inventory/receipts", wrapper.CreateInventoryReceipt)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/inventory/issues", wrapper.CreateInventoryIssue)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/inventory/waste", wrapper.CreateInventoryWaste)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/inventory/adjustments", wrapper.CreateInventoryAdjustment)
+	m.HandleFunc(http.MethodPost+" "+options.BaseURL+"/api/inventory/stocktakes", wrapper.CreateInventoryStocktake)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/inventory/analysis", wrapper.GetInventoryAnalysis)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/api/inventory/analysis/{ingredient_id}/daily", wrapper.GetInventoryAnalysisDaily)
 
 	return m
 }
@@ -4482,6 +5666,1004 @@ func (response UpdateIngredient409JSONResponse) VisitUpdateIngredientResponse(w 
 type UpdateIngredient500JSONResponse Error
 
 func (response UpdateIngredient500JSONResponse) VisitUpdateIngredientResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryRequestObject struct {
+	Params GetInventoryParams
+}
+
+type GetInventoryResponseObject interface {
+	VisitGetInventoryResponse(w http.ResponseWriter) error
+}
+
+type GetInventory200JSONResponse InventoryList
+
+func (response GetInventory200JSONResponse) VisitGetInventoryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventory400JSONResponse InventoryError
+
+func (response GetInventory400JSONResponse) VisitGetInventoryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventory404JSONResponse InventoryError
+
+func (response GetInventory404JSONResponse) VisitGetInventoryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventory500JSONResponse InventoryError
+
+func (response GetInventory500JSONResponse) VisitGetInventoryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryAdjustmentRequestObject struct {
+	Body *CreateInventoryAdjustmentJSONRequestBody
+}
+
+type CreateInventoryAdjustmentResponseObject interface {
+	VisitCreateInventoryAdjustmentResponse(w http.ResponseWriter) error
+}
+
+type CreateInventoryAdjustment201JSONResponse InventoryMovementResult
+
+func (response CreateInventoryAdjustment201JSONResponse) VisitCreateInventoryAdjustmentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryAdjustment400JSONResponse InventoryError
+
+func (response CreateInventoryAdjustment400JSONResponse) VisitCreateInventoryAdjustmentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryAdjustment404JSONResponse InventoryError
+
+func (response CreateInventoryAdjustment404JSONResponse) VisitCreateInventoryAdjustmentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryAdjustment409JSONResponse InventoryError
+
+func (response CreateInventoryAdjustment409JSONResponse) VisitCreateInventoryAdjustmentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryAdjustment500JSONResponse InventoryError
+
+func (response CreateInventoryAdjustment500JSONResponse) VisitCreateInventoryAdjustmentResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAlertsRequestObject struct {
+	Params GetInventoryAlertsParams
+}
+
+type GetInventoryAlertsResponseObject interface {
+	VisitGetInventoryAlertsResponse(w http.ResponseWriter) error
+}
+
+type GetInventoryAlerts200JSONResponse InventoryList
+
+func (response GetInventoryAlerts200JSONResponse) VisitGetInventoryAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAlerts400JSONResponse InventoryError
+
+func (response GetInventoryAlerts400JSONResponse) VisitGetInventoryAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAlerts404JSONResponse InventoryError
+
+func (response GetInventoryAlerts404JSONResponse) VisitGetInventoryAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAlerts500JSONResponse InventoryError
+
+func (response GetInventoryAlerts500JSONResponse) VisitGetInventoryAlertsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAnalysisRequestObject struct {
+	Params GetInventoryAnalysisParams
+}
+
+type GetInventoryAnalysisResponseObject interface {
+	VisitGetInventoryAnalysisResponse(w http.ResponseWriter) error
+}
+
+type GetInventoryAnalysis200JSONResponse InventoryAnalysisResponse
+
+func (response GetInventoryAnalysis200JSONResponse) VisitGetInventoryAnalysisResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAnalysis400JSONResponse InventoryError
+
+func (response GetInventoryAnalysis400JSONResponse) VisitGetInventoryAnalysisResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAnalysis404JSONResponse InventoryError
+
+func (response GetInventoryAnalysis404JSONResponse) VisitGetInventoryAnalysisResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAnalysis500JSONResponse InventoryError
+
+func (response GetInventoryAnalysis500JSONResponse) VisitGetInventoryAnalysisResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAnalysisDailyRequestObject struct {
+	IngredientId int64 `json:"ingredient_id"`
+	Params       GetInventoryAnalysisDailyParams
+}
+
+type GetInventoryAnalysisDailyResponseObject interface {
+	VisitGetInventoryAnalysisDailyResponse(w http.ResponseWriter) error
+}
+
+type GetInventoryAnalysisDaily200JSONResponse InventoryAnalysisDailyResponse
+
+func (response GetInventoryAnalysisDaily200JSONResponse) VisitGetInventoryAnalysisDailyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAnalysisDaily400JSONResponse InventoryError
+
+func (response GetInventoryAnalysisDaily400JSONResponse) VisitGetInventoryAnalysisDailyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAnalysisDaily404JSONResponse InventoryError
+
+func (response GetInventoryAnalysisDaily404JSONResponse) VisitGetInventoryAnalysisDailyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryAnalysisDaily500JSONResponse InventoryError
+
+func (response GetInventoryAnalysisDaily500JSONResponse) VisitGetInventoryAnalysisDailyResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryIssueRequestObject struct {
+	Body *CreateInventoryIssueJSONRequestBody
+}
+
+type CreateInventoryIssueResponseObject interface {
+	VisitCreateInventoryIssueResponse(w http.ResponseWriter) error
+}
+
+type CreateInventoryIssue201JSONResponse InventoryMovementResult
+
+func (response CreateInventoryIssue201JSONResponse) VisitCreateInventoryIssueResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryIssue400JSONResponse InventoryError
+
+func (response CreateInventoryIssue400JSONResponse) VisitCreateInventoryIssueResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryIssue404JSONResponse InventoryError
+
+func (response CreateInventoryIssue404JSONResponse) VisitCreateInventoryIssueResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryIssue409JSONResponse InventoryError
+
+func (response CreateInventoryIssue409JSONResponse) VisitCreateInventoryIssueResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryIssue500JSONResponse InventoryError
+
+func (response CreateInventoryIssue500JSONResponse) VisitCreateInventoryIssueResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryMovementsRequestObject struct {
+	Params GetInventoryMovementsParams
+}
+
+type GetInventoryMovementsResponseObject interface {
+	VisitGetInventoryMovementsResponse(w http.ResponseWriter) error
+}
+
+type GetInventoryMovements200JSONResponse InventoryMovementList
+
+func (response GetInventoryMovements200JSONResponse) VisitGetInventoryMovementsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryMovements400JSONResponse InventoryError
+
+func (response GetInventoryMovements400JSONResponse) VisitGetInventoryMovementsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryMovements404JSONResponse InventoryError
+
+func (response GetInventoryMovements404JSONResponse) VisitGetInventoryMovementsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryMovements500JSONResponse InventoryError
+
+func (response GetInventoryMovements500JSONResponse) VisitGetInventoryMovementsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryOpeningRequestObject struct {
+	Body *CreateInventoryOpeningJSONRequestBody
+}
+
+type CreateInventoryOpeningResponseObject interface {
+	VisitCreateInventoryOpeningResponse(w http.ResponseWriter) error
+}
+
+type CreateInventoryOpening201JSONResponse InventoryMovementResult
+
+func (response CreateInventoryOpening201JSONResponse) VisitCreateInventoryOpeningResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryOpening400JSONResponse InventoryError
+
+func (response CreateInventoryOpening400JSONResponse) VisitCreateInventoryOpeningResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryOpening404JSONResponse InventoryError
+
+func (response CreateInventoryOpening404JSONResponse) VisitCreateInventoryOpeningResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryOpening409JSONResponse InventoryError
+
+func (response CreateInventoryOpening409JSONResponse) VisitCreateInventoryOpeningResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryOpening500JSONResponse InventoryError
+
+func (response CreateInventoryOpening500JSONResponse) VisitCreateInventoryOpeningResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryReceiptRequestObject struct {
+	Body *CreateInventoryReceiptJSONRequestBody
+}
+
+type CreateInventoryReceiptResponseObject interface {
+	VisitCreateInventoryReceiptResponse(w http.ResponseWriter) error
+}
+
+type CreateInventoryReceipt201JSONResponse InventoryMovementResult
+
+func (response CreateInventoryReceipt201JSONResponse) VisitCreateInventoryReceiptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryReceipt400JSONResponse InventoryError
+
+func (response CreateInventoryReceipt400JSONResponse) VisitCreateInventoryReceiptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryReceipt404JSONResponse InventoryError
+
+func (response CreateInventoryReceipt404JSONResponse) VisitCreateInventoryReceiptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryReceipt409JSONResponse InventoryError
+
+func (response CreateInventoryReceipt409JSONResponse) VisitCreateInventoryReceiptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryReceipt500JSONResponse InventoryError
+
+func (response CreateInventoryReceipt500JSONResponse) VisitCreateInventoryReceiptResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryStocktakeRequestObject struct {
+	Body *CreateInventoryStocktakeJSONRequestBody
+}
+
+type CreateInventoryStocktakeResponseObject interface {
+	VisitCreateInventoryStocktakeResponse(w http.ResponseWriter) error
+}
+
+type CreateInventoryStocktake201JSONResponse InventoryMovementResult
+
+func (response CreateInventoryStocktake201JSONResponse) VisitCreateInventoryStocktakeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryStocktake400JSONResponse InventoryError
+
+func (response CreateInventoryStocktake400JSONResponse) VisitCreateInventoryStocktakeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryStocktake404JSONResponse InventoryError
+
+func (response CreateInventoryStocktake404JSONResponse) VisitCreateInventoryStocktakeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryStocktake409JSONResponse InventoryError
+
+func (response CreateInventoryStocktake409JSONResponse) VisitCreateInventoryStocktakeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryStocktake500JSONResponse InventoryError
+
+func (response CreateInventoryStocktake500JSONResponse) VisitCreateInventoryStocktakeResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventorySummaryRequestObject struct {
+	Params GetInventorySummaryParams
+}
+
+type GetInventorySummaryResponseObject interface {
+	VisitGetInventorySummaryResponse(w http.ResponseWriter) error
+}
+
+type GetInventorySummary200JSONResponse InventorySummary
+
+func (response GetInventorySummary200JSONResponse) VisitGetInventorySummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventorySummary400JSONResponse InventoryError
+
+func (response GetInventorySummary400JSONResponse) VisitGetInventorySummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventorySummary404JSONResponse InventoryError
+
+func (response GetInventorySummary404JSONResponse) VisitGetInventorySummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventorySummary500JSONResponse InventoryError
+
+func (response GetInventorySummary500JSONResponse) VisitGetInventorySummaryResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryWasteRequestObject struct {
+	Body *CreateInventoryWasteJSONRequestBody
+}
+
+type CreateInventoryWasteResponseObject interface {
+	VisitCreateInventoryWasteResponse(w http.ResponseWriter) error
+}
+
+type CreateInventoryWaste201JSONResponse InventoryMovementResult
+
+func (response CreateInventoryWaste201JSONResponse) VisitCreateInventoryWasteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryWaste400JSONResponse InventoryError
+
+func (response CreateInventoryWaste400JSONResponse) VisitCreateInventoryWasteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryWaste404JSONResponse InventoryError
+
+func (response CreateInventoryWaste404JSONResponse) VisitCreateInventoryWasteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryWaste409JSONResponse InventoryError
+
+func (response CreateInventoryWaste409JSONResponse) VisitCreateInventoryWasteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type CreateInventoryWaste500JSONResponse InventoryError
+
+func (response CreateInventoryWaste500JSONResponse) VisitCreateInventoryWasteResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryItemRequestObject struct {
+	IngredientId int64 `json:"ingredient_id"`
+	Params       GetInventoryItemParams
+}
+
+type GetInventoryItemResponseObject interface {
+	VisitGetInventoryItemResponse(w http.ResponseWriter) error
+}
+
+type GetInventoryItem200JSONResponse InventoryLevel
+
+func (response GetInventoryItem200JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryItem400JSONResponse InventoryError
+
+func (response GetInventoryItem400JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryItem404JSONResponse InventoryError
+
+func (response GetInventoryItem404JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type GetInventoryItem500JSONResponse InventoryError
+
+func (response GetInventoryItem500JSONResponse) VisitGetInventoryItemResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInventorySettingsRequestObject struct {
+	IngredientId int64 `json:"ingredient_id"`
+	Params       UpdateInventorySettingsParams
+	Body         *UpdateInventorySettingsJSONRequestBody
+}
+
+type UpdateInventorySettingsResponseObject interface {
+	VisitUpdateInventorySettingsResponse(w http.ResponseWriter) error
+}
+
+type UpdateInventorySettings200JSONResponse InventoryLevel
+
+func (response UpdateInventorySettings200JSONResponse) VisitUpdateInventorySettingsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInventorySettings400JSONResponse InventoryError
+
+func (response UpdateInventorySettings400JSONResponse) VisitUpdateInventorySettingsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInventorySettings404JSONResponse InventoryError
+
+func (response UpdateInventorySettings404JSONResponse) VisitUpdateInventorySettingsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInventorySettings409JSONResponse InventoryError
+
+func (response UpdateInventorySettings409JSONResponse) VisitUpdateInventorySettingsResponse(w http.ResponseWriter) error {
+
+	var buf bytes.Buffer
+	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
+		return err
+	}
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+	_, err := buf.WriteTo(w)
+	return err
+}
+
+type UpdateInventorySettings500JSONResponse InventoryError
+
+func (response UpdateInventorySettings500JSONResponse) VisitUpdateInventorySettingsResponse(w http.ResponseWriter) error {
 
 	var buf bytes.Buffer
 	if err := runtime.JSONMarshalWrite(&buf, response); err != nil {
@@ -6823,6 +9005,48 @@ type StrictServerInterface interface {
 	// UpdateIngredient 食材更新
 	// (PUT /api/ingredients/{id})
 	UpdateIngredient(ctx context.Context, request UpdateIngredientRequestObject) (UpdateIngredientResponseObject, error)
+	// GetInventory 在庫一覧取得
+	// (GET /api/inventory)
+	GetInventory(ctx context.Context, request GetInventoryRequestObject) (GetInventoryResponseObject, error)
+	// CreateInventoryAdjustment 在庫調整
+	// (POST /api/inventory/adjustments)
+	CreateInventoryAdjustment(ctx context.Context, request CreateInventoryAdjustmentRequestObject) (CreateInventoryAdjustmentResponseObject, error)
+	// GetInventoryAlerts 在庫不足一覧取得
+	// (GET /api/inventory/alerts)
+	GetInventoryAlerts(ctx context.Context, request GetInventoryAlertsRequestObject) (GetInventoryAlertsResponseObject, error)
+	// GetInventoryAnalysis 在庫分析・仕入推奨情報取得
+	// (GET /api/inventory/analysis)
+	GetInventoryAnalysis(ctx context.Context, request GetInventoryAnalysisRequestObject) (GetInventoryAnalysisResponseObject, error)
+	// GetInventoryAnalysisDaily 食材別日次在庫推移
+	// (GET /api/inventory/analysis/{ingredient_id}/daily)
+	GetInventoryAnalysisDaily(ctx context.Context, request GetInventoryAnalysisDailyRequestObject) (GetInventoryAnalysisDailyResponseObject, error)
+	// CreateInventoryIssue 手動出庫登録
+	// (POST /api/inventory/issues)
+	CreateInventoryIssue(ctx context.Context, request CreateInventoryIssueRequestObject) (CreateInventoryIssueResponseObject, error)
+	// GetInventoryMovements 在庫移動履歴取得
+	// (GET /api/inventory/movements)
+	GetInventoryMovements(ctx context.Context, request GetInventoryMovementsRequestObject) (GetInventoryMovementsResponseObject, error)
+	// CreateInventoryOpening 初期在庫登録
+	// (POST /api/inventory/opening)
+	CreateInventoryOpening(ctx context.Context, request CreateInventoryOpeningRequestObject) (CreateInventoryOpeningResponseObject, error)
+	// CreateInventoryReceipt 入庫登録
+	// (POST /api/inventory/receipts)
+	CreateInventoryReceipt(ctx context.Context, request CreateInventoryReceiptRequestObject) (CreateInventoryReceiptResponseObject, error)
+	// CreateInventoryStocktake 棚卸登録
+	// (POST /api/inventory/stocktakes)
+	CreateInventoryStocktake(ctx context.Context, request CreateInventoryStocktakeRequestObject) (CreateInventoryStocktakeResponseObject, error)
+	// GetInventorySummary 在庫サマリー取得
+	// (GET /api/inventory/summary)
+	GetInventorySummary(ctx context.Context, request GetInventorySummaryRequestObject) (GetInventorySummaryResponseObject, error)
+	// CreateInventoryWaste 廃棄登録
+	// (POST /api/inventory/waste)
+	CreateInventoryWaste(ctx context.Context, request CreateInventoryWasteRequestObject) (CreateInventoryWasteResponseObject, error)
+	// GetInventoryItem 食材別在庫取得
+	// (GET /api/inventory/{ingredient_id})
+	GetInventoryItem(ctx context.Context, request GetInventoryItemRequestObject) (GetInventoryItemResponseObject, error)
+	// UpdateInventorySettings 在庫設定更新
+	// (PUT /api/inventory/{ingredient_id}/settings)
+	UpdateInventorySettings(ctx context.Context, request UpdateInventorySettingsRequestObject) (UpdateInventorySettingsResponseObject, error)
 	// GetProductCategories 商品カテゴリ一覧取得
 	// (GET /api/product-categories)
 	GetProductCategories(ctx context.Context, request GetProductCategoriesRequestObject) (GetProductCategoriesResponseObject, error)
@@ -7297,6 +9521,410 @@ func (sh *strictHandler) UpdateIngredient(w http.ResponseWriter, r *http.Request
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(UpdateIngredientResponseObject); ok {
 		if err := validResponse.VisitUpdateIngredientResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetInventory operation middleware
+func (sh *strictHandler) GetInventory(w http.ResponseWriter, r *http.Request, params GetInventoryParams) {
+	var request GetInventoryRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetInventory(ctx, request.(GetInventoryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetInventory")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetInventoryResponseObject); ok {
+		if err := validResponse.VisitGetInventoryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateInventoryAdjustment operation middleware
+func (sh *strictHandler) CreateInventoryAdjustment(w http.ResponseWriter, r *http.Request) {
+	var request CreateInventoryAdjustmentRequestObject
+
+	var body CreateInventoryAdjustmentJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateInventoryAdjustment(ctx, request.(CreateInventoryAdjustmentRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateInventoryAdjustment")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateInventoryAdjustmentResponseObject); ok {
+		if err := validResponse.VisitCreateInventoryAdjustmentResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetInventoryAlerts operation middleware
+func (sh *strictHandler) GetInventoryAlerts(w http.ResponseWriter, r *http.Request, params GetInventoryAlertsParams) {
+	var request GetInventoryAlertsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetInventoryAlerts(ctx, request.(GetInventoryAlertsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetInventoryAlerts")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetInventoryAlertsResponseObject); ok {
+		if err := validResponse.VisitGetInventoryAlertsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetInventoryAnalysis operation middleware
+func (sh *strictHandler) GetInventoryAnalysis(w http.ResponseWriter, r *http.Request, params GetInventoryAnalysisParams) {
+	var request GetInventoryAnalysisRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetInventoryAnalysis(ctx, request.(GetInventoryAnalysisRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetInventoryAnalysis")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetInventoryAnalysisResponseObject); ok {
+		if err := validResponse.VisitGetInventoryAnalysisResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetInventoryAnalysisDaily operation middleware
+func (sh *strictHandler) GetInventoryAnalysisDaily(w http.ResponseWriter, r *http.Request, ingredientId int64, params GetInventoryAnalysisDailyParams) {
+	var request GetInventoryAnalysisDailyRequestObject
+
+	request.IngredientId = ingredientId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetInventoryAnalysisDaily(ctx, request.(GetInventoryAnalysisDailyRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetInventoryAnalysisDaily")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetInventoryAnalysisDailyResponseObject); ok {
+		if err := validResponse.VisitGetInventoryAnalysisDailyResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateInventoryIssue operation middleware
+func (sh *strictHandler) CreateInventoryIssue(w http.ResponseWriter, r *http.Request) {
+	var request CreateInventoryIssueRequestObject
+
+	var body CreateInventoryIssueJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateInventoryIssue(ctx, request.(CreateInventoryIssueRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateInventoryIssue")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateInventoryIssueResponseObject); ok {
+		if err := validResponse.VisitCreateInventoryIssueResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetInventoryMovements operation middleware
+func (sh *strictHandler) GetInventoryMovements(w http.ResponseWriter, r *http.Request, params GetInventoryMovementsParams) {
+	var request GetInventoryMovementsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetInventoryMovements(ctx, request.(GetInventoryMovementsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetInventoryMovements")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetInventoryMovementsResponseObject); ok {
+		if err := validResponse.VisitGetInventoryMovementsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateInventoryOpening operation middleware
+func (sh *strictHandler) CreateInventoryOpening(w http.ResponseWriter, r *http.Request) {
+	var request CreateInventoryOpeningRequestObject
+
+	var body CreateInventoryOpeningJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateInventoryOpening(ctx, request.(CreateInventoryOpeningRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateInventoryOpening")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateInventoryOpeningResponseObject); ok {
+		if err := validResponse.VisitCreateInventoryOpeningResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateInventoryReceipt operation middleware
+func (sh *strictHandler) CreateInventoryReceipt(w http.ResponseWriter, r *http.Request) {
+	var request CreateInventoryReceiptRequestObject
+
+	var body CreateInventoryReceiptJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateInventoryReceipt(ctx, request.(CreateInventoryReceiptRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateInventoryReceipt")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateInventoryReceiptResponseObject); ok {
+		if err := validResponse.VisitCreateInventoryReceiptResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateInventoryStocktake operation middleware
+func (sh *strictHandler) CreateInventoryStocktake(w http.ResponseWriter, r *http.Request) {
+	var request CreateInventoryStocktakeRequestObject
+
+	var body CreateInventoryStocktakeJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateInventoryStocktake(ctx, request.(CreateInventoryStocktakeRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateInventoryStocktake")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateInventoryStocktakeResponseObject); ok {
+		if err := validResponse.VisitCreateInventoryStocktakeResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetInventorySummary operation middleware
+func (sh *strictHandler) GetInventorySummary(w http.ResponseWriter, r *http.Request, params GetInventorySummaryParams) {
+	var request GetInventorySummaryRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetInventorySummary(ctx, request.(GetInventorySummaryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetInventorySummary")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetInventorySummaryResponseObject); ok {
+		if err := validResponse.VisitGetInventorySummaryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// CreateInventoryWaste operation middleware
+func (sh *strictHandler) CreateInventoryWaste(w http.ResponseWriter, r *http.Request) {
+	var request CreateInventoryWasteRequestObject
+
+	var body CreateInventoryWasteJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.CreateInventoryWaste(ctx, request.(CreateInventoryWasteRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "CreateInventoryWaste")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(CreateInventoryWasteResponseObject); ok {
+		if err := validResponse.VisitCreateInventoryWasteResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetInventoryItem operation middleware
+func (sh *strictHandler) GetInventoryItem(w http.ResponseWriter, r *http.Request, ingredientId int64, params GetInventoryItemParams) {
+	var request GetInventoryItemRequestObject
+
+	request.IngredientId = ingredientId
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.GetInventoryItem(ctx, request.(GetInventoryItemRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetInventoryItem")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetInventoryItemResponseObject); ok {
+		if err := validResponse.VisitGetInventoryItemResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// UpdateInventorySettings operation middleware
+func (sh *strictHandler) UpdateInventorySettings(w http.ResponseWriter, r *http.Request, ingredientId int64, params UpdateInventorySettingsParams) {
+	var request UpdateInventorySettingsRequestObject
+
+	request.IngredientId = ingredientId
+	request.Params = params
+
+	var body UpdateInventorySettingsJSONRequestBody
+	if err := runtime.BindJSONBody(r, &body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request any) (any, error) {
+		return sh.ssi.UpdateInventorySettings(ctx, request.(UpdateInventorySettingsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "UpdateInventorySettings")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(UpdateInventorySettingsResponseObject); ok {
+		if err := validResponse.VisitUpdateInventorySettingsResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {

@@ -16,6 +16,7 @@ import {
   Brain,
   Settings,
   ClipboardList,
+  ChartColumnIncreasing,
 } from 'lucide-react'
 
 const menus = [
@@ -48,6 +49,7 @@ const menus = [
       { path: '/sales', label: '売上管理', icon: Receipt },
       { path: '/sales-analysis', label: '売上分析', icon: ChartNoAxesCombined },
       { path: '/inventory', label: '在庫管理', icon: Package },
+      { path: '/inventory-analysis', label: '在庫分析', icon: ChartColumnIncreasing },
       { path: '/purchases', label: '仕入れ管理', icon: ShoppingCart },
     ],
   },

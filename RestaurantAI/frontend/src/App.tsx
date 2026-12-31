@@ -14,6 +14,8 @@ import SupplierIngredientsPage from './pages/SupplierIngredientsPage'
 import RecipesPage from './pages/RecipesPage'
 import SalesPage from './pages/SalesPage'
 import SalesAnalysisPage from './pages/SalesAnalysisPage'
+import InventoryPage from './pages/InventoryPage'
+import InventoryAnalysisPage from './pages/InventoryAnalysisPage'
 
 import './styles/layout.css'
 
@@ -72,9 +74,15 @@ export default function App() {
               element={<SalesAnalysisPage />}
             />
 
-            <Route path="inventory" element={
-              <PlaceholderPage title="在庫管理" />
-            } />
+            <Route
+              path="inventory"
+              element={<InventoryPage />}
+            />
+
+            <Route
+              path="inventory-analysis"
+              element={<InventoryAnalysisPage />}
+            />
 
             <Route path="purchases" element={
               <PlaceholderPage title="仕入れ管理" />

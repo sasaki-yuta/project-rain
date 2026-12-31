@@ -542,6 +542,280 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/inventory": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 在庫一覧取得
+         * @description 未登録食材も含む。食材コード・ID順。
+         */
+        get: operations["getInventory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 在庫サマリー取得
+         * @description 指定店舗の全食材を集計する。ページングや個別の在庫状態フィルターは適用しない。
+         */
+        get: operations["getInventorySummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/{ingredient_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 食材別在庫取得
+         * @description 在庫未登録でも食材が存在すれば200を返す。
+         */
+        get: operations["getInventoryItem"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/{ingredient_id}/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * 在庫設定更新
+         * @description 最低在庫・安全在庫を設定する。在庫数量や管理開始日時は変更しない。未登録の食材には設定行を作成する。
+         */
+        put: operations["updateInventorySettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/alerts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 在庫不足一覧取得
+         * @description negativeとlowのみ。negativeを先にし、同じ状態は食材コード・ID順。
+         */
+        get: operations["getInventoryAlerts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/movements": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * 在庫移動履歴取得
+         * @description 登録日時の降順・ID降順。期間は店舗現地日付の両端を含む。開始日・終了日は両方指定または両方省略。最大366日。
+         */
+        get: operations["getInventoryMovements"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/opening": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 初期在庫登録
+         * @description 有効食材のみ。0以上の初期実測数量を登録し、在庫管理を開始する。1食材につき1回。
+         */
+        post: operations["createInventoryOpening"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/receipts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 入庫登録
+         * @description 初期在庫登録済みの有効食材に正の数量を加算する。発注・仕入伝票の作成は行わない。
+         */
+        post: operations["createInventoryReceipt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/issues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 手動出庫登録
+         * @description 初期在庫登録済みの食材から、指定された正の数量を減算する。
+         */
+        post: operations["createInventoryIssue"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/waste": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 廃棄登録
+         * @description 初期在庫登録済みの食材から、指定された正の数量を減算し、廃棄履歴を記録する。
+         */
+        post: operations["createInventoryWaste"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 在庫調整
+         * @description 初期在庫登録済みの在庫を符号付き差分で補正する。0は不可。
+         */
+        post: operations["createInventoryAdjustment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/stocktakes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * 棚卸登録
+         * @description 初期在庫登録済みの在庫を0以上の実測数量に合わせる。expected_versionが現在の連番と不一致なら409。
+         */
+        post: operations["createInventoryStocktake"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/analysis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 在庫分析・仕入推奨情報取得 */
+        get: operations["getInventoryAnalysis"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/inventory/analysis/{ingredient_id}/daily": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 食材別日次在庫推移 */
+        get: operations["getInventoryAnalysisDaily"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1321,6 +1595,323 @@ export interface components {
             average_sale_amount: string | null;
             average_customer_amount: string | null;
             totals: components["schemas"]["SaleTotals"];
+        };
+        /** @enum {string} */
+        InventoryStockStatus: "uninitialized" | "normal" | "low" | "negative";
+        /** @enum {string} */
+        InventoryMovementType: "opening" | "receipt" | "manual_issue" | "waste" | "adjustment" | "stocktake" | "sale" | "sale_reversal";
+        InventoryLevel: {
+            /**
+             * Format: int64
+             * @example 1
+             */
+            store_id: number;
+            /**
+             * Format: int64
+             * @example 1
+             */
+            ingredient_id: number;
+            ingredient_code: string;
+            ingredient_name: string;
+            ingredient_is_active: boolean;
+            /** @example g */
+            unit: string;
+            is_tracking: boolean;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            current_quantity: string | null;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            minimum_stock_quantity: string;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            safety_stock_quantity: string;
+            stock_status: components["schemas"]["InventoryStockStatus"];
+            /** Format: int64 */
+            movement_version: number;
+            /** Format: date-time */
+            tracking_started_at: string | null;
+            /** Format: date-time */
+            last_movement_at: string | null;
+            /** Format: date-time */
+            updated_at: string | null;
+        };
+        InventorySummary: {
+            /** Format: int64 */
+            store_id: number;
+            active_only: boolean;
+            /** Format: int64 */
+            ingredient_count: number;
+            /** Format: int64 */
+            tracked_count: number;
+            /** Format: int64 */
+            uninitialized_count: number;
+            /** Format: int64 */
+            normal_count: number;
+            /** Format: int64 */
+            low_stock_count: number;
+            /** Format: int64 */
+            negative_stock_count: number;
+            /** Format: int64 */
+            inactive_ingredient_count: number;
+        };
+        InventoryMovement: {
+            /** Format: int64 */
+            id: number;
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            ingredient_id: number;
+            ingredient_code: string;
+            ingredient_name: string;
+            unit: string;
+            movement_type: components["schemas"]["InventoryMovementType"];
+            /** Format: int64 */
+            sequence_no: number;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            quantity_delta: string;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            quantity_before: string;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            quantity_after: string;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            counted_quantity: string | null;
+            /** Format: int64 */
+            sale_id: number | null;
+            /** Format: int64 */
+            reversal_of_movement_id: number | null;
+            reason: string;
+            notes: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        InventoryList: {
+            items: components["schemas"]["InventoryLevel"][];
+            /** Format: int64 */
+            total_count: number;
+            limit: number;
+            /** Format: int64 */
+            offset: number;
+        };
+        InventoryMovementList: {
+            items: components["schemas"]["InventoryMovement"][];
+            /** Format: int64 */
+            total_count: number;
+            limit: number;
+            /** Format: int64 */
+            offset: number;
+        };
+        InventorySettingsUpdate: {
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            minimum_stock_quantity: string;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            safety_stock_quantity: string;
+        };
+        InventoryOpeningRequest: {
+            /**
+             * Format: int64
+             * @example 1
+             */
+            store_id: number;
+            /**
+             * Format: int64
+             * @example 1
+             */
+            ingredient_id: number;
+            reason: string;
+            notes?: string | null;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            counted_quantity: string;
+        };
+        InventoryQuantityRequest: {
+            /**
+             * Format: int64
+             * @example 1
+             */
+            store_id: number;
+            /**
+             * Format: int64
+             * @example 1
+             */
+            ingredient_id: number;
+            reason: string;
+            notes?: string | null;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。 数値として0より大きいこと。
+             * @example 1000.000000000
+             */
+            quantity: string;
+        };
+        InventoryAdjustmentRequest: {
+            /**
+             * Format: int64
+             * @example 1
+             */
+            store_id: number;
+            /**
+             * Format: int64
+             * @example 1
+             */
+            ingredient_id: number;
+            reason: string;
+            notes?: string | null;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            quantity_delta: string;
+        };
+        InventoryStocktakeRequest: {
+            /**
+             * Format: int64
+             * @example 1
+             */
+            store_id: number;
+            /**
+             * Format: int64
+             * @example 1
+             */
+            ingredient_id: number;
+            reason: string;
+            notes?: string | null;
+            /**
+             * @description 食材の基本単位。整数部21桁、小数部9桁以内。
+             * @example 1000.000000000
+             */
+            counted_quantity: string;
+            /**
+             * Format: int64
+             * @example 5
+             */
+            expected_version: number;
+        };
+        InventoryMovementResult: {
+            movement: components["schemas"]["InventoryMovement"];
+            inventory: components["schemas"]["InventoryLevel"];
+        };
+        InventoryError: {
+            error: string;
+        };
+        InventoryAnalysisItem: {
+            /** Format: int64 */
+            ingredient_id: number;
+            ingredient_code: string;
+            ingredient_name: string;
+            unit: string;
+            is_active: boolean;
+            is_tracking: boolean;
+            /** @enum {string} */
+            stock_status: "normal" | "low" | "negative" | "uninitialized";
+            current_quantity: string | null;
+            minimum_stock_quantity: string;
+            safety_stock_quantity: string;
+            standard_unit_cost: string | null;
+            observed_days: number;
+            sale_quantity: string | null;
+            manual_issue_quantity: string | null;
+            waste_quantity: string | null;
+            total_outflow_quantity: string | null;
+            waste_rate: string | null;
+            average_daily_outflow: string | null;
+            remaining_days: string | null;
+            recommended_quantity: string | null;
+            valuation_amount: string | null;
+        };
+        InventoryAnalysisSummary: {
+            /** Format: int64 */
+            ingredient_count: number;
+            /** Format: int64 */
+            tracked_count: number;
+            /** Format: int64 */
+            low_stock_count: number;
+            /** Format: int64 */
+            negative_stock_count: number;
+            /** Format: int64 */
+            uninitialized_count: number;
+            valuation_amount: string | null;
+            /** Format: int64 */
+            valuation_unavailable_count: number;
+        };
+        InventoryAnalysisSkippedIngredient: {
+            /** Format: int64 */
+            ingredient_id: number;
+            reason: string;
+        };
+        InventoryAnalysisSyncAlert: {
+            /** Format: int64 */
+            sale_id: number;
+            sale_number: string;
+            sync_status: string;
+            /** Format: int64 */
+            applied_movement_count: number;
+            /** Format: int64 */
+            uninitialized_ingredient_count: number;
+            /** Format: int64 */
+            before_tracking_ingredient_count: number;
+            /** Format: int64 */
+            missing_snapshot_item_count: number;
+            skipped_ingredients: components["schemas"]["InventoryAnalysisSkippedIngredient"][];
+            /** Format: date-time */
+            processed_at: string;
+        };
+        InventoryAnalysisResponse: {
+            /** Format: int64 */
+            store_id: number;
+            date_from: string;
+            date_to: string;
+            days: number;
+            cover_days: number;
+            summary: components["schemas"]["InventoryAnalysisSummary"];
+            items: components["schemas"]["InventoryAnalysisItem"][];
+            /** Format: int64 */
+            sync_alert_count: number;
+            sync_alerts: components["schemas"]["InventoryAnalysisSyncAlert"][];
+        };
+        InventoryAnalysisDay: {
+            date: string;
+            is_observed: boolean;
+            closing_quantity: string | null;
+            sale_quantity: string | null;
+            manual_issue_quantity: string | null;
+            waste_quantity: string | null;
+        };
+        InventoryAnalysisDailyResponse: {
+            /** Format: int64 */
+            store_id: number;
+            /** Format: int64 */
+            ingredient_id: number;
+            ingredient_name: string;
+            unit: string;
+            date_from: string;
+            date_to: string;
+            items: components["schemas"]["InventoryAnalysisDay"][];
         };
     };
     responses: never;
@@ -3724,6 +4315,821 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    getInventory: {
+        parameters: {
+            query: {
+                /** @description 対象店舗ID */
+                store_id: number;
+                /** @description trueの場合は有効食材のみ */
+                active_only?: boolean;
+                /** @description 在庫状態による絞り込み */
+                stock_status?: components["schemas"]["InventoryStockStatus"];
+                /** @description 食材名またはコードの部分一致検索 */
+                q?: string;
+                /** @description 取得件数 */
+                limit?: number;
+                /** @description 取得開始位置 */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 正常終了 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryList"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    getInventorySummary: {
+        parameters: {
+            query: {
+                /** @description 対象店舗ID */
+                store_id: number;
+                /** @description trueの場合は有効食材のみ */
+                active_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 正常終了 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventorySummary"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    getInventoryItem: {
+        parameters: {
+            query: {
+                /** @description 対象店舗ID */
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                /** @description 対象食材ID */
+                ingredient_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 正常終了 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryLevel"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    updateInventorySettings: {
+        parameters: {
+            query: {
+                /** @description 対象店舗ID */
+                store_id: number;
+            };
+            header?: never;
+            path: {
+                /** @description 対象食材ID */
+                ingredient_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventorySettingsUpdate"];
+            };
+        };
+        responses: {
+            /** @description 正常終了 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryLevel"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 在庫未初期化・重複登録・同時更新などの競合 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    getInventoryAlerts: {
+        parameters: {
+            query: {
+                /** @description 対象店舗ID */
+                store_id: number;
+                /** @description trueの場合は有効食材のみ */
+                active_only?: boolean;
+                /** @description 取得件数 */
+                limit?: number;
+                /** @description 取得開始位置 */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 正常終了 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryList"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    getInventoryMovements: {
+        parameters: {
+            query: {
+                /** @description 対象店舗ID */
+                store_id: number;
+                /** @description 食材ID */
+                ingredient_id?: number;
+                /** @description 移動種別 */
+                movement_type?: components["schemas"]["InventoryMovementType"];
+                /** @description 関連売上ID */
+                sale_id?: number;
+                /** @description 開始日 */
+                date_from?: string;
+                /** @description 終了日 */
+                date_to?: string;
+                /** @description 取得件数 */
+                limit?: number;
+                /** @description 取得開始位置 */
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 正常終了 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryMovementList"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    createInventoryOpening: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventoryOpeningRequest"];
+            };
+        };
+        responses: {
+            /** @description 正常終了 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryMovementResult"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 在庫未初期化・重複登録・同時更新などの競合 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    createInventoryReceipt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventoryQuantityRequest"];
+            };
+        };
+        responses: {
+            /** @description 正常終了 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryMovementResult"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 在庫未初期化・重複登録・同時更新などの競合 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    createInventoryIssue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventoryQuantityRequest"];
+            };
+        };
+        responses: {
+            /** @description 正常終了 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryMovementResult"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 在庫未初期化・重複登録・同時更新などの競合 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    createInventoryWaste: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventoryQuantityRequest"];
+            };
+        };
+        responses: {
+            /** @description 正常終了 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryMovementResult"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 在庫未初期化・重複登録・同時更新などの競合 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    createInventoryAdjustment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventoryAdjustmentRequest"];
+            };
+        };
+        responses: {
+            /** @description 正常終了 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryMovementResult"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 在庫未初期化・重複登録・同時更新などの競合 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    createInventoryStocktake: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InventoryStocktakeRequest"];
+            };
+        };
+        responses: {
+            /** @description 正常終了 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryMovementResult"];
+                };
+            };
+            /** @description 入力値が不正 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 対象店舗・食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 在庫未初期化・重複登録・同時更新などの競合 */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバー内部エラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    getInventoryAnalysis: {
+        parameters: {
+            query: {
+                store_id: number;
+                days?: number;
+                cover_days?: number;
+                active_only?: boolean;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 在庫分析結果 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryAnalysisResponse"];
+                };
+            };
+            /** @description 不正なリクエスト */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 店舗が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+        };
+    };
+    getInventoryAnalysisDaily: {
+        parameters: {
+            query: {
+                store_id: number;
+                days?: number;
+            };
+            header?: never;
+            path: {
+                ingredient_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 日別在庫推移 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryAnalysisDailyResponse"];
+                };
+            };
+            /** @description 不正なリクエスト */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description 店舗または食材が存在しない */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
+                };
+            };
+            /** @description サーバーエラー */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InventoryError"];
                 };
             };
         };

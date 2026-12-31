@@ -1,0 +1,882 @@
+.inventory-page {
+  --inv-panel: #1b2c3e;
+  --inv-surface: #23374b;
+  --inv-input: #142132;
+
+  --inv-border: #35495e;
+
+  --inv-text: #e8eef6;
+  --inv-muted: #9fb1c6;
+
+  --inv-gold: #d4b17a;
+
+  --inv-green: #4ade80;
+  --inv-yellow: #fbbf24;
+  --inv-red: #f87171;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  width: 100%;
+  min-width: 0;
+
+  color: var(--inv-text);
+}
+
+.inventory-page *,
+.inventory-page *::before,
+.inventory-page *::after {
+  box-sizing: border-box;
+}
+
+/* ===================================================
+   ページヘッダー
+   =================================================== */
+
+.inventory-page .inv-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.inventory-page .inv-page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inventory-page .inv-page-title svg {
+  color: var(--inv-gold);
+  flex-shrink: 0;
+}
+
+.inventory-page .inv-page-title h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--inv-text);
+}
+
+.inventory-page .inv-page-header p {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--inv-muted);
+}
+
+/* ===================================================
+   共通パネル
+   =================================================== */
+
+.inventory-page .inv-panel {
+  width: 100%;
+  min-width: 0;
+
+  padding: 22px;
+
+  background: var(--inv-panel);
+
+  border: 1px solid var(--inv-border);
+  border-radius: 12px;
+}
+
+.inventory-page .inv-section-heading {
+  margin-bottom: 18px;
+}
+
+.inventory-page .inv-section-heading h2,
+.inventory-page .inv-section-heading h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 650;
+
+  color: var(--inv-text);
+}
+
+.inventory-page .inv-section-heading svg {
+  color: var(--inv-gold);
+}
+
+.inventory-page .inv-section-heading p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--inv-muted);
+}
+
+.inventory-page .inv-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* ===================================================
+   サマリー
+   =================================================== */
+
+.inventory-page .inv-metrics {
+  display: grid;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.inventory-page .inv-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  min-width: 0;
+  min-height: 112px;
+  padding: 18px;
+
+  background: var(--inv-surface);
+
+  border: 1px solid var(--inv-border);
+  border-radius: 10px;
+}
+
+.inventory-page .inv-metric-label {
+  font-size: 13px;
+  color: var(--inv-muted);
+}
+
+.inventory-page .inv-metric strong {
+  font-size: clamp(23px, 2.2vw, 32px);
+  font-weight: 700;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-page .inv-metric strong small {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--inv-muted);
+}
+
+/* ===================================================
+   ボタン
+   =================================================== */
+
+.inventory-page .inv-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 40px;
+  padding: 9px 14px;
+
+  border: 1px solid var(--inv-border);
+  border-radius: 7px;
+
+  background: var(--inv-surface);
+  color: var(--inv-text);
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.inventory-page .inv-button:hover:not(:disabled) {
+  background: #30475e;
+}
+
+.inventory-page .inv-primary {
+  background: var(--inv-gold);
+  border-color: var(--inv-gold);
+  color: #142132;
+}
+
+.inventory-page .inv-primary:hover:not(:disabled) {
+  background: #e2c18f;
+}
+
+.inventory-page .inv-small-button {
+  min-height: 34px;
+  padding: 6px 11px;
+  font-size: 12px;
+}
+
+.inventory-page button:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.inventory-page button:focus-visible {
+  outline: 2px solid var(--inv-gold);
+  outline-offset: 3px;
+}
+
+/* ===================================================
+   状態フィルター
+   =================================================== */
+
+.inventory-page .inv-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 18px;
+}
+
+.inventory-page .inv-tab {
+  min-height: 36px;
+  padding: 7px 12px;
+
+  background: var(--inv-surface);
+  color: var(--inv-muted);
+
+  border: 1px solid var(--inv-border);
+  border-radius: 7px;
+
+  font: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+.inventory-page .inv-tab:hover {
+  background: #30475e;
+}
+
+.inventory-page .inv-tab-active {
+  background: #354c64;
+  border-color: var(--inv-gold);
+  color: var(--inv-gold);
+}
+
+/* ===================================================
+   フォーム
+   =================================================== */
+
+.inventory-page .inv-filters {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 16px;
+}
+
+.inventory-page .inv-filters label,
+.inventory-page .inv-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+
+  color: var(--inv-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.inventory-page .inv-filters
+.inv-search-field {
+  flex: 1 1 220px;
+}
+
+.inventory-page input:not([type="checkbox"]),
+.inventory-page select,
+.inventory-page textarea {
+  min-width: 0;
+  min-height: 40px;
+
+  padding: 9px 12px;
+
+  background: var(--inv-input);
+  color: var(--inv-text);
+
+  border: 1px solid var(--inv-border);
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  color-scheme: dark;
+}
+
+.inventory-page .inv-form input,
+.inventory-page .inv-form textarea {
+  width: 100%;
+}
+
+.inventory-page textarea {
+  resize: vertical;
+}
+
+.inventory-page input::placeholder,
+.inventory-page textarea::placeholder {
+  color: #7f93a8;
+}
+
+.inventory-page input:focus,
+.inventory-page select:focus,
+.inventory-page textarea:focus {
+  outline: 1px solid var(--inv-gold);
+  border-color: var(--inv-gold);
+}
+
+.inventory-page label.inv-check-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+
+  min-height: 40px;
+
+  color: var(--inv-text);
+  font-size: 13px;
+
+  cursor: pointer;
+}
+
+.inventory-page .inv-check-label input {
+  width: 16px;
+  height: 16px;
+
+  margin: 0;
+
+  accent-color: var(--inv-gold);
+  flex-shrink: 0;
+}
+
+/* ===================================================
+   テーブル
+   =================================================== */
+
+.inventory-page .inv-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.inventory-page .inv-table {
+  width: 100%;
+  min-width: 740px;
+
+  border-collapse: collapse;
+
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.inventory-page .inv-table th {
+  padding: 12px 14px;
+
+  text-align: left;
+
+  background: #263b50;
+  color: var(--inv-muted);
+
+  font-weight: 600;
+}
+
+.inventory-page .inv-table td {
+  padding: 13px 14px;
+
+  border-bottom: 1px solid var(--inv-border);
+
+  color: var(--inv-text);
+
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.inventory-page .inv-table
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.inventory-page .inv-table
+tbody tr:hover {
+  background: #26394d;
+}
+
+.inventory-page .inv-table
+.inv-selected-row {
+  background: #30475e;
+}
+
+.inventory-page .inv-subtext {
+  display: block;
+
+  margin-top: 5px;
+
+  color: var(--inv-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.inventory-page .inv-wrap {
+  min-width: 160px;
+  max-width: 360px;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* ===================================================
+   在庫状態
+   =================================================== */
+
+.inventory-page .inv-status,
+.inventory-page .inv-type-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 5px 9px;
+
+  border-radius: 6px;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.inventory-page .inv-status-normal {
+  background: rgba(74, 222, 128, 0.13);
+  color: var(--inv-green);
+}
+
+.inventory-page .inv-status-low {
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--inv-yellow);
+}
+
+.inventory-page .inv-status-negative {
+  background: rgba(248, 113, 113, 0.13);
+  color: var(--inv-red);
+}
+
+.inventory-page .inv-status-uninitialized {
+  background: rgba(148, 163, 184, 0.12);
+  color: #a4b6c8;
+}
+
+.inventory-page .inv-type-badge {
+  background: #30475e;
+  color: #d3deea;
+}
+
+.inventory-page .inv-positive-text {
+  color: var(--inv-green);
+}
+
+.inventory-page .inv-warning-text {
+  color: var(--inv-yellow);
+}
+
+.inventory-page .inv-negative-text {
+  color: var(--inv-red);
+}
+
+/* ===================================================
+   詳細画面
+   =================================================== */
+
+.inventory-page .inv-detail-panel {
+  scroll-margin-top: 18px;
+}
+
+.inventory-page .inv-detail-stock {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+
+  padding: 18px;
+
+  margin-bottom: 16px;
+
+  border-radius: 9px;
+
+  background: var(--inv-input);
+}
+
+.inventory-page .inv-detail-stock > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.inventory-page .inv-detail-stock span,
+.inventory-page .inv-detail-grid span {
+  color: var(--inv-muted);
+  font-size: 13px;
+}
+
+.inventory-page .inv-detail-stock strong {
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+
+.inventory-page .inv-detail-stock
+.inv-status-normal {
+  color: var(--inv-green);
+}
+
+.inventory-page .inv-detail-stock
+.inv-status-low {
+  color: var(--inv-yellow);
+}
+
+.inventory-page .inv-detail-stock
+.inv-status-negative {
+  color: var(--inv-red);
+}
+
+.inventory-page .inv-detail-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+}
+
+.inventory-page .inv-detail-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  background: var(--inv-surface);
+
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.inventory-page .inv-detail-grid strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* ===================================================
+   在庫操作ボタン
+   =================================================== */
+
+.inventory-page .inv-action-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(105px, 1fr));
+
+  gap: 10px;
+
+  margin-top: 16px;
+}
+
+.inventory-page .inv-action-button {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 80px;
+
+  padding: 12px;
+
+  background: var(--inv-surface);
+  color: var(--inv-text);
+
+  border: 1px solid var(--inv-border);
+  border-radius: 9px;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.inventory-page .inv-action-button svg {
+  color: var(--inv-gold);
+}
+
+.inventory-page .inv-action-button:hover:not(:disabled) {
+  border-color: var(--inv-gold);
+  background: #30475e;
+}
+
+/* ===================================================
+   登録フォーム
+   =================================================== */
+
+.inventory-page .inv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  margin-top: 20px;
+  padding: 20px;
+
+  background: var(--inv-input);
+
+  border: 1px solid var(--inv-border);
+  border-radius: 10px;
+}
+
+.inventory-page .inv-form-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.inventory-page .inv-form small {
+  color: var(--inv-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.inventory-page .inv-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.inventory-page .inv-preview {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+.inventory-page .inv-preview > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+
+  padding: 14px;
+
+  background: var(--inv-surface);
+
+  border-radius: 8px;
+}
+
+.inventory-page .inv-preview span {
+  color: var(--inv-muted);
+  font-size: 12px;
+}
+
+.inventory-page .inv-preview strong {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+/* ===================================================
+   ページング・履歴
+   =================================================== */
+
+.inventory-page .inv-pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+
+  margin-top: 16px;
+
+  color: var(--inv-muted);
+
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-page .inv-pagination > span:first-child {
+  margin-right: auto;
+}
+
+.inventory-page .inv-history-filter {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ===================================================
+   通知・注意・エラー
+   =================================================== */
+
+.inventory-page .inv-help {
+  margin: 0;
+
+  color: var(--inv-muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.inventory-page .inv-empty {
+  padding: 28px 16px;
+
+  text-align: center;
+
+  color: var(--inv-muted);
+  font-size: 14px;
+}
+
+.inventory-page .inv-success {
+  padding: 14px 16px;
+
+  background: rgba(74, 222, 128, 0.09);
+  border: 1px solid #34754f;
+
+  border-radius: 8px;
+
+  color: var(--inv-green);
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.inventory-page .inv-warning {
+  padding: 14px 16px;
+
+  background: rgba(251, 191, 36, 0.09);
+  border: 1px solid #796233;
+
+  border-radius: 8px;
+
+  color: var(--inv-yellow);
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.inventory-page .inv-warning p {
+  margin: 0 0 8px;
+}
+
+.inventory-page .inv-error {
+  padding: 14px 16px;
+
+  background: rgba(248, 113, 113, 0.09);
+  border: 1px solid #884a51;
+
+  border-radius: 8px;
+
+  color: var(--inv-red);
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+/* ===================================================
+   タブレット
+   =================================================== */
+
+@media (max-width: 1100px) {
+
+  .inventory-page .inv-metrics {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .inventory-page .inv-detail-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===================================================
+   スマートフォン
+   =================================================== */
+
+@media (max-width: 600px) {
+
+  .inventory-page {
+    gap: 14px;
+  }
+
+  .inventory-page .inv-page-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .inventory-page .inv-page-title h1 {
+    font-size: 23px;
+  }
+
+  .inventory-page .inv-panel {
+    padding: 14px;
+  }
+
+  .inventory-page .inv-metrics {
+    gap: 10px;
+  }
+
+  .inventory-page .inv-metric {
+    min-height: 94px;
+    padding: 13px;
+  }
+
+  .inventory-page .inv-metric strong {
+    font-size: 23px;
+  }
+
+  .inventory-page .inv-detail-stock {
+    padding: 13px;
+  }
+
+  .inventory-page .inv-detail-stock strong {
+    font-size: 23px;
+  }
+
+  .inventory-page .inv-action-grid {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+  }
+
+  .inventory-page .inv-action-button {
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+
+  .inventory-page .inv-form {
+    padding: 13px;
+  }
+
+  .inventory-page .inv-form-grid,
+  .inventory-page .inv-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inventory-page .inv-filters > label:not(.inv-check-label) {
+    flex: 1 1 130px;
+  }
+
+  .inventory-page .inv-filters input:not([type="checkbox"]),
+  .inventory-page .inv-filters select {
+    width: 100%;
+  }
+
+  .inventory-page .inv-form-actions {
+    flex-wrap: wrap;
+  }
+
+  .inventory-page .inv-form-actions button {
+    flex: 1 1 110px;
+  }
+}

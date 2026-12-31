@@ -1,0 +1,5263 @@
+openapi: 3.0.3
+info:
+  title: RestaurantAI API
+  description: 飲食店経営AIシステム REST API
+  version: 0.12.0
+servers:
+- url: /
+  description: RestaurantAI Server
+tags:
+- name: System
+  description: システム管理
+- name: Stores
+  description: 店舗管理
+- name: Products
+  description: 商品管理
+- name: ProductCategories
+  description: 商品カテゴリ管理
+- name: IngredientCategories
+  description: 食材カテゴリ管理
+- name: Ingredients
+  description: 食材管理
+- name: Suppliers
+  description: 仕入先管理
+- name: SupplierIngredients
+  description: 仕入条件管理
+- name: Recipes
+  description: レシピ管理・原価計算
+- name: Sales
+  description: 売上管理
+- name: Inventory
+  description: 在庫管理・入出庫・棚卸・在庫移動履歴
+paths:
+  /api/products/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: store_id
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Products
+      summary: 商品詳細取得
+      operationId: getProduct
+      responses:
+        '200':
+          description: 商品詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '404':
+          description: 商品が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - Products
+      summary: 商品更新
+      operationId: updateProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductUpdate'
+      responses:
+        '200':
+          description: 商品更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 商品が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 商品コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - Products
+      summary: 商品無効化
+      operationId: deleteProduct
+      responses:
+        '204':
+          description: 商品無効化成功
+        '404':
+          description: 商品が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/health:
+    get:
+      tags:
+      - System
+      summary: システム稼働状態取得
+      operationId: getHealth
+      responses:
+        '200':
+          description: 正常稼働
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          description: データベース接続異常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /api/stores:
+    get:
+      tags:
+      - Stores
+      summary: 店舗一覧取得
+      operationId: getStores
+      responses:
+        '200':
+          description: 店舗一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Store'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - Stores
+      summary: 店舗新規登録
+      operationId: createStore
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreCreate'
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        '400':
+          description: 入力エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 店舗コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/products:
+    get:
+      tags:
+      - Products
+      summary: 商品一覧取得
+      operationId: getProducts
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: 商品一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Product'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - Products
+      summary: 商品登録
+      operationId: createProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCreate'
+      responses:
+        '201':
+          description: 商品登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 商品コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/product-categories:
+    get:
+      tags:
+      - ProductCategories
+      summary: 商品カテゴリ一覧取得
+      operationId: getProductCategories
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: 商品カテゴリ一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductCategory'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - ProductCategories
+      summary: 商品カテゴリ登録
+      operationId: createProductCategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryCreate'
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: カテゴリ名重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/product-categories/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: store_id
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - ProductCategories
+      summary: 商品カテゴリ詳細取得
+      operationId: getProductCategory
+      responses:
+        '200':
+          description: 商品カテゴリ詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+        '404':
+          description: カテゴリが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - ProductCategories
+      summary: 商品カテゴリ更新
+      operationId: updateProductCategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductCategoryUpdate'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCategory'
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: カテゴリが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 名前重複または有効な所属商品あり
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - ProductCategories
+      summary: 商品カテゴリ無効化
+      operationId: deleteProductCategory
+      responses:
+        '204':
+          description: 無効化成功
+        '404':
+          description: カテゴリが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 有効な所属商品が存在する
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/ingredient-categories:
+    get:
+      tags:
+      - IngredientCategories
+      summary: 食材カテゴリ一覧取得
+      operationId: getIngredientCategories
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: 食材カテゴリ一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/IngredientCategory'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - IngredientCategories
+      summary: 食材カテゴリ登録
+      operationId: createIngredientCategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngredientCategoryCreate'
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngredientCategory'
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: カテゴリ名重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/ingredient-categories/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: store_id
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - IngredientCategories
+      summary: 食材カテゴリ詳細取得
+      operationId: getIngredientCategory
+      responses:
+        '200':
+          description: 食材カテゴリ詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngredientCategory'
+        '404':
+          description: カテゴリが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - IngredientCategories
+      summary: 食材カテゴリ更新
+      operationId: updateIngredientCategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngredientCategoryUpdate'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngredientCategory'
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: カテゴリが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 名前重複または有効な所属食材あり
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - IngredientCategories
+      summary: 食材カテゴリ無効化
+      operationId: deleteIngredientCategory
+      responses:
+        '204':
+          description: 無効化成功
+        '404':
+          description: カテゴリが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 有効な所属食材が存在する
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/ingredients:
+    get:
+      tags:
+      - Ingredients
+      summary: 食材一覧取得
+      operationId: getIngredients
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        example: 1
+      responses:
+        '200':
+          description: 食材一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ingredient'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - Ingredients
+      summary: 食材登録
+      operationId: createIngredient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngredientCreate'
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingredient'
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 食材コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/ingredients/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: store_id
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Ingredients
+      summary: 食材詳細取得
+      operationId: getIngredient
+      responses:
+        '200':
+          description: 食材詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingredient'
+        '404':
+          description: 食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - Ingredients
+      summary: 食材更新
+      operationId: updateIngredient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngredientUpdate'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ingredient'
+        '400':
+          description: 入力値エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 食材コード重複または基準単位変更
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - Ingredients
+      summary: 食材無効化
+      operationId: deleteIngredient
+      responses:
+        '204':
+          description: 無効化成功
+        '404':
+          description: 食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/stores/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Stores
+      summary: 店舗詳細取得
+      operationId: getStore
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        '404':
+          description: 店舗なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - Stores
+      summary: 店舗情報更新
+      operationId: updateStore
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StoreUpdate'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Store'
+        '400':
+          description: 入力エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 店舗なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 店舗コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - Stores
+      summary: 店舗無効化
+      operationId: deleteStore
+      responses:
+        '204':
+          description: 無効化成功
+        '404':
+          description: 店舗なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/suppliers:
+    get:
+      tags:
+      - Suppliers
+      summary: 仕入先一覧取得
+      operationId: getSuppliers
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Supplier'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - Suppliers
+      summary: 仕入先新規登録
+      operationId: createSupplier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierCreate'
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+        '400':
+          description: 入力エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 仕入先コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/suppliers/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: store_id
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Suppliers
+      summary: 仕入先詳細取得
+      operationId: getSupplier
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+        '404':
+          description: 仕入先なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - Suppliers
+      summary: 仕入先情報更新
+      operationId: updateSupplier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierUpdate'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Supplier'
+        '400':
+          description: 入力エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 仕入先なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 仕入先コード重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - Suppliers
+      summary: 仕入先無効化
+      operationId: deleteSupplier
+      responses:
+        '204':
+          description: 無効化成功
+        '404':
+          description: 仕入先なし
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/supplier-ingredients:
+    get:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件一覧取得
+      operationId: getSupplierIngredients
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: supplier_id
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: ingredient_id
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: available_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+      responses:
+        '200':
+          description: 仕入条件一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SupplierIngredient'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件新規登録
+      operationId: createSupplierIngredient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierIngredientCreate'
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierIngredient'
+        '400':
+          description: 入力内容不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 仕入先と食材の組み合わせ重複
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/supplier-ingredients/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: store_id
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件詳細取得
+      operationId: getSupplierIngredient
+      responses:
+        '200':
+          description: 仕入条件詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierIngredient'
+        '404':
+          description: 仕入条件が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件情報更新
+      operationId: updateSupplierIngredient
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SupplierIngredientUpdate'
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupplierIngredient'
+        '400':
+          description: 入力内容不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 仕入条件が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 競合エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+      - SupplierIngredients
+      summary: 仕入条件無効化
+      operationId: deleteSupplierIngredient
+      responses:
+        '204':
+          description: 無効化成功
+        '404':
+          description: 仕入条件が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/recipes:
+    get:
+      tags:
+      - Recipes
+      operationId: getRecipes
+      summary: レシピ一覧取得
+      responses:
+        '200':
+          description: レシピ一覧
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RecipeSummary'
+        '400':
+          description: 不正な入力
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: product_id
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: available_only
+        in: query
+        required: false
+        schema:
+          type: boolean
+          default: false
+    post:
+      tags:
+      - Recipes
+      operationId: createRecipe
+      summary: レシピ新規登録
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+        '400':
+          description: 不正な入力
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 重複登録
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecipeCreate'
+  /api/recipes/{id}:
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    - name: store_id
+      in: query
+      required: true
+      schema:
+        type: integer
+        format: int64
+        minimum: 1
+    get:
+      tags:
+      - Recipes
+      operationId: getRecipe
+      summary: レシピ詳細取得
+      responses:
+        '200':
+          description: レシピ詳細
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+        '404':
+          description: レシピが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+      - Recipes
+      operationId: updateRecipe
+      summary: レシピ更新
+      responses:
+        '200':
+          description: 更新成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipe'
+        '400':
+          description: 不正な入力
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: レシピが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: データ競合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecipeUpdate'
+    delete:
+      tags:
+      - Recipes
+      operationId: deleteRecipe
+      summary: レシピ無効化
+      responses:
+        '204':
+          description: 無効化成功
+        '404':
+          description: レシピが存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/recipes/calculate:
+    post:
+      tags:
+      - Recipes
+      operationId: calculateRecipe
+      summary: 保存前のレシピ原価計算
+      responses:
+        '200':
+          description: 原価計算結果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecipeCalculation'
+        '400':
+          description: 不正な入力
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecipeCalculateRequest'
+  /api/sales:
+    get:
+      tags:
+      - Sales
+      operationId: getSales
+      summary: 売上一覧取得
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        description: 店舗ID
+      - name: date_from
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: date_to
+        in: query
+        required: false
+        schema:
+          type: string
+          format: date
+      - name: status
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - completed
+          - cancelled
+      - name: product_id
+        in: query
+        required: false
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      - name: offset
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SaleList'
+        '400':
+          description: 不正な検索条件
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - Sales
+      operationId: createSale
+      summary: 売上登録
+      parameters: []
+      responses:
+        '201':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sale'
+        '400':
+          description: 不正な売上データ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 登録競合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleCreate'
+      description: 売上・明細・食材消費量を単一トランザクションで登録する。原価は登録時点の標準原価を保存する。
+  /api/sales/preview:
+    post:
+      tags:
+      - Sales
+      operationId: previewSale
+      summary: 売上登録前の計算
+      parameters: []
+      responses:
+        '200':
+          description: 計算成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalePreview'
+        '400':
+          description: 不正な売上データ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SalePreviewRequest'
+      description: 売上金額・食材原価・消費量を計算する。データベースへの登録は行わない。
+  /api/sales/{id}:
+    get:
+      tags:
+      - Sales
+      operationId: getSale
+      summary: 売上詳細取得
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        description: 店舗ID
+      responses:
+        '200':
+          description: 取得成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sale'
+        '404':
+          description: 売上が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/sales/{id}/cancel:
+    post:
+      tags:
+      - Sales
+      operationId: cancelSale
+      summary: 売上取消
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        description: 店舗ID
+      responses:
+        '200':
+          description: 取消成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Sale'
+        '400':
+          description: 不正な取消理由
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 売上が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 既に取消済み
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SaleCancelRequest'
+      description: 売上を物理削除せず、取消状態へ変更する。
+  /api/sales/summary:
+    get:
+      tags:
+      - Sales
+      operationId: getSalesSummary
+      summary: 売上集計
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        description: 店舗ID
+      - name: date_from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計開始営業日
+      - name: date_to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計終了営業日（当日を含む）
+      responses:
+        '200':
+          description: 集計成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesSummary'
+        '400':
+          description: 不正な集計条件
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      description: 指定営業日の範囲で取消されていない売上を集計する。
+  /api/sales/by-product:
+    get:
+      tags:
+      - Sales
+      operationId: getSalesByProduct
+      summary: 商品別売上
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        description: 店舗ID
+      - name: date_from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計開始営業日
+      - name: date_to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計終了営業日（当日を含む）
+      responses:
+        '200':
+          description: 集計成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SalesByProductItem'
+        '400':
+          description: 不正な集計条件
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      description: 指定営業日の範囲で取消されていない売上を集計する。
+  /api/sales/by-hour:
+    get:
+      tags:
+      - Sales
+      operationId: getSalesByHour
+      summary: 時間帯別売上
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        description: 店舗ID
+      - name: date_from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計開始営業日
+      - name: date_to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計終了営業日（当日を含む）
+      responses:
+        '200':
+          description: 集計成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SalesByHourItem'
+        '400':
+          description: 不正な集計条件
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      description: 指定営業日の範囲で取消されていない売上を集計する。
+  /api/sales/by-day:
+    get:
+      tags:
+      - Sales
+      operationId: getSalesByDay
+      summary: 日別売上
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        description: 店舗ID
+      - name: date_from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計開始営業日
+      - name: date_to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計終了営業日（当日を含む）
+      responses:
+        '200':
+          description: 集計成功
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SalesByDayItem'
+        '400':
+          description: 不正な集計条件
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      description: 指定営業日の範囲で取消されていない売上を集計する。
+  /api/sales/export:
+    get:
+      tags:
+      - Sales
+      operationId: exportSales
+      summary: 売上CSV出力
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+        description: 店舗ID
+      - name: date_from
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計開始営業日
+      - name: date_to
+        in: query
+        required: true
+        schema:
+          type: string
+          format: date
+        description: 集計終了営業日（当日を含む）
+      responses:
+        '200':
+          description: CSV出力成功
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+          content:
+            text/csv:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: 不正な出力条件
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      description: 指定営業日の売上明細をCSV形式で出力する。取消済み売上は除外する。
+  /api/inventory:
+    get:
+      tags:
+      - Inventory
+      operationId: getInventory
+      summary: 在庫一覧取得
+      description: 未登録食材も含む。食材コード・ID順。
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        description: 対象店舗ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+      - name: active_only
+        in: query
+        required: false
+        description: trueの場合は有効食材のみ
+        schema:
+          type: boolean
+          default: false
+      - name: stock_status
+        in: query
+        required: false
+        description: 在庫状態による絞り込み
+        schema:
+          $ref: '#/components/schemas/InventoryStockStatus'
+      - name: q
+        in: query
+        required: false
+        description: 食材名またはコードの部分一致検索
+        schema:
+          type: string
+          maxLength: 100
+      - name: limit
+        in: query
+        required: false
+        description: 取得件数
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      - name: offset
+        in: query
+        required: false
+        description: 取得開始位置
+        schema:
+          type: integer
+          format: int64
+          minimum: 0
+          default: 0
+      responses:
+        '200':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryList'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/summary:
+    get:
+      tags:
+      - Inventory
+      operationId: getInventorySummary
+      summary: 在庫サマリー取得
+      description: 指定店舗の全食材を集計する。ページングや個別の在庫状態フィルターは適用しない。
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        description: 対象店舗ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+      - name: active_only
+        in: query
+        required: false
+        description: trueの場合は有効食材のみ
+        schema:
+          type: boolean
+          default: false
+      responses:
+        '200':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventorySummary'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/{ingredient_id}:
+    get:
+      tags:
+      - Inventory
+      operationId: getInventoryItem
+      summary: 食材別在庫取得
+      description: 在庫未登録でも食材が存在すれば200を返す。
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        description: 対象店舗ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+      - name: ingredient_id
+        in: path
+        required: true
+        description: 対象食材ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      responses:
+        '200':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryLevel'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/{ingredient_id}/settings:
+    put:
+      tags:
+      - Inventory
+      operationId: updateInventorySettings
+      summary: 在庫設定更新
+      description: 最低在庫・安全在庫を設定する。在庫数量や管理開始日時は変更しない。未登録の食材には設定行を作成する。
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        description: 対象店舗ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+      - name: ingredient_id
+        in: path
+        required: true
+        description: 対象食材ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventorySettingsUpdate'
+      responses:
+        '200':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryLevel'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '409':
+          description: 在庫未初期化・重複登録・同時更新などの競合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/alerts:
+    get:
+      tags:
+      - Inventory
+      operationId: getInventoryAlerts
+      summary: 在庫不足一覧取得
+      description: negativeとlowのみ。negativeを先にし、同じ状態は食材コード・ID順。
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        description: 対象店舗ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+      - name: active_only
+        in: query
+        required: false
+        description: trueの場合は有効食材のみ
+        schema:
+          type: boolean
+          default: false
+      - name: limit
+        in: query
+        required: false
+        description: 取得件数
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      - name: offset
+        in: query
+        required: false
+        description: 取得開始位置
+        schema:
+          type: integer
+          format: int64
+          minimum: 0
+          default: 0
+      responses:
+        '200':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryList'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/movements:
+    get:
+      tags:
+      - Inventory
+      operationId: getInventoryMovements
+      summary: 在庫移動履歴取得
+      description: 登録日時の降順・ID降順。期間は店舗現地日付の両端を含む。開始日・終了日は両方指定または両方省略。最大366日。
+      parameters:
+      - name: store_id
+        in: query
+        required: true
+        description: 対象店舗ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+      - name: ingredient_id
+        in: query
+        required: false
+        description: 食材ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: movement_type
+        in: query
+        required: false
+        description: 移動種別
+        schema:
+          $ref: '#/components/schemas/InventoryMovementType'
+      - name: sale_id
+        in: query
+        required: false
+        description: 関連売上ID
+        schema:
+          type: integer
+          format: int64
+          minimum: 1
+      - name: date_from
+        in: query
+        required: false
+        description: 開始日
+        schema:
+          type: string
+          format: date
+      - name: date_to
+        in: query
+        required: false
+        description: 終了日
+        schema:
+          type: string
+          format: date
+      - name: limit
+        in: query
+        required: false
+        description: 取得件数
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 200
+          default: 50
+      - name: offset
+        in: query
+        required: false
+        description: 取得開始位置
+        schema:
+          type: integer
+          format: int64
+          minimum: 0
+          default: 0
+      responses:
+        '200':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryMovementList'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/opening:
+    post:
+      tags:
+      - Inventory
+      operationId: createInventoryOpening
+      summary: 初期在庫登録
+      description: 有効食材のみ。0以上の初期実測数量を登録し、在庫管理を開始する。1食材につき1回。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryOpeningRequest'
+      responses:
+        '201':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryMovementResult'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '409':
+          description: 在庫未初期化・重複登録・同時更新などの競合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/receipts:
+    post:
+      tags:
+      - Inventory
+      operationId: createInventoryReceipt
+      summary: 入庫登録
+      description: 初期在庫登録済みの有効食材に正の数量を加算する。発注・仕入伝票の作成は行わない。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryQuantityRequest'
+      responses:
+        '201':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryMovementResult'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '409':
+          description: 在庫未初期化・重複登録・同時更新などの競合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/issues:
+    post:
+      tags:
+      - Inventory
+      operationId: createInventoryIssue
+      summary: 手動出庫登録
+      description: 初期在庫登録済みの食材から、指定された正の数量を減算する。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryQuantityRequest'
+      responses:
+        '201':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryMovementResult'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '409':
+          description: 在庫未初期化・重複登録・同時更新などの競合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/waste:
+    post:
+      tags:
+      - Inventory
+      operationId: createInventoryWaste
+      summary: 廃棄登録
+      description: 初期在庫登録済みの食材から、指定された正の数量を減算し、廃棄履歴を記録する。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryQuantityRequest'
+      responses:
+        '201':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryMovementResult'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '409':
+          description: 在庫未初期化・重複登録・同時更新などの競合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/adjustments:
+    post:
+      tags:
+      - Inventory
+      operationId: createInventoryAdjustment
+      summary: 在庫調整
+      description: 初期在庫登録済みの在庫を符号付き差分で補正する。0は不可。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryAdjustmentRequest'
+      responses:
+        '201':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryMovementResult'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '409':
+          description: 在庫未初期化・重複登録・同時更新などの競合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+  /api/inventory/stocktakes:
+    post:
+      tags:
+      - Inventory
+      operationId: createInventoryStocktake
+      summary: 棚卸登録
+      description: 初期在庫登録済みの在庫を0以上の実測数量に合わせる。expected_versionが現在の連番と不一致なら409。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InventoryStocktakeRequest'
+      responses:
+        '201':
+          description: 正常終了
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryMovementResult'
+        '400':
+          description: 入力値が不正
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 対象店舗・食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバー内部エラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '409':
+          description: 在庫未初期化・重複登録・同時更新などの競合
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+components:
+  schemas:
+    Health:
+      type: object
+      required:
+      - status
+      - backend
+      - database
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+          - error
+        backend:
+          type: string
+          enum:
+          - connected
+          - disconnected
+        database:
+          type: string
+          enum:
+          - connected
+          - disconnected
+    Store:
+      type: object
+      required:
+      - id
+      - code
+      - name
+      - address
+      - phone
+      - email
+      - latitude
+      - longitude
+      - timezone
+      - seating_capacity
+      - opened_on
+      - notes
+      - is_active
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: ST003
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Restaurant AI Test Store 3
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        phone:
+          type: string
+          nullable: true
+          maxLength: 30
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        latitude:
+          type: number
+          format: double
+          nullable: true
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          format: double
+          nullable: true
+          minimum: -180
+          maximum: 180
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Asia/Tokyo
+        seating_capacity:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 2147483647
+        opened_on:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: string
+    Product:
+      type: object
+      required:
+      - id
+      - store_id
+      - category_id
+      - category_name
+      - code
+      - name
+      - description
+      - selling_price
+      - is_active
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        store_id:
+          type: integer
+          format: int64
+        category_id:
+          type: integer
+          format: int64
+        category_name:
+          type: string
+          example: パスタ
+        code:
+          type: string
+          example: P001
+        name:
+          type: string
+          example: ペペロンチーノ
+        description:
+          type: string
+          nullable: true
+        selling_price:
+          type: string
+          example: '1200.00'
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    ProductCategory:
+      type: object
+      required:
+      - id
+      - store_id
+      - name
+      - description
+      - sort_order
+      - is_active
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        store_id:
+          type: integer
+          format: int64
+        name:
+          type: string
+          example: パスタ
+        description:
+          type: string
+          nullable: true
+        sort_order:
+          type: integer
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    ProductCreate:
+      type: object
+      required:
+      - store_id
+      - category_id
+      - code
+      - name
+      - selling_price
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        category_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 2
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: P006
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: カルボナーラ
+        description:
+          type: string
+          nullable: true
+          example: 卵とチーズを使用したパスタ
+        selling_price:
+          type: string
+          pattern: ^[0-9]{1,10}(\.[0-9]{1,2})?$
+          example: '1500.00'
+    ProductUpdate:
+      type: object
+      required:
+      - category_id
+      - code
+      - name
+      - selling_price
+      - is_active
+      properties:
+        category_id:
+          type: integer
+          format: int64
+          minimum: 1
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        description:
+          type: string
+          nullable: true
+        selling_price:
+          type: string
+          pattern: ^[0-9]{1,10}(\.[0-9]{1,2})?$
+        is_active:
+          type: boolean
+    ProductCategoryCreate:
+      type: object
+      required:
+      - store_id
+      - name
+      - sort_order
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: スープ
+        description:
+          type: string
+          nullable: true
+        sort_order:
+          type: integer
+          minimum: 0
+          maximum: 999999
+          example: 80
+    ProductCategoryUpdate:
+      type: object
+      required:
+      - name
+      - sort_order
+      - is_active
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          nullable: true
+        sort_order:
+          type: integer
+          minimum: 0
+          maximum: 999999
+        is_active:
+          type: boolean
+    IngredientCategory:
+      type: object
+      required:
+      - id
+      - store_id
+      - name
+      - description
+      - sort_order
+      - is_active
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+        store_id:
+          type: integer
+          format: int64
+        name:
+          type: string
+          example: 野菜
+        description:
+          type: string
+          nullable: true
+        sort_order:
+          type: integer
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    IngredientCategoryCreate:
+      type: object
+      required:
+      - store_id
+      - name
+      - sort_order
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: 香辛料
+        description:
+          type: string
+          nullable: true
+        sort_order:
+          type: integer
+          minimum: 0
+          maximum: 999999
+          example: 80
+    IngredientCategoryUpdate:
+      type: object
+      required:
+      - name
+      - sort_order
+      - is_active
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        description:
+          type: string
+          nullable: true
+        sort_order:
+          type: integer
+          minimum: 0
+          maximum: 999999
+        is_active:
+          type: boolean
+    IngredientCreate:
+      type: object
+      required:
+      - store_id
+      - category_id
+      - code
+      - name
+      - unit
+      - standard_unit_cost
+      - minimum_stock
+      - shelf_life_days
+      - storage_type
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        category_id:
+          type: integer
+          format: int64
+          minimum: 1
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: I013
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: 豚肩ロース
+        unit:
+          type: string
+          enum:
+          - g
+          - ml
+          - piece
+        standard_unit_cost:
+          type: string
+          pattern: ^[0-9]{1,8}(\.[0-9]{1,6})?$
+          example: '1.800000'
+        minimum_stock:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+          example: '1000.000'
+        shelf_life_days:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 2147483647
+        storage_type:
+          type: string
+          enum:
+          - ambient
+          - refrigerated
+          - frozen
+    IngredientUpdate:
+      type: object
+      required:
+      - category_id
+      - code
+      - name
+      - unit
+      - standard_unit_cost
+      - minimum_stock
+      - shelf_life_days
+      - storage_type
+      - is_active
+      properties:
+        category_id:
+          type: integer
+          format: int64
+          minimum: 1
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: I013
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: 豚肩ロース
+        unit:
+          type: string
+          enum:
+          - g
+          - ml
+          - piece
+        standard_unit_cost:
+          type: string
+          pattern: ^[0-9]{1,8}(\.[0-9]{1,6})?$
+          example: '1.800000'
+        minimum_stock:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+          example: '1000.000'
+        shelf_life_days:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 2147483647
+        storage_type:
+          type: string
+          enum:
+          - ambient
+          - refrigerated
+          - frozen
+        is_active:
+          type: boolean
+    Ingredient:
+      type: object
+      required:
+      - id
+      - store_id
+      - category_id
+      - code
+      - name
+      - unit
+      - standard_unit_cost
+      - minimum_stock
+      - shelf_life_days
+      - storage_type
+      - category_name
+      - is_active
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        category_id:
+          type: integer
+          format: int64
+          minimum: 1
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: I013
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: 豚肩ロース
+        unit:
+          type: string
+          enum:
+          - g
+          - ml
+          - piece
+        standard_unit_cost:
+          type: string
+          pattern: ^[0-9]{1,8}(\.[0-9]{1,6})?$
+          example: '1.800000'
+        minimum_stock:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+          example: '1000.000'
+        shelf_life_days:
+          type: integer
+          nullable: true
+          minimum: 1
+          maximum: 2147483647
+        storage_type:
+          type: string
+          enum:
+          - ambient
+          - refrigerated
+          - frozen
+        category_name:
+          type: string
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    StoreCreate:
+      type: object
+      required:
+      - code
+      - name
+      - timezone
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: ST003
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Restaurant AI Test Store 3
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        phone:
+          type: string
+          nullable: true
+          maxLength: 30
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        latitude:
+          type: number
+          format: double
+          nullable: true
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          format: double
+          nullable: true
+          minimum: -180
+          maximum: 180
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Asia/Tokyo
+        seating_capacity:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 2147483647
+        opened_on:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+    StoreUpdate:
+      type: object
+      required:
+      - code
+      - name
+      - timezone
+      - is_active
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: ST003
+        name:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Restaurant AI Test Store 3
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        phone:
+          type: string
+          nullable: true
+          maxLength: 30
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        latitude:
+          type: number
+          format: double
+          nullable: true
+          minimum: -90
+          maximum: 90
+        longitude:
+          type: number
+          format: double
+          nullable: true
+          minimum: -180
+          maximum: 180
+        timezone:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Asia/Tokyo
+        seating_capacity:
+          type: integer
+          nullable: true
+          minimum: 0
+          maximum: 2147483647
+        opened_on:
+          type: string
+          format: date
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+    SupplierCreate:
+      type: object
+      required:
+      - store_id
+      - code
+      - name
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: S006
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: テスト乳製品卸売
+        contact_name:
+          type: string
+          nullable: true
+          maxLength: 100
+        phone:
+          type: string
+          nullable: true
+          maxLength: 30
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        notes:
+          type: string
+          nullable: true
+    SupplierUpdate:
+      type: object
+      required:
+      - code
+      - name
+      - is_active
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: S006
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: テスト乳製品卸売
+        contact_name:
+          type: string
+          nullable: true
+          maxLength: 100
+        phone:
+          type: string
+          nullable: true
+          maxLength: 30
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        notes:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+    Supplier:
+      type: object
+      required:
+      - id
+      - store_id
+      - code
+      - name
+      - contact_name
+      - phone
+      - email
+      - address
+      - notes
+      - is_active
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        code:
+          type: string
+          minLength: 1
+          maxLength: 50
+          example: S006
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+          example: テスト乳製品卸売
+        contact_name:
+          type: string
+          nullable: true
+          maxLength: 100
+        phone:
+          type: string
+          nullable: true
+          maxLength: 30
+        email:
+          type: string
+          nullable: true
+          maxLength: 255
+        address:
+          type: string
+          nullable: true
+          maxLength: 255
+        notes:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    SupplierIngredientCreate:
+      type: object
+      required:
+      - store_id
+      - supplier_id
+      - ingredient_id
+      - package_quantity
+      - package_price
+      - minimum_order_packages
+      - lead_time_days
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        supplier_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        package_quantity:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+          description: 包装数量（0より大きい値）
+          example: '1000.000'
+        package_price:
+          type: string
+          pattern: ^[0-9]{1,10}(\.[0-9]{1,2})?$
+          description: 包装価格
+          example: '2000.00'
+        minimum_order_packages:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          example: 1
+        lead_time_days:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          example: 1
+    SupplierIngredientUpdate:
+      type: object
+      required:
+      - supplier_id
+      - ingredient_id
+      - package_quantity
+      - package_price
+      - minimum_order_packages
+      - lead_time_days
+      - is_active
+      properties:
+        supplier_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        package_quantity:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+          description: 包装数量（0より大きい値）
+          example: '1000.000'
+        package_price:
+          type: string
+          pattern: ^[0-9]{1,10}(\.[0-9]{1,2})?$
+          description: 包装価格
+          example: '2000.00'
+        minimum_order_packages:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          example: 1
+        lead_time_days:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          example: 1
+        is_active:
+          type: boolean
+    SupplierIngredient:
+      type: object
+      required:
+      - id
+      - store_id
+      - supplier_id
+      - ingredient_id
+      - package_quantity
+      - package_price
+      - minimum_order_packages
+      - lead_time_days
+      - supplier_name
+      - ingredient_name
+      - unit
+      - unit_price
+      - minimum_order_quantity
+      - minimum_order_amount
+      - is_active
+      - is_available
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        supplier_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        package_quantity:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+          description: 包装数量（0より大きい値）
+          example: '1000.000'
+        package_price:
+          type: string
+          pattern: ^[0-9]{1,10}(\.[0-9]{1,2})?$
+          description: 包装価格
+          example: '2000.00'
+        minimum_order_packages:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          example: 1
+        lead_time_days:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          example: 1
+        supplier_name:
+          type: string
+        ingredient_name:
+          type: string
+        unit:
+          type: string
+        unit_price:
+          type: string
+          example: '2.000000'
+        minimum_order_quantity:
+          type: string
+          example: '1000.000'
+        minimum_order_amount:
+          type: string
+          example: '2000.00'
+        is_active:
+          type: boolean
+        is_available:
+          type: boolean
+          description: 店舗・仕入先・食材・仕入条件がすべて有効な場合にtrue
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    RecipeItemInput:
+      type: object
+      properties:
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        quantity:
+          type: string
+          pattern: ^[0-9]{1,11}(\.[0-9]{1,3})?$
+        sort_order:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        notes:
+          type: string
+          nullable: true
+      required:
+      - ingredient_id
+      - quantity
+      - sort_order
+    RecipeItem:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        recipe_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_code:
+          type: string
+        ingredient_name:
+          type: string
+        unit:
+          type: string
+          enum:
+          - g
+          - ml
+          - piece
+        quantity:
+          type: string
+        standard_unit_cost:
+          type: string
+        item_cost:
+          type: string
+        ingredient_is_active:
+          type: boolean
+        sort_order:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        notes:
+          type: string
+          nullable: true
+      required:
+      - id
+      - store_id
+      - recipe_id
+      - ingredient_id
+      - ingredient_code
+      - ingredient_name
+      - unit
+      - quantity
+      - standard_unit_cost
+      - item_cost
+      - ingredient_is_active
+      - sort_order
+      - notes
+    RecipeCreate:
+      type: object
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        servings:
+          type: string
+          pattern: ^[0-9]{1,7}(\.[0-9]{1,3})?$
+        instructions:
+          type: string
+          nullable: true
+        preparation_minutes:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        items:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/RecipeItemInput'
+      required:
+      - store_id
+      - product_id
+      - name
+      - servings
+      - items
+    RecipeUpdate:
+      type: object
+      properties:
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        servings:
+          type: string
+          pattern: ^[0-9]{1,7}(\.[0-9]{1,3})?$
+        instructions:
+          type: string
+          nullable: true
+        preparation_minutes:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        items:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/RecipeItemInput'
+        is_active:
+          type: boolean
+      required:
+      - product_id
+      - name
+      - servings
+      - items
+      - is_active
+    RecipeSummary:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_code:
+          type: string
+        product_name:
+          type: string
+        name:
+          type: string
+        servings:
+          type: string
+        selling_price:
+          type: string
+        ingredient_count:
+          type: integer
+          format: int64
+          minimum: 0
+        total_recipe_cost:
+          type: string
+          nullable: true
+        cost_per_serving:
+          type: string
+          nullable: true
+        food_cost_margin:
+          type: string
+          nullable: true
+        food_cost_rate:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+        is_available:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - store_id
+      - product_id
+      - product_code
+      - product_name
+      - name
+      - servings
+      - selling_price
+      - ingredient_count
+      - total_recipe_cost
+      - cost_per_serving
+      - food_cost_margin
+      - food_cost_rate
+      - is_active
+      - is_available
+      - created_at
+      - updated_at
+    Recipe:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_code:
+          type: string
+        product_name:
+          type: string
+        name:
+          type: string
+        servings:
+          type: string
+        selling_price:
+          type: string
+        ingredient_count:
+          type: integer
+          format: int64
+          minimum: 0
+        total_recipe_cost:
+          type: string
+          nullable: true
+        cost_per_serving:
+          type: string
+          nullable: true
+        food_cost_margin:
+          type: string
+          nullable: true
+        food_cost_rate:
+          type: string
+          nullable: true
+        is_active:
+          type: boolean
+        is_available:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        instructions:
+          type: string
+          nullable: true
+        preparation_minutes:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+          nullable: true
+        notes:
+          type: string
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeItem'
+      required:
+      - id
+      - store_id
+      - product_id
+      - product_code
+      - product_name
+      - name
+      - servings
+      - selling_price
+      - ingredient_count
+      - total_recipe_cost
+      - cost_per_serving
+      - food_cost_margin
+      - food_cost_rate
+      - is_active
+      - is_available
+      - created_at
+      - updated_at
+      - instructions
+      - preparation_minutes
+      - notes
+      - items
+    RecipeCalculateRequest:
+      type: object
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        servings:
+          type: string
+          pattern: ^[0-9]{1,7}(\.[0-9]{1,3})?$
+        items:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/RecipeItemInput'
+      required:
+      - store_id
+      - product_id
+      - servings
+      - items
+    RecipeCalculatedItem:
+      type: object
+      properties:
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_name:
+          type: string
+        unit:
+          type: string
+        quantity:
+          type: string
+        standard_unit_cost:
+          type: string
+        item_cost:
+          type: string
+      required:
+      - ingredient_id
+      - ingredient_name
+      - unit
+      - quantity
+      - standard_unit_cost
+      - item_cost
+    RecipeCalculation:
+      type: object
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        selling_price:
+          type: string
+        servings:
+          type: string
+        ingredient_count:
+          type: integer
+          format: int64
+        total_recipe_cost:
+          type: string
+        cost_per_serving:
+          type: string
+        food_cost_margin:
+          type: string
+        food_cost_rate:
+          type: string
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeCalculatedItem'
+      required:
+      - store_id
+      - product_id
+      - selling_price
+      - servings
+      - ingredient_count
+      - total_recipe_cost
+      - cost_per_serving
+      - food_cost_margin
+      - food_cost_rate
+      - items
+    SaleItemInput:
+      type: object
+      required:
+      - product_id
+      - quantity
+      properties:
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        unit_price:
+          type: string
+          pattern: ^[0-9]{1,10}(\.[0-9]{1,2})?$
+          example: '1200.00'
+        discount_amount:
+          type: string
+          pattern: ^[0-9]{1,14}(\.[0-9]{1,2})?$
+          example: '0.00'
+          default: '0.00'
+        notes:
+          type: string
+          nullable: true
+    SaleCreate:
+      type: object
+      required:
+      - store_id
+      - payment_method
+      - items
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        sold_at:
+          type: string
+          format: date-time
+        customer_count:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+        payment_method:
+          type: string
+          enum:
+          - cash
+          - credit_card
+          - electronic_money
+          - qr_payment
+          - other
+          - unknown
+        notes:
+          type: string
+          nullable: true
+        items:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/SaleItemInput'
+    SalePreviewRequest:
+      type: object
+      required:
+      - store_id
+      - payment_method
+      - items
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        sold_at:
+          type: string
+          format: date-time
+        customer_count:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+        payment_method:
+          type: string
+          enum:
+          - cash
+          - credit_card
+          - electronic_money
+          - qr_payment
+          - other
+          - unknown
+        notes:
+          type: string
+          nullable: true
+        items:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            $ref: '#/components/schemas/SaleItemInput'
+    SalePreviewIngredient:
+      type: object
+      required:
+      - ingredient_id
+      - ingredient_code
+      - ingredient_name
+      - unit
+      - quantity
+      - standard_unit_cost
+      - food_cost_amount
+      properties:
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_code:
+          type: string
+        ingredient_name:
+          type: string
+        unit:
+          type: string
+          enum:
+          - g
+          - ml
+          - piece
+        quantity:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        standard_unit_cost:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        food_cost_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+    SaleItemIngredient:
+      type: object
+      required:
+      - id
+      - store_id
+      - sale_item_id
+      - ingredient_id
+      - ingredient_code
+      - ingredient_name
+      - unit
+      - quantity
+      - standard_unit_cost
+      - food_cost_amount
+      - created_at
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        sale_item_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_code:
+          type: string
+        ingredient_name:
+          type: string
+        unit:
+          type: string
+          enum:
+          - g
+          - ml
+          - piece
+        quantity:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        standard_unit_cost:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        food_cost_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        created_at:
+          type: string
+          format: date-time
+    SalePreviewItem:
+      type: object
+      required:
+      - product_id
+      - product_code
+      - product_name
+      - recipe_id
+      - recipe_name
+      - quantity
+      - unit_price
+      - discount_amount
+      - gross_amount
+      - net_amount
+      - unit_food_cost
+      - food_cost_amount
+      - food_cost_margin
+      - cost_status
+      - sort_order
+      - notes
+      - ingredients
+      properties:
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_code:
+          type: string
+        product_name:
+          type: string
+        recipe_id:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        recipe_name:
+          type: string
+          nullable: true
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        unit_price:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        discount_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        gross_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        net_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        unit_food_cost:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        food_cost_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        food_cost_margin:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        cost_status:
+          type: string
+          enum:
+          - calculated
+          - unavailable
+        sort_order:
+          type: integer
+          minimum: 0
+        notes:
+          type: string
+          nullable: true
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/SalePreviewIngredient'
+    SaleItem:
+      type: object
+      required:
+      - id
+      - store_id
+      - sale_id
+      - product_id
+      - product_code
+      - product_name
+      - recipe_id
+      - recipe_name
+      - quantity
+      - unit_price
+      - discount_amount
+      - gross_amount
+      - net_amount
+      - unit_food_cost
+      - food_cost_amount
+      - food_cost_margin
+      - cost_status
+      - sort_order
+      - notes
+      - ingredients
+      - created_at
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        sale_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_code:
+          type: string
+        product_name:
+          type: string
+        recipe_id:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        recipe_name:
+          type: string
+          nullable: true
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        unit_price:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        discount_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        gross_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        net_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        unit_food_cost:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        food_cost_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        food_cost_margin:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        cost_status:
+          type: string
+          enum:
+          - calculated
+          - unavailable
+        sort_order:
+          type: integer
+          minimum: 0
+        notes:
+          type: string
+          nullable: true
+        ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleItemIngredient'
+        created_at:
+          type: string
+          format: date-time
+    SaleTotals:
+      type: object
+      required:
+      - item_count
+      - total_quantity
+      - gross_amount
+      - discount_amount
+      - net_amount
+      - known_food_cost_amount
+      - food_cost_amount
+      - food_cost_margin
+      - food_cost_rate
+      - unknown_cost_item_count
+      - is_cost_complete
+      properties:
+        item_count:
+          type: integer
+          format: int64
+          minimum: 0
+        total_quantity:
+          type: integer
+          format: int64
+          minimum: 0
+        gross_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        discount_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        net_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        known_food_cost_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+        food_cost_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        food_cost_margin:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        food_cost_rate:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        unknown_cost_item_count:
+          type: integer
+          format: int64
+          minimum: 0
+        is_cost_complete:
+          type: boolean
+    SalePreview:
+      type: object
+      required:
+      - store_id
+      - sold_at
+      - business_date
+      - customer_count
+      - payment_method
+      - notes
+      - totals
+      - items
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        sold_at:
+          type: string
+          format: date-time
+        business_date:
+          type: string
+          format: date
+        customer_count:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+        payment_method:
+          type: string
+          enum:
+          - cash
+          - credit_card
+          - electronic_money
+          - qr_payment
+          - other
+          - unknown
+        notes:
+          type: string
+          nullable: true
+        totals:
+          $ref: '#/components/schemas/SaleTotals'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SalePreviewItem'
+    SaleSummary:
+      type: object
+      required:
+      - id
+      - store_id
+      - sale_number
+      - sold_at
+      - business_date
+      - customer_count
+      - payment_method
+      - status
+      - notes
+      - cancelled_at
+      - cancellation_reason
+      - totals
+      - created_at
+      - updated_at
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        sale_number:
+          type: string
+        sold_at:
+          type: string
+          format: date-time
+        business_date:
+          type: string
+          format: date
+        customer_count:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+        payment_method:
+          type: string
+          enum:
+          - cash
+          - credit_card
+          - electronic_money
+          - qr_payment
+          - other
+          - unknown
+        status:
+          type: string
+          enum:
+          - completed
+          - cancelled
+        notes:
+          type: string
+          nullable: true
+        cancelled_at:
+          type: string
+          format: date-time
+          nullable: true
+        cancellation_reason:
+          type: string
+          nullable: true
+        totals:
+          $ref: '#/components/schemas/SaleTotals'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    Sale:
+      type: object
+      required:
+      - id
+      - store_id
+      - sale_number
+      - sold_at
+      - business_date
+      - customer_count
+      - payment_method
+      - status
+      - notes
+      - cancelled_at
+      - cancellation_reason
+      - totals
+      - created_at
+      - updated_at
+      - items
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        sale_number:
+          type: string
+        sold_at:
+          type: string
+          format: date-time
+        business_date:
+          type: string
+          format: date
+        customer_count:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+          nullable: true
+        payment_method:
+          type: string
+          enum:
+          - cash
+          - credit_card
+          - electronic_money
+          - qr_payment
+          - other
+          - unknown
+        status:
+          type: string
+          enum:
+          - completed
+          - cancelled
+        notes:
+          type: string
+          nullable: true
+        cancelled_at:
+          type: string
+          format: date-time
+          nullable: true
+        cancellation_reason:
+          type: string
+          nullable: true
+        totals:
+          $ref: '#/components/schemas/SaleTotals'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleItem'
+    SaleList:
+      type: object
+      required:
+      - items
+      - total_count
+      - limit
+      - offset
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SaleSummary'
+        total_count:
+          type: integer
+          format: int64
+          minimum: 0
+        limit:
+          type: integer
+          minimum: 1
+        offset:
+          type: integer
+          format: int64
+          minimum: 0
+    SaleCancelRequest:
+      type: object
+      required:
+      - reason
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+          example: 会計入力ミス
+    SalesSummary:
+      type: object
+      required:
+      - store_id
+      - date_from
+      - date_to
+      - sale_count
+      - customer_count
+      - unknown_customer_sale_count
+      - average_sale_amount
+      - average_customer_amount
+      - totals
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        date_from:
+          type: string
+          format: date
+        date_to:
+          type: string
+          format: date
+        sale_count:
+          type: integer
+          format: int64
+          minimum: 0
+        customer_count:
+          type: integer
+          format: int64
+          minimum: 0
+        unknown_customer_sale_count:
+          type: integer
+          format: int64
+          minimum: 0
+        average_sale_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        average_customer_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        totals:
+          $ref: '#/components/schemas/SaleTotals'
+    SalesByProductItem:
+      type: object
+      required:
+      - product_id
+      - product_code
+      - product_name
+      - sale_count
+      - totals
+      properties:
+        product_id:
+          type: integer
+          format: int64
+          minimum: 1
+        product_code:
+          type: string
+        product_name:
+          type: string
+        sale_count:
+          type: integer
+          format: int64
+          minimum: 0
+        totals:
+          $ref: '#/components/schemas/SaleTotals'
+    SalesByHourItem:
+      type: object
+      required:
+      - hour
+      - sale_count
+      - customer_count
+      - unknown_customer_sale_count
+      - average_sale_amount
+      - average_customer_amount
+      - totals
+      properties:
+        hour:
+          type: integer
+          minimum: 0
+          maximum: 23
+        sale_count:
+          type: integer
+          format: int64
+          minimum: 0
+        customer_count:
+          type: integer
+          format: int64
+          minimum: 0
+        unknown_customer_sale_count:
+          type: integer
+          format: int64
+          minimum: 0
+        average_sale_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        average_customer_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        totals:
+          $ref: '#/components/schemas/SaleTotals'
+    SalesByDayItem:
+      type: object
+      required:
+      - business_date
+      - sale_count
+      - customer_count
+      - unknown_customer_sale_count
+      - average_sale_amount
+      - average_customer_amount
+      - totals
+      properties:
+        business_date:
+          type: string
+          format: date
+        sale_count:
+          type: integer
+          format: int64
+          minimum: 0
+        customer_count:
+          type: integer
+          format: int64
+          minimum: 0
+        unknown_customer_sale_count:
+          type: integer
+          format: int64
+          minimum: 0
+        average_sale_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        average_customer_amount:
+          type: string
+          pattern: ^-?[0-9]+(\.[0-9]+)?$
+          nullable: true
+        totals:
+          $ref: '#/components/schemas/SaleTotals'
+    InventoryStockStatus:
+      type: string
+      enum:
+      - uninitialized
+      - normal
+      - low
+      - negative
+    InventoryMovementType:
+      type: string
+      enum:
+      - opening
+      - receipt
+      - manual_issue
+      - waste
+      - adjustment
+      - stocktake
+      - sale
+      - sale_reversal
+    InventoryLevel:
+      type: object
+      additionalProperties: false
+      required:
+      - store_id
+      - ingredient_id
+      - ingredient_code
+      - ingredient_name
+      - ingredient_is_active
+      - unit
+      - is_tracking
+      - current_quantity
+      - minimum_stock_quantity
+      - safety_stock_quantity
+      - stock_status
+      - movement_version
+      - tracking_started_at
+      - last_movement_at
+      - updated_at
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        ingredient_code:
+          type: string
+        ingredient_name:
+          type: string
+        ingredient_is_active:
+          type: boolean
+        unit:
+          type: string
+          example: g
+        is_tracking:
+          type: boolean
+        current_quantity:
+          type: string
+          pattern: ^-?[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+          nullable: true
+        minimum_stock_quantity:
+          type: string
+          pattern: ^[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+        safety_stock_quantity:
+          type: string
+          pattern: ^[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+        stock_status:
+          $ref: '#/components/schemas/InventoryStockStatus'
+        movement_version:
+          type: integer
+          format: int64
+          minimum: 0
+        tracking_started_at:
+          type: string
+          format: date-time
+          nullable: true
+        last_movement_at:
+          type: string
+          format: date-time
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          nullable: true
+    InventorySummary:
+      type: object
+      additionalProperties: false
+      required:
+      - store_id
+      - active_only
+      - ingredient_count
+      - tracked_count
+      - uninitialized_count
+      - normal_count
+      - low_stock_count
+      - negative_stock_count
+      - inactive_ingredient_count
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        active_only:
+          type: boolean
+        ingredient_count:
+          type: integer
+          format: int64
+          minimum: 0
+        tracked_count:
+          type: integer
+          format: int64
+          minimum: 0
+        uninitialized_count:
+          type: integer
+          format: int64
+          minimum: 0
+        normal_count:
+          type: integer
+          format: int64
+          minimum: 0
+        low_stock_count:
+          type: integer
+          format: int64
+          minimum: 0
+        negative_stock_count:
+          type: integer
+          format: int64
+          minimum: 0
+        inactive_ingredient_count:
+          type: integer
+          format: int64
+          minimum: 0
+    InventoryMovement:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - store_id
+      - ingredient_id
+      - ingredient_code
+      - ingredient_name
+      - unit
+      - movement_type
+      - sequence_no
+      - quantity_delta
+      - quantity_before
+      - quantity_after
+      - counted_quantity
+      - sale_id
+      - reversal_of_movement_id
+      - reason
+      - notes
+      - created_at
+      properties:
+        id:
+          type: integer
+          format: int64
+          minimum: 1
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+        ingredient_code:
+          type: string
+        ingredient_name:
+          type: string
+        unit:
+          type: string
+        movement_type:
+          $ref: '#/components/schemas/InventoryMovementType'
+        sequence_no:
+          type: integer
+          format: int64
+          minimum: 1
+        quantity_delta:
+          type: string
+          pattern: ^-?[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+        quantity_before:
+          type: string
+          pattern: ^-?[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+        quantity_after:
+          type: string
+          pattern: ^-?[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+        counted_quantity:
+          type: string
+          pattern: ^[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+          nullable: true
+        sale_id:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        reversal_of_movement_id:
+          type: integer
+          format: int64
+          minimum: 1
+          nullable: true
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        notes:
+          type: string
+          nullable: true
+          maxLength: 2000
+        created_at:
+          type: string
+          format: date-time
+    InventoryList:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - total_count
+      - limit
+      - offset
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryLevel'
+        total_count:
+          type: integer
+          format: int64
+          minimum: 0
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 200
+        offset:
+          type: integer
+          format: int64
+          minimum: 0
+    InventoryMovementList:
+      type: object
+      additionalProperties: false
+      required:
+      - items
+      - total_count
+      - limit
+      - offset
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryMovement'
+        total_count:
+          type: integer
+          format: int64
+          minimum: 0
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 200
+        offset:
+          type: integer
+          format: int64
+          minimum: 0
+    InventorySettingsUpdate:
+      type: object
+      additionalProperties: false
+      required:
+      - minimum_stock_quantity
+      - safety_stock_quantity
+      properties:
+        minimum_stock_quantity:
+          type: string
+          pattern: ^[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+        safety_stock_quantity:
+          type: string
+          pattern: ^[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+    InventoryOpeningRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - store_id
+      - ingredient_id
+      - reason
+      - counted_quantity
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        notes:
+          type: string
+          nullable: true
+          maxLength: 2000
+        counted_quantity:
+          type: string
+          pattern: ^[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+    InventoryQuantityRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - store_id
+      - ingredient_id
+      - reason
+      - quantity
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        notes:
+          type: string
+          nullable: true
+          maxLength: 2000
+        quantity:
+          type: string
+          pattern: ^[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。 数値として0より大きいこと。
+    InventoryAdjustmentRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - store_id
+      - ingredient_id
+      - reason
+      - quantity_delta
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        notes:
+          type: string
+          nullable: true
+          maxLength: 2000
+        quantity_delta:
+          type: string
+          pattern: ^-?[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+    InventoryStocktakeRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - store_id
+      - ingredient_id
+      - reason
+      - counted_quantity
+      - expected_version
+      properties:
+        store_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        ingredient_id:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 1
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        notes:
+          type: string
+          nullable: true
+          maxLength: 2000
+        counted_quantity:
+          type: string
+          pattern: ^[0-9]{1,21}(\.[0-9]{1,9})?$
+          example: '1000.000000000'
+          description: 食材の基本単位。整数部21桁、小数部9桁以内。
+        expected_version:
+          type: integer
+          format: int64
+          minimum: 1
+          example: 5
+    InventoryMovementResult:
+      type: object
+      additionalProperties: false
+      required:
+      - movement
+      - inventory
+      properties:
+        movement:
+          $ref: '#/components/schemas/InventoryMovement'
+        inventory:
+          $ref: '#/components/schemas/InventoryLevel'
+    InventoryError:
+      type: object
+      additionalProperties: false
+      required:
+      - error
+      properties:
+        error:
+          type: string

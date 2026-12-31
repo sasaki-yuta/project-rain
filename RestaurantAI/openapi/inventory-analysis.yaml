@@ -1,0 +1,268 @@
+paths:
+  /api/inventory/analysis:
+    get:
+      tags: [Inventory]
+      summary: 在庫分析・仕入推奨情報取得
+      operationId: getInventoryAnalysis
+      parameters:
+        - name: store_id
+          in: query
+          required: true
+          schema: {type: integer, format: int64, minimum: 1}
+
+        - name: days
+          in: query
+          schema: {type: integer, minimum: 7, maximum: 90, default: 30}
+
+        - name: cover_days
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 30, default: 7}
+
+        - name: active_only
+          in: query
+          schema: {type: boolean, default: false}
+
+      responses:
+        '200':
+          description: 在庫分析結果
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryAnalysisResponse'
+        '400':
+          description: 不正なリクエスト
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 店舗が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+
+  /api/inventory/analysis/{ingredient_id}/daily:
+    get:
+      tags: [Inventory]
+      summary: 食材別日次在庫推移
+      operationId: getInventoryAnalysisDaily
+
+      parameters:
+        - name: ingredient_id
+          in: path
+          required: true
+          schema: {type: integer, format: int64, minimum: 1}
+
+        - name: store_id
+          in: query
+          required: true
+          schema: {type: integer, format: int64, minimum: 1}
+
+        - name: days
+          in: query
+          schema: {type: integer, minimum: 7, maximum: 90, default: 30}
+
+      responses:
+        '200':
+          description: 日別在庫推移
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryAnalysisDailyResponse'
+        '400':
+          description: 不正なリクエスト
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '404':
+          description: 店舗または食材が存在しない
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+        '500':
+          description: サーバーエラー
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryError'
+
+components:
+  schemas:
+    InventoryAnalysisItem:
+      type: object
+      required:
+        - ingredient_id
+        - ingredient_code
+        - ingredient_name
+        - unit
+        - is_active
+        - is_tracking
+        - stock_status
+        - current_quantity
+        - minimum_stock_quantity
+        - safety_stock_quantity
+        - standard_unit_cost
+        - observed_days
+        - sale_quantity
+        - manual_issue_quantity
+        - waste_quantity
+        - total_outflow_quantity
+        - waste_rate
+        - average_daily_outflow
+        - remaining_days
+        - recommended_quantity
+        - valuation_amount
+      properties:
+        ingredient_id: {type: integer, format: int64}
+        ingredient_code: {type: string}
+        ingredient_name: {type: string}
+        unit: {type: string}
+        is_active: {type: boolean}
+        is_tracking: {type: boolean}
+        stock_status:
+          type: string
+          enum: [normal, low, negative, uninitialized]
+        current_quantity: {type: string, nullable: true}
+        minimum_stock_quantity: {type: string}
+        safety_stock_quantity: {type: string}
+        standard_unit_cost: {type: string, nullable: true}
+        observed_days: {type: integer}
+        sale_quantity: {type: string, nullable: true}
+        manual_issue_quantity: {type: string, nullable: true}
+        waste_quantity: {type: string, nullable: true}
+        total_outflow_quantity: {type: string, nullable: true}
+        waste_rate: {type: string, nullable: true}
+        average_daily_outflow: {type: string, nullable: true}
+        remaining_days: {type: string, nullable: true}
+        recommended_quantity: {type: string, nullable: true}
+        valuation_amount: {type: string, nullable: true}
+
+    InventoryAnalysisSummary:
+      type: object
+      required:
+        - ingredient_count
+        - tracked_count
+        - low_stock_count
+        - negative_stock_count
+        - uninitialized_count
+        - valuation_amount
+        - valuation_unavailable_count
+      properties:
+        ingredient_count: {type: integer, format: int64}
+        tracked_count: {type: integer, format: int64}
+        low_stock_count: {type: integer, format: int64}
+        negative_stock_count: {type: integer, format: int64}
+        uninitialized_count: {type: integer, format: int64}
+        valuation_amount: {type: string, nullable: true}
+        valuation_unavailable_count: {type: integer, format: int64}
+
+    InventoryAnalysisSkippedIngredient:
+      type: object
+      required: [ingredient_id, reason]
+      properties:
+        ingredient_id: {type: integer, format: int64}
+        reason: {type: string}
+
+    InventoryAnalysisSyncAlert:
+      type: object
+      required:
+        - sale_id
+        - sale_number
+        - sync_status
+        - applied_movement_count
+        - uninitialized_ingredient_count
+        - before_tracking_ingredient_count
+        - missing_snapshot_item_count
+        - skipped_ingredients
+        - processed_at
+      properties:
+        sale_id: {type: integer, format: int64}
+        sale_number: {type: string}
+        sync_status: {type: string}
+        applied_movement_count: {type: integer, format: int64}
+        uninitialized_ingredient_count: {type: integer, format: int64}
+        before_tracking_ingredient_count: {type: integer, format: int64}
+        missing_snapshot_item_count: {type: integer, format: int64}
+        skipped_ingredients:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryAnalysisSkippedIngredient'
+        processed_at: {type: string, format: date-time}
+
+    InventoryAnalysisResponse:
+      type: object
+      required:
+        - store_id
+        - date_from
+        - date_to
+        - days
+        - cover_days
+        - summary
+        - items
+        - sync_alert_count
+        - sync_alerts
+      properties:
+        store_id: {type: integer, format: int64}
+        date_from: {type: string}
+        date_to: {type: string}
+        days: {type: integer}
+        cover_days: {type: integer}
+        summary:
+          $ref: '#/components/schemas/InventoryAnalysisSummary'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryAnalysisItem'
+        sync_alert_count: {type: integer, format: int64}
+        sync_alerts:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryAnalysisSyncAlert'
+
+    InventoryAnalysisDay:
+      type: object
+      required:
+        - date
+        - is_observed
+        - closing_quantity
+        - sale_quantity
+        - manual_issue_quantity
+        - waste_quantity
+      properties:
+        date: {type: string}
+        is_observed: {type: boolean}
+        closing_quantity: {type: string, nullable: true}
+        sale_quantity: {type: string, nullable: true}
+        manual_issue_quantity: {type: string, nullable: true}
+        waste_quantity: {type: string, nullable: true}
+
+    InventoryAnalysisDailyResponse:
+      type: object
+      required:
+        - store_id
+        - ingredient_id
+        - ingredient_name
+        - unit
+        - date_from
+        - date_to
+        - items
+      properties:
+        store_id: {type: integer, format: int64}
+        ingredient_id: {type: integer, format: int64}
+        ingredient_name: {type: string}
+        unit: {type: string}
+        date_from: {type: string}
+        date_to: {type: string}
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryAnalysisDay'

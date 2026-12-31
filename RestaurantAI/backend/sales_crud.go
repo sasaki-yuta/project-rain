@@ -198,14 +198,18 @@ func createSaleRecord(
 		}
 	}
 
-	// DBが自動生成した売上金額・原価を含め、
-	// 実際に保存された結果を取得する
-	return loadSale(
+	// 売上に伴う食材在庫の自動減算
+	if err := applySaleInventory(
 		ctx,
 		tx,
 		preview.StoreID,
 		saleID,
-	)
+	); err != nil {
+		return result, err
+	}
+
+	// GENERATED ALWAYSの値を含む実際の保存結果を返す。
+	return loadSale(ctx, tx, preview.StoreID, saleID)
 }
 
 // ========================================
@@ -374,6 +378,16 @@ func (s *Server) CancelSale(
 				request.Params.StoreId,
 				request.Id,
 				reason,
+			)
+		}
+
+		// 売上取消に伴う食材在庫の自動復元
+		if err == nil {
+			err = reverseSaleInventory(
+				ctx,
+				tx,
+				request.Params.StoreId,
+				request.Id,
 			)
 		}
 
